@@ -143,6 +143,8 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
 
 ## Bilan 1 - Étapes de recette (fin de la phase guidée)
 
+Détail : [bilan-1](bilan-1.md).
+
 - [ ] **Bilan 1 Record `Step`**
   - Objectif : vérifier, sans exemple fourni, les acquis des chapitres 1 et 2 ; fixer le niveau d'accompagnement du chapitre 3.
   - Notions mobilisées : record et invariants, `Optional`, collections, streams, tests paramétrés, chaîne qualité complète. Petite nouveauté à découvrir seul dans la Javadoc : `java.time.Duration`.
