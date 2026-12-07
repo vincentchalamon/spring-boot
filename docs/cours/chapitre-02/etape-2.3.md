@@ -11,13 +11,13 @@
 
 Avancement :
 
-- [ ] 1. Créer la branche
-- [ ] 2. Écrire le workflow
-- [ ] 3. Configurer Dependabot
-- [ ] 4. Ouvrir la PR et lire le premier run
-- [ ] 5. Une PR rouge (erreur volontaire)
-- [ ] 6. Exiger le statut CI sur `main`
-- [ ] Validation en session
+- [x] 1. Créer la branche
+- [x] 2. Écrire le workflow
+- [x] 3. Configurer Dependabot
+- [x] 4. Ouvrir la PR et lire le premier run
+- [x] 5. Une PR rouge (erreur volontaire)
+- [x] 6. Exiger le statut CI sur `main`
+- [x] Validation en session
 
 Astuce : `Ctrl+Shift+O` affiche le plan du document.
 

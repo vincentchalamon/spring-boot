@@ -6,11 +6,19 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 2.3 (CI GitHub Actions et Dependabot), rédigée, pas commencée.
-- **Prochaine action** : nouvelle session conseillée ; lire la théorie de [l'étape 2.3](chapitre-02/etape-2.3.md), puis la pratique 1 (branche `ch02/03-ci` depuis `main` à jour).
+- **Étape en cours** : 2.4 (revue de code par Claude), pas encore rédigée.
+- **Prochaine action** : Claude rédige [l'étape 2.4](chapitre-02/README.md) ; puis lecture de la théorie et branche `ch02/04-claude-review` depuis `main` à jour.
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-07 - Étape 2.3 validée
+
+- **Fait** : `.github/workflows/ci.yml` (`./mvnw -B -ntp verify`, JDK lu dans `.sdkmanrc`, cache Maven, rapports en artefact avec `!cancelled()`) ; `.github/dependabot.yml` (`build` avec scope pour Maven, `ci` pour les actions) ; statut `build` requis dans la ruleset `main`. PR #26. Cache vérifié au second run (27 s contre 33 s) ; PR rouge volontaire : merge bloqué, rapport Surefire du test cassé dans l'artefact, puis `git revert`.
+- **Corrigé en revue** : la description de la PR annonçait la ruleset renforcée alors que la règle manquait ; sous-étapes 4 et 5 pas encore faites à l'ouverture de la PR.
+- **Appris** : `verify` exécute toutes les phases précédentes, donc pas d'étapes séparées dans le YAML ; statut requis = nom du job ; un renommage du job bloque toutes les PR.
+- **Flou** : `always()` contre `!cancelled()` (pensait que `!cancelled()` ne tournait pas sur un build vert ; la seule différence est l'annulation) ; ce qui garantit l'équivalence CI / local (répondu "dépôt vierge" au lieu de "même commande, Maven Wrapper et `pom.xml`").
+- **À consolider** : description de PR fidèle à ce qui est réellement fait (quatrième PR de suite avec une remarque sur la description).
 
 ## 2026-12-07 - Étape 2.2 validée
 

@@ -129,7 +129,7 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
   - Livrable : rapport JaCoCo avec seuil ; PIT dans `verify` avec seuil (mutateurs `STRONGER`) ; cas de test ajoutés à `Quantity.parse` pour tuer les survivants.
   - Validation : score de mutation analysé ; au moins un test ajouté pour tuer un mutant survivant.
 
-- [ ] **2.3 CI GitHub Actions et Dependabot**
+- [x] **2.3 CI GitHub Actions et Dependabot**
   - Objectif : chaque PR est vérifiée automatiquement.
   - Notions : workflow, `actions/setup-java` (version lue dans `.sdkmanrc`, cache Maven), `./mvnw verify`, statut requis dans la ruleset de `main`, rapports en artefacts (`!cancelled()`) ; Dependabot (`maven` + `github-actions`, préfixes Conventional Commits).
   - Livrable : `.github/workflows/ci.yml`, `.github/dependabot.yml`, statut CI requis sur `main`.
