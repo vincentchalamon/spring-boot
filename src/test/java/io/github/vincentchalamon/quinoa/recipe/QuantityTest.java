@@ -97,4 +97,9 @@ class QuantityTest {
         assertThat(sum).hasToString("0.3 g");
         assertThat(sum).isEqualTo(new Quantity(new BigDecimal("0.3"), Unit.GRAM));
     }
+
+    @Test
+    void uselessTest() {
+        Quantity.parse("250 g");
+    }
 }
