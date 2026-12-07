@@ -131,7 +131,7 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
 
 - [ ] **2.3 CI GitHub Actions et Dependabot**
   - Objectif : chaque PR est vérifiée automatiquement.
-  - Notions : workflow, `actions/setup-java` (Temurin, cache Maven), `./mvnw verify`, statut requis dans la protection de `main`, rapports en artefacts ; Dependabot (`maven` + `github-actions`).
+  - Notions : workflow, `actions/setup-java` (version lue dans `.sdkmanrc`, cache Maven), `./mvnw verify`, statut requis dans la ruleset de `main`, rapports en artefacts (`!cancelled()`) ; Dependabot (`maven` + `github-actions`, préfixes Conventional Commits).
   - Livrable : `.github/workflows/ci.yml`, `.github/dependabot.yml`, statut CI requis sur `main`.
   - Validation : une PR rouge est bloquée, une PR verte est mergeable.
 
@@ -404,4 +404,5 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-11-18 | Durées recalées sur le réel (temps de session, pauses comprises) : 0.1 environ 1 h 20, 0.2 et 0.3 environ 50 min chacune (estimées une demi-journée chacune) ; 1.0 environ 2 h 45, 1.1 environ 3 h 45, 1.2 environ 3 h (estimées une journée chacune). Le chapitre 0 passe de 1 à 0,5 jour ; l'estimation du chapitre 1 (2 jours) tient, seules les étapes étaient surestimées : une étape vaut environ une demi-journée. Chapitres suivants inchangés, à recaler à la fin du chapitre 2. |
 | 2026-11-23 | Étape 2.1 : palantir-java-format (4 espaces comme `.editorconfig`, adapté aux streams) plutôt que google-java-format ; formatage à l'enregistrement de VSCode désactivé pour Java, `./mvnw spotless:apply` avant commit, `spotless:check` dans `verify`. NullAway inclus (et non optionnel) en `ERROR`, mode `OnlyNullMarked` ; tests qui passent `null` exprès annotés `@SuppressWarnings("NullAway")` méthode par méthode. Avertissements de compilation traités comme des erreurs (`failOnWarning`). |
 | 2026-11-25 | Étape 2.2 : PIT avec le groupe de mutateurs `STRONGER` (`DEFAULTS` tue 100 % des mutants du projet sans rien révéler, `ALL` produit des mutants équivalents) ; PIT dans `verify` avec un seuil, `-DskipPitest` pour un build local rapide ; restriction aux tests unitaires à prévoir quand les tests Spring arriveront. Seuils JaCoCo et PIT fixés par Vincent comme planchers. Failsafe vu en théorie seulement, configuré au premier test `*IT` (chapitre 4). |
+| 2026-12-07 | Étape 2.3 en révision (Vincent connaît GitHub Actions) : un seul cycle, théorie limitée à ce qui est propre à Java et Maven. Exemples non exécutés avant publication, à la demande de Vincent : vérifiés contre la documentation des actions et par lecture YAML, la PR de Vincent sert de première exécution. |
 | 2026-11-18 | Traduction des messages de l'API (erreurs de validation selon `Accept-Language`) ajoutée à l'étape 7.1. Traduction du contenu des recettes : en attente, à décider en fin de projet. |

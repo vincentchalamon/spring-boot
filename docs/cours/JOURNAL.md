@@ -6,8 +6,8 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 2.2 validée. Prochaine étape : 2.3 (CI GitHub Actions et Dependabot), pas encore rédigée.
-- **Prochaine action** : `git switch main && git pull`, puis demander "On attaque l'étape 2.3" ; Claude rédige `etape-2.3.md`.
+- **Étape en cours** : 2.3 (CI GitHub Actions et Dependabot), rédigée, pas commencée.
+- **Prochaine action** : nouvelle session conseillée ; lire la théorie de [l'étape 2.3](chapitre-02/etape-2.3.md), puis la pratique 1 (branche `ch02/03-ci` depuis `main` à jour).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
