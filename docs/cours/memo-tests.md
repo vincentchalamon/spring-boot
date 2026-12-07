@@ -90,7 +90,26 @@ Imports : `org.junit.jupiter.params.ParameterizedTest`, `org.junit.jupiter.param
 | ensemble : contenu sans ordre | `assertThat(set).containsExactlyInAnyOrder("a", "b")` |
 | vide | `assertThat(list).isEmpty()` |
 
-Données partagées entre tests : une constante `private static final List<...> CATALOG = List.of(...)`.
+Données partagées entre tests : une constante `private static final List<...> CATALOG = List.of(...)`. Elle ne tue aucun mutant PIT : la valeur à vérifier se construit dans le test.
+
+## Couverture et mutation
+
+Détails : [étape 2.2](chapitre-02/etape-2.2.md).
+
+- **Couvert** (JaCoCo) : exécuté par au moins un test. Une branche : une issue (vraie ou fausse) d'une condition ; `a || b` en compte 4.
+- **Tué** (PIT) : la modification du code fait échouer au moins un test.
+- Rapports : `target/site/jacoco/index.html`, `target/pit-reports/index.html`.
+- PIT seul : `./mvnw test-compile pitest:mutationCoverage` ; build sans PIT : `./mvnw verify -DskipPitest`.
+
+Lexique PIT : ce que le code fait maintenant, et le test qui manque.
+
+- `changed conditional boundary` : `<` devient `<=` (ou l'inverse). Il manque un test à la borne exacte.
+- `replaced equality check with false` : une condition ne refuse plus rien. Il manque un cas refusé par elle seule.
+- `replaced equality check with true` : une condition refuse tout. Il manque un cas valide qui passe par là.
+- `replaced return value with ""` (ou `true`, `null`, `0`) : la méthode renvoie une valeur fixe. Son résultat n'est vérifié par aucune assertion.
+- `removed call to ...` : un appel est supprimé. Son effet n'est vérifié par aucun test.
+
+Une condition `a || b || c` n'est vraiment testée que si, pour chacune, un cas est refusé par elle seule.
 
 ## Lancer les tests
 

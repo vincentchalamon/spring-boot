@@ -151,6 +151,10 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 - `./mvnw -ntp clean verify` : commande de référence (Enforcer, compilation avec Error Prone et NullAway, tests, `spotless:check`).
 - `./mvnw -ntp spotless:apply` : formatage du code Java (palantir-java-format), avant chaque commit. VSCode ne formate pas le Java à l'enregistrement.
 - `./mvnw -ntp test -Dtest='FooTest#bar'` : un seul test.
+- `./mvnw -ntp verify -DskipPitest` : build complet sans PIT, plus rapide en local.
+- `./mvnw -ntp test-compile pitest:mutationCoverage` : tests de mutation seuls.
+- Seuils dans `verify` : JaCoCo `LINE` 0.75 et `BRANCH` 0.90, PIT 85 (mutateurs `STRONGER`).
+- Rapports : `target/site/jacoco/index.html` (couverture), `target/pit-reports/index.html` (mutation).
 - Les erreurs Error Prone et NullAway n'apparaissent que via Maven, pas dans VSCode.
 
 À compléter au fil du cours (chapitres 2-3).

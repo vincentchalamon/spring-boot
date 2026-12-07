@@ -6,11 +6,21 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 2.2 (couverture et tests de mutation), rédigée, pas commencée.
-- **Prochaine action** : lire la théorie du cycle A de [l'étape 2.2](chapitre-02/etape-2.2.md), puis A1 (branche `ch02/02-coverage-mutation` depuis `main` à jour).
+- **Étape en cours** : 2.2 validée. Prochaine étape : 2.3 (CI GitHub Actions et Dependabot), pas encore rédigée.
+- **Prochaine action** : `git switch main && git pull`, puis demander "On attaque l'étape 2.3" ; Claude rédige `etape-2.3.md`.
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-07 - Étape 2.2 validée
+
+- **Fait** : JaCoCo (agent, rapport, seuils `LINE` 0.75 et `BRANCH` 0.90) ; PIT dans `verify` (mutateurs `STRONGER`, seuil 85) ; cas `" g"` et `"250 "` ajoutés à `rejectsInvalidInputFormat`, 32 mutants tués sur 32. PR #23. Cycle A et théorie B entre le 2026-12-03 et le 2026-12-07.
+- **Initiatives** : configuration de PIT écrite dès la théorie (comme en 2.1) ; retour sur la lisibilité des messages de PIT, d'où le lexique du mémo tests.
+- **Corrigé en revue** : seuil `LINE` égal à la valeur actuelle et `BRANCH` très bas (remontés avec une marge, sur recommandation de Claude) ; titre de PR `chore:` puis trop long ; description : `STRONGER` sans raison, entrées ajoutées non nommées, erreurs volontaires absentes, JaCoCo décrit comme mesurant "un seuil de tests écrit".
+- **Appris** : agent Java et propriété `argLine` ; lignes et branches ; mutants tués, survivants, équivalents ; test strength ; groupes de mutateurs ; tests aux bornes ; une condition d'un `||` testée seulement si un cas est refusé par elle seule ; JaCoCo (chaque condition vraie et fausse) contre PIT (chaque condition indispensable).
+- **Flou** : nombre de branches de `a || b` (répondu 2 au lieu de 4) ; tests aux bornes (question non comprise, acquise après le calcul pas à pas de `signum`, puis bonne réponse sur `1.25`) ; B2 bloqué : solution montrée à la demande, mais raisonnement retrouvé seul à partir du tableau des conditions ; question 2 de validation ("je ne sais pas"), expliquée.
+- **À consolider** : description de PR, troisième PR de suite (mergée avec des manques assumés) ; le modèle de PR est enrichi pour guider (invites "choix technique et raison", "erreurs volontaires") ; conception des cas de test (bornes, conditions combinées) : à reprendre dans le rituel de rappel, et à surveiller au bilan 1.
+- **Cours** : lexique PIT dans le mémo tests, piège "messages de PIT peu parlants", modèle de PR enrichi à la demande de Vincent ; section "Commandes" de `CLAUDE.md` complétée.
 
 ## 2026-11-25 - Préparation de l'étape 2.2
 

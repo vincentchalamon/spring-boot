@@ -123,7 +123,7 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
   - Livrable : configuration dans le `pom.xml` et `.mvn/jvm.config` ; projet reformaté ; avertissement `StringSplitter` de `Quantity.parse` traité ; `./mvnw verify` échoue sur un code mal formaté ou une erreur détectée.
   - Validation : démonstration d'un échec puis d'un succès.
 
-- [ ] **2.2 Couverture et tests de mutation**
+- [x] **2.2 Couverture et tests de mutation**
   - Objectif : mesurer la qualité des tests, pas seulement leur présence.
   - Notions : JaCoCo (agent, `argLine`, lignes et branches, rapport, seuil minimal) ; PIT (équivalent d'Infection) : mutants tués ou survivants, score de mutation, test strength, groupes de mutateurs ; Surefire vs Failsafe (tests unitaires vs tests d'intégration, théorie seulement).
   - Livrable : rapport JaCoCo avec seuil ; PIT dans `verify` avec seuil (mutateurs `STRONGER`) ; cas de test ajoutés à `Quantity.parse` pour tuer les survivants.
