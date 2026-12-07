@@ -7,7 +7,7 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 ## Reprise
 
 - **Étape en cours** : bilan 1 (record `Step`), fin de la phase guidée. Chapitre 2 terminé.
-- **Prochaine action** : nouvelle session ; Claude rédige l'énoncé du bilan 1, puis Vincent le réalise sans exemple (branche `bilan-1/step` depuis `main` à jour).
+- **Prochaine action** : lire [l'énoncé du bilan 1](bilan-1.md), puis le réaliser sans exemple (branche `bilan-1/step` depuis `main` à jour).
 - **À faire** : recaler les durées des chapitres suivants (prévu en fin de chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
