@@ -100,6 +100,6 @@ class QuantityTest {
 
     @Test
     void uselessTest() {
-        Quantity.parse("250 g");
+        assertThat(Quantity.parse("250 g")).isEqualTo(new Quantity(new BigDecimal("250"), Unit.GRAM));
     }
 }
