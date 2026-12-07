@@ -6,8 +6,9 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 2.4 (revue de code par Claude), pas encore rédigée.
-- **Prochaine action** : Claude rédige [l'étape 2.4](chapitre-02/README.md) ; puis lecture de la théorie et branche `ch02/04-claude-review` depuis `main` à jour.
+- **Étape en cours** : 2.4 (revue de code par Claude), rédigée, pas commencée.
+- **Prochaine action** : nouvelle session ; lire la théorie de [l'étape 2.4](chapitre-02/etape-2.4.md), puis la pratique 1 (branche `ch02/04-claude-review` depuis `main` à jour).
+- **À trancher** : PR Dependabot #28 (Maven 3.9.16 vers 3.10.2), alors que la stack prévoit Maven 3.9.x.
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
