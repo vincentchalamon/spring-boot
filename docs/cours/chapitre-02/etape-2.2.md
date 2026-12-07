@@ -11,16 +11,16 @@
 
 Avancement :
 
-- [ ] A1. Créer la branche
-- [ ] A2. JaCoCo : agent et rapport
-- [ ] A3. Lire le rapport
-- [ ] A4. Un seuil de couverture (avec une erreur volontaire)
-- [ ] B1. PIT : premier lancement
-- [ ] B2. Lire le rapport et tuer les mutants
-- [ ] B3. Un cas de test retiré (erreur volontaire)
-- [ ] B4. PIT dans le build
-- [ ] B5. Committer et ouvrir la PR
-- [ ] Validation en session
+- [x] A1. Créer la branche
+- [x] A2. JaCoCo : agent et rapport
+- [x] A3. Lire le rapport
+- [x] A4. Un seuil de couverture (avec une erreur volontaire)
+- [x] B1. PIT : premier lancement
+- [x] B2. Lire le rapport et tuer les mutants
+- [x] B3. Un cas de test retiré (erreur volontaire)
+- [x] B4. PIT dans le build
+- [x] B5. Committer et ouvrir la PR
+- [x] Validation en session
 
 Astuce : `Ctrl+Shift+O` affiche le plan du document.
 
@@ -516,6 +516,7 @@ Pour l'instant, rien à configurer : on y reviendra quand le premier test `*IT` 
 - **Une donnée construite dans une constante `static final` du test** : constaté sur `shop`, les produits de `CATALOG` ne tuent aucun mutant (le `0.95 EUR` aurait dû tuer celui de la borne des décimales). Pour tuer un mutant, construisez la valeur dans le test lui-même.
 - **Survivant sans test possible** : un mutant peut être équivalent (aucun comportement observable ne change). Rare avec `STRONGER`, fréquent avec `ALL`. On le note, on ne le poursuit pas.
 - **Viser 100 %** : comme pour la couverture, le seuil est un plancher. Un survivant se lit d'abord comme une question : "ce cas mérite-t-il un test ?"
+- **Messages de PIT peu parlants** : PIT dit quel changement du code passe inaperçu, jamais quel cas de test manque. Traduisez la description (lexique dans le [mémo tests](../memo-tests.md)), puis cherchez l'entrée qui ferait une différence entre l'original et le mutant.
 
 ### Vérifiez votre compréhension
 
@@ -624,10 +625,10 @@ En session, Claude :
 
 Points vérifiables :
 
-- [ ] `./mvnw clean verify` produit les rapports `target/site/jacoco/index.html` et `target/pit-reports/index.html`.
-- [ ] Les seuils de JaCoCo et de PIT sont des planchers justifiés, pas des valeurs au hasard.
-- [ ] Le score de mutation de `Quantity` est de 100 %, grâce à des cas ajoutés au test paramétré existant.
-- [ ] Retirer un cas de borne fait survivre un mutant (démontré en B3).
+- [x] `./mvnw clean verify` produit les rapports `target/site/jacoco/index.html` et `target/pit-reports/index.html`.
+- [x] Les seuils de JaCoCo et de PIT sont des planchers justifiés, pas des valeurs au hasard.
+- [x] Le score de mutation de `Quantity` est de 100 %, grâce à des cas ajoutés au test paramétré existant.
+- [x] Retirer un cas de borne fait survivre un mutant (démontré en B3).
 
 Questions "expliquez" :
 
