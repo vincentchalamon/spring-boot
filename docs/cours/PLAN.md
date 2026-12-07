@@ -43,8 +43,8 @@ Syntaxe de référence : [mémo Java pour un développeur PHP](memo-java-pour-ph
 |---|---|---|---|
 | 0. Environnement et dépôt | guidée | 0,5 | terminé |
 | 1. Java moderne, sans framework | guidée | 2 | terminé |
-| 2. Qualité et CI | guidée | 1,5 | en cours |
-| Bilan 1. Étapes de recette | bilan | 0,5 | à faire |
+| 2. Qualité et CI | guidée | 1,5 | terminé |
+| Bilan 1. Étapes de recette | bilan | 0,5 | en cours |
 | 3. Fondamentaux Spring Boot | semi-guidée | 2 | à faire |
 | 4. Persistance | semi-guidée | 2,5 | à faire |
 | 5. API REST : lecture | semi-guidée | 2 | à faire |
@@ -135,7 +135,7 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
   - Livrable : `.github/workflows/ci.yml`, `.github/dependabot.yml`, statut CI requis sur `main`.
   - Validation : une PR rouge est bloquée, une PR verte est mergeable.
 
-- [ ] **2.4 Revue de code par Claude**
+- [x] **2.4 Revue de code par Claude**
   - Objectif : une revue pédagogique automatique sur chaque PR.
   - Notions : `anthropics/claude-code-action` (mode automation avec `prompt`), secret GitHub (jeton `claude setup-token`), `GITHUB_TOKEN` plutôt que l'application Claude, déclencheurs (`pull_request` : `opened`, `ready_for_review` ; mention `@claude` via `issue_comment`), permissions minimales (`contents: read`, `pull-requests: write`), `--allowedTools`, prompt qui renvoie aux règles de revue de `CLAUDE.md` (expliquer sans corriger), `include_fix_links: false`.
   - Livrable : `.github/workflows/claude-review.yml`.
@@ -406,4 +406,6 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-11-25 | Étape 2.2 : PIT avec le groupe de mutateurs `STRONGER` (`DEFAULTS` tue 100 % des mutants du projet sans rien révéler, `ALL` produit des mutants équivalents) ; PIT dans `verify` avec un seuil, `-DskipPitest` pour un build local rapide ; restriction aux tests unitaires à prévoir quand les tests Spring arriveront. Seuils JaCoCo et PIT fixés par Vincent comme planchers. Failsafe vu en théorie seulement, configuré au premier test `*IT` (chapitre 4). |
 | 2026-12-07 | Étape 2.3 en révision (Vincent connaît GitHub Actions) : un seul cycle, théorie limitée à ce qui est propre à Java et Maven. Exemples non exécutés avant publication, à la demande de Vincent : vérifiés contre la documentation des actions et par lecture YAML, la PR de Vincent sert de première exécution. |
 | 2026-12-07 | Étape 2.4 : pas de `/install-github-app` ni d'application Claude. La commande écrirait le workflow à la place de Vincent, et le jeton de l'application peut écrire dans le code. L'action reçoit `GITHUB_TOKEN`, limité à `contents: read` et `pull-requests: write` (commentaires signés `github-actions[bot]`). Jeton Claude : `CLAUDE_CODE_OAUTH_TOKEN`. Revue non requise dans la ruleset. Exemples non exécutés avant publication (même raison qu'en 2.3). |
+| 2026-12-07 | Étape 2.4, choix de Vincent : le `if` du workflow n'accepte que l'auteur `OWNER` (PR et commentaire), en plus du contrôle du droit d'écriture fait par l'action ; il évite de démarrer un runner pour un tiers et exclut Dependabot. `synchronize` essayé puis retiré (revue complète et doublons à chaque push) : une nouvelle revue se demande par `@claude`. |
+| 2026-12-07 | Maven 3.10.x accepté (PR Dependabot #28, mergée par Vincent) : l'Enforcer `[3.9,4)` l'autorise, Maven 4 reste hors périmètre. |
 | 2026-11-18 | Traduction des messages de l'API (erreurs de validation selon `Accept-Language`) ajoutée à l'étape 7.1. Traduction du contenu des recettes : en attente, à décider en fin de projet. |

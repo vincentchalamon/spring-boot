@@ -136,7 +136,7 @@ Même règle d'or que ci-dessus, y compris pour la GitHub Action de revue :
 Toujours utiliser la **dernière version stable** au moment de l'étape : la vérifier (start.spring.io, `https://repo1.maven.org/maven2/<groupe>/<artefact>/maven-metadata.xml`, notes de version) plutôt que se fier à sa mémoire. Pas de version milestone / RC.
 
 - Java 25 (LTS, Eclipse Temurin via SDKMAN)
-- Maven 3.9.x via Maven Wrapper (Maven 4 encore en RC en novembre 2026)
+- Maven 3.10.x via Maven Wrapper (Maven 4 encore en RC en novembre 2026)
 - Spring Boot 4.2.x (Spring Framework 7, Jackson 3, JSpecify), dépendances gérées par le BOM Spring Boot autant que possible
 - PostgreSQL, Flyway, Spring Data JPA (Hibernate)
 - springdoc-openapi 3.x

@@ -6,12 +6,23 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 2.4 (revue de code par Claude), rédigée, pas commencée.
-- **Prochaine action** : nouvelle session ; lire la théorie de [l'étape 2.4](chapitre-02/etape-2.4.md), puis la pratique 1 (branche `ch02/04-claude-review` depuis `main` à jour).
-- **À trancher** : PR Dependabot #28 (Maven 3.9.16 vers 3.10.2), alors que la stack prévoit Maven 3.9.x.
+- **Étape en cours** : bilan 1 (record `Step`), fin de la phase guidée. Chapitre 2 terminé.
+- **Prochaine action** : nouvelle session ; Claude rédige l'énoncé du bilan 1, puis Vincent le réalise sans exemple (branche `bilan-1/step` depuis `main` à jour).
+- **À faire** : recaler les durées des chapitres suivants (prévu en fin de chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-07 - Étape 2.4 validée, chapitre 2 terminé
+
+- **Fait** : `.github/workflows/claude-review.yml` (mode automation, `GITHUB_TOKEN`, `contents: read` et `pull-requests: write`, `--allowedTools` restreint, `include_fix_links: false`) ; secret `CLAUDE_CODE_OAUTH_TOKEN`. PR #30. PR de test #31 : test sans assertion signalé en bloquant sans le correctif, aucune revue au push, nouvelle revue sur `@claude` qui ne le signale plus (et repère un test redondant).
+- **Initiatives** : filtre `author_association == 'OWNER'` sur les deux déclencheurs, condition `dependabot` devenue inutile supprimée ; essai de `synchronize` et `reopened`, retirés après discussion.
+- **Corrigé en revue** : numéro de PR vide sur `issue_comment` (signalé par la revue de Claude) ; "bloquant" de la revue sur l'auteur du commentaire surclassé (l'action vérifie déjà le droit d'écriture).
+- **Appris** : modes automation et tag ; deux jetons (Claude, GitHub) ; `issue_comment` lancé depuis `main`, d'où une mention sans effet avant le merge et un run absent de l'onglet Checks de la PR (suivi via Actions ou `gh run watch`) ; `CLAUDE.md` repris de la branche de base.
+- **Flou** : question 1 de validation, seul le filtre du workflow cité, pas le contrôle du droit d'écriture fait par l'action ; question 3, "idem pour le workflow" : faux sur `pull_request`, où GitHub exécute la version du workflow de la PR (vu en direct : `synchronize` a tourné depuis la branche).
+- **À consolider** : description de PR, "Pourquoi" sans les choix techniques (`GITHUB_TOKEN`, pas de `synchronize`) alors que la case était cochée.
+- **Revue de Claude** : un écart à la règle d'or (expression exacte donnée dans une direction de correction) sur la première revue, non répété ensuite. `CLAUDE.md` inchangé, à surveiller.
+- **Cours** : pièges "run de la mention absent de la PR" et "workflow modifié dans une PR" ajoutés à l'étape 2.4.
 
 ## 2026-12-07 - Étape 2.3 validée
 
