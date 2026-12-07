@@ -11,12 +11,12 @@
 
 Avancement :
 
-- [ ] 1. Créer la branche
-- [ ] 2. Enregistrer le secret
-- [ ] 3. Écrire le workflow
-- [ ] 4. Ouvrir la PR et lire la revue
-- [ ] 5. Une PR de test (erreur volontaire)
-- [ ] Validation en session
+- [x] 1. Créer la branche
+- [x] 2. Enregistrer le secret
+- [x] 3. Écrire le workflow
+- [x] 4. Ouvrir la PR et lire la revue
+- [x] 5. Une PR de test (erreur volontaire)
+- [x] Validation en session
 
 Astuce : `Ctrl+Shift+O` affiche le plan du document.
 
@@ -184,6 +184,13 @@ N'importe qui peut commenter `@claude` sur votre dépôt. Ce qui protège le sec
 - **`CLAUDE.md` modifié dans une PR** : la revue de cette PR applique encore la version de `main` (point 2 ci-dessus).
 - **Jeton dans l'historique du shell** : `gh secret set` sans `--body` demande la valeur de façon interactive. Ne la collez jamais dans une commande ni dans un fichier.
 - **Commentaires signés `github-actions[bot]`** : c'est attendu avec `GITHUB_TOKEN`, ce n'est pas une erreur.
+- **Run de la mention absent de la PR** : un run `issue_comment` tourne sur le commit de `main`, pas sur celui de la PR. L'onglet Checks de la PR ne l'affiche donc pas. Suivez-le depuis l'onglet Actions, ou en ligne de commande :
+
+  ```bash
+  gh run watch $(gh run list --workflow "Claude review" --limit 1 --json databaseId --jq '.[0].databaseId')
+  ```
+
+- **Workflow modifié dans une PR** : sur `pull_request`, GitHub exécute la version du workflow qui est dans la PR, pas celle de `main`. Seuls `CLAUDE.md` et `.claude/` sont repris de `main`, par l'action. Ce qui protège le secret : seul un auteur avec droit d'écriture peut pousser une branche du dépôt, et les runs des PR venant de forks ne reçoivent pas les secrets.
 
 ### Vérifiez votre compréhension
 
@@ -324,11 +331,11 @@ En session, Claude :
 
 Points vérifiables :
 
-- [ ] Le workflow lance une revue à l'ouverture d'une PR et sur une mention `@claude`, ni sur un brouillon ni pour Dependabot.
-- [ ] Les permissions se limitent à `contents: read` et `pull-requests: write`, avec `GITHUB_TOKEN`.
-- [ ] Le jeton Claude est un secret du dépôt, absent du code et de l'historique.
-- [ ] Les revues sont conformes à `CLAUDE.md` : classées, sans code corrigé, sans lien "Fix this".
-- [ ] La revue n'est pas un statut requis dans la ruleset.
+- [x] Le workflow lance une revue à l'ouverture d'une PR et sur une mention `@claude`, ni sur un brouillon ni pour Dependabot.
+- [x] Les permissions se limitent à `contents: read` et `pull-requests: write`, avec `GITHUB_TOKEN`.
+- [x] Le jeton Claude est un secret du dépôt, absent du code et de l'historique.
+- [x] Les revues sont conformes à `CLAUDE.md` : classées, sans code corrigé, sans lien "Fix this".
+- [x] La revue n'est pas un statut requis dans la ruleset.
 
 Questions "expliquez" :
 
