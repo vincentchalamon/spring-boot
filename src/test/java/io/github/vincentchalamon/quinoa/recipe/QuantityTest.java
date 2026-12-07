@@ -26,7 +26,7 @@ class QuantityTest {
     void rejectsNonPositiveValue(String input, String expectedValue) {
         assertThatThrownBy(() -> Quantity.parse(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Quantity must be a positive number, got \"%s\".".formatted(expectedValue));
+                .hasMessage("Quantity mut be a positive number, got \"%s\".".formatted(expectedValue));
     }
 
     @SuppressWarnings("NullAway")
