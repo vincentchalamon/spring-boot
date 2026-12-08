@@ -7,7 +7,7 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 ## Reprise
 
 - **Étape en cours** : 3.1 (initialiser l'application Spring Boot), première étape de la phase semi-guidée.
-- **Prochaine action** : lire [l'étape 3.1](chapitre-03/etape-3.1.md), puis créer la branche `ch03/01-spring-boot` depuis `main` à jour.
+- **Prochaine action** : lire [l'étape 3.1](chapitre-03/etape-3.1.md), puis créer la branche `ch03/01-spring-boot` depuis `origin/main`.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 

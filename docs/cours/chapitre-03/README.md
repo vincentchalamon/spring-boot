@@ -23,7 +23,7 @@ Chaque étape rapproche le projet d'une vraie application :
 1. étape 3.1 : l'application démarre, `GET /actuator/health` renvoie `UP` ;
 2. étape 3.2 : vos classes deviennent des beans, injectés par constructeur ;
 3. étape 3.3 : la configuration est typée et validée au démarrage ;
-4. étape 3.4 : PostgreSQL démarre avec l'application (Docker Compose), premier test `@SpringBootTest`.
+4. étape 3.4 : PostgreSQL démarre avec l'application (Docker Compose), `health` inclut l'état de la base, premier test `@SpringBootTest`. La 3.1 se contente du endpoint par défaut ; la configuration d'Actuator (exposition, contenu de `health`) se fait ici.
 
 ## Parallèle Symfony
 

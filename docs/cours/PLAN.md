@@ -175,7 +175,7 @@ Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQ
 
 - [ ] **3.4 Docker Compose et Actuator**
   - Objectif : environnement local reproductible en une commande.
-  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), Actuator (`health`, `info`, exposition des endpoints), premier test `@SpringBootTest`.
+  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), configuration d'Actuator (`health` enrichi par la base, `info`, exposition des endpoints ; la 3.1 n'utilise que le endpoint par défaut), premier test `@SpringBootTest`.
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
   - Validation : `health` inclut l'état de la base de données.
 

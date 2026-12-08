@@ -163,19 +163,31 @@ Objectif : le projet du cours démarre comme l'exemple, `verify` et les seuils i
 ### 1. Créer la branche
 
 ```bash
-git switch main && git pull
-git switch -c ch03/01-spring-boot
+git fetch origin
+git switch -c ch03/01-spring-boot origin/main
 ```
 
 ### 2. Explorer un projet généré (sandbox)
 
-Générez le projet de référence dans `sandbox/3.1/` (commande de la théorie), lancez-le, appelez `/actuator/health`, arrêtez-le (Ctrl+C).
+Générez le projet de référence dans `sandbox/3.1/` (commande de la théorie), lancez-le, appelez `/actuator/health` depuis un second terminal.
 
 Gardez-le sous la main : c'est votre référence pour la sous-étape 3.
 
 **Résultat attendu** : `{"groups":["liveness","readiness"],"status":"UP"}`.
 
-**Erreur volontaire** : relancez `spring-boot:run` dans un second terminal sans arrêter le premier. Pas de message aimable : une pile d'exceptions. Lisez-la de bas en haut, comme appris en 1.0 : la cause racine est le dernier `Caused by` (`java.net.BindException: Adresse déjà utilisée`). Les intermédiaires (`Connector failed to start`, `Unable to start embedded Tomcat server`) racontent la propagation.
+**Erreur volontaire** : le premier terminal toujours ouvert, relancez `spring-boot:run` dans le second. Pas de message aimable : une pile d'exceptions. Sortie réelle, réduite aux lignes `Caused by` :
+
+```
+ERROR 3355179 --- [shop] [  restartedMain] o.s.boot.SpringApplication : Application run failed
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat server
+Caused by: java.lang.IllegalArgumentException: Connector [Connector["http-nio-8080"]] failed to start
+Caused by: org.apache.catalina.LifecycleException: Protocol handler start failed
+Caused by: java.net.BindException: Adresse déjà utilisée
+```
+
+Lisez-la de bas en haut, comme appris en 1.0 : la cause racine est le dernier `Caused by` (le message `Adresse déjà utilisée` suit la locale du système), les intermédiaires racontent la propagation. Spring Boot sait afficher un bloc `APPLICATION FAILED TO START` plus lisible pour certaines erreurs, mais pas ici : la pile reste votre outil.
+
+Arrêtez ensuite la première application (Ctrl+C dans le premier terminal).
 
 > **Point d'arrêt** : rien à committer, le sandbox reste local.
 
@@ -187,7 +199,9 @@ Adaptez le `pom.xml` du projet en comparant avec celui du sandbox :
 - les trois dépendances Spring Boot de l'exemple et le `spring-boot-maven-plugin` ;
 - faites le ménage : tout ce que le parent gère désormais (versions de dépendances, `junit-bom`, versions de plugins) sort de votre POM. Vos configurations (Error Prone, seuils JaCoCo et PIT, Spotless, Enforcer) restent.
 
-Pour savoir si une version est gérée par le parent : `./mvnw dependency:tree` ou la [liste des versions gérées](https://docs.spring.io/spring-boot/4.2/appendix/dependency-versions/coordinates.html).
+Pour savoir ce que le parent gère : `./mvnw -ntp help:effective-pom` (le POM complet après héritage) ou la [liste des versions gérées](https://docs.spring.io/spring-boot/4.2/appendix/dependency-versions/coordinates.html).
+
+**Piège** : ne retirez une version que si celle du parent est au moins égale à la vôtre, sinon vous rétrogradez en silence. Un cas concret dans ce POM : le parent gère Enforcer en 3.6.3, plus ancien que votre 3.7.0.
 
 **Résultat attendu** : `./mvnw -ntp clean verify` passe, seuils inchangés, sans aucune balise `<version>` devenue inutile.
 
