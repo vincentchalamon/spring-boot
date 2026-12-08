@@ -6,12 +6,25 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : bilan 1 (record `Step`), fin de la phase guidée. Chapitre 2 terminé.
-- **Prochaine action** : lire [l'énoncé du bilan 1](bilan-1.md), puis le réaliser sans exemple (branche `bilan-1/step` depuis `main` à jour).
-- **À faire** : recaler les durées des chapitres suivants (prévu en fin de chapitre 2).
+- **Étape en cours** : 3.1 (initialiser l'application Spring Boot), première étape de la phase semi-guidée.
+- **Prochaine action** : lire [l'étape 3.1](chapitre-03/etape-3.1.md), puis créer la branche `ch03/01-spring-boot` depuis `main` à jour.
+- **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-08 - Bilan 1 validé, phase guidée terminée
+
+- **Fait** : record `Step` (texte obligatoire strippé, durée `@Nullable` strictement positive) ; `Step.totalDuration` en stream (`map` / `filter` / `reduce`) renvoyant `Optional<Duration>` ; `toString` au format humain ("1h 35m") ; tests paramétrés, 100 % de couverture, tous les mutants tués. PR #34, sans exemple fourni, `Duration` découverte seul dans la Javadoc.
+- **Initiatives** : `toString` lisible (hors énoncé, accepté : l'affichage final reste au front) ; `parse("Préchauffer... 10 minutes")` envisagée puis écartée seul (KISS, hors périmètre) ; question métier posée sur les recettes sans durée, qui a mené à `Optional`.
+- **Corrigé en revue** : `totalDuration` levait une `IllegalArgumentException` pour une liste vide ou sans durée (cas métier normal, pas une erreur) : passage à `Optional<Duration>` (bloquant) ; méthode `public` dans un record package-private ; `toString` non testé sur plusieurs unités (la regex n'était pas exercée, et PIT ne mute pas les regex) ; branche `steps.isEmpty()` redondante avec le test du total à zéro (code mort, source de mutant équivalent) ; `equals(Duration.ZERO)` remplacé par `isZero()` ; description de PR (appel statique écrit comme un appel d'instance, justifications absentes, sortie Maven recopiée de tête, liens Javadoc Java 8).
+- **Appris** : `Optional` est un type de retour, pas un type de composant ni de paramètre (convention des auteurs ; JPA et Jackson mappent `null`, pas `Optional`) ; `isPresent()` + `get()` est un null-check déguisé, préférer `map` / `orElse` / `ifPresentOrElse` ; un mutant PIT est une modification du code compilé, pas une entrée de test ; un mutant survivant signale un test manquant ou du code mort (mutant équivalent).
+- **Flou** : mutant confondu avec une entrée de test (répondu "une liste contenant null") ; relire un rapport PIT ensemble au chapitre 3.
+- **Ressenti de Vincent** : les descriptions de PR demandées semblent parfois trop longues ("le code est plus explicite", "une longue description = faux signal de complexité"). Accord trouvé : viser court, sans paraphraser le code ; l'exigence porte sur la fidélité et la raison de chaque choix non évident, pas sur le volume (décision dans le plan).
+- **Grille de compétences** :
+  - acquis : record, constructeur compact, méthode statique ; nullité (JSpecify, `requireNonNull`) ; collections et streams ; tests (paramétrés, bornes, exceptions) ; chaîne qualité (seuils inchangés, CI verte) ; lecture de Javadoc (`Duration`) ;
+  - à consolider : `Optional` (premier réflexe exception, puis `isPresent()` + `get()`) ; description de PR (trois itérations) ; mutation testing (mutant vs entrée de test).
+- **Décision** : la phase guidée est terminée ; le chapitre 3 démarre en semi-guidé, comme prévu au plan.
 
 ## 2026-12-07 - Étape 2.4 validée, chapitre 2 terminé
 

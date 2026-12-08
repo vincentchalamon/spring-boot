@@ -12,11 +12,11 @@
 
 Avancement :
 
-- [ ] 1. Créer la branche
-- [ ] 2. Le record `Step` et ses invariants
-- [ ] 3. La durée totale d'une liste d'étapes
-- [ ] 4. Ouvrir la PR
-- [ ] Revue et grille de compétences
+- [x] 1. Créer la branche
+- [x] 2. Le record `Step` et ses invariants
+- [x] 3. La durée totale d'une liste d'étapes
+- [x] 4. Ouvrir la PR
+- [x] Revue et grille de compétences
 
 Ce bilan fixe le niveau d'accompagnement du chapitre 3.
 
@@ -122,10 +122,10 @@ Correction en deux temps :
 
 Points vérifiables :
 
-- [ ] Les 5 règles du record et les 3 règles de la durée totale sont respectées, et chacune a son test.
-- [ ] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
-- [ ] Les tests utilisent des tests paramétrés là où plusieurs entrées vérifient la même règle.
-- [ ] La description de PR est complète : chaque choix technique a sa raison, les erreurs volontaires sont décrites.
+- [x] Les 5 règles du record et les 3 règles de la durée totale sont respectées, et chacune a son test.
+- [x] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
+- [x] Les tests utilisent des tests paramétrés là où plusieurs entrées vérifient la même règle.
+- [x] La description de PR est complète : chaque choix technique a sa raison, les erreurs volontaires sont décrites.
 
 Questions "expliquez" :
 
