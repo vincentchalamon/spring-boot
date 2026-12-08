@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -38,6 +39,7 @@ class StepTest {
     @CsvSource(
             value = {
                 "Préchauffer le four à 180 °C, PT10M, Préchauffer le four à 180 °C (10m)",
+                "Cuir au four, PT1H35M, Cuir au four (1h 35m)",
                 // Test that text is stripped
                 "'Cuire au four ', PT1H, Cuire au four (1h)",
                 // Test with text without duration
@@ -58,25 +60,22 @@ class StepTest {
         Step step3 = new Step("Laisser reposer les lasagnes.", Duration.ofMinutes(5));
         Step step4 = new Step("Déguster les lasagnes.", null);
 
-        assertThat(Step.totalDuration(List.of(step1, step2, step3, step4))).isEqualTo(Duration.ofMinutes(45));
+        assertThat(Step.totalDuration(List.of(step1, step2, step3, step4)))
+                .isEqualTo(Optional.of(Duration.ofMinutes(45)));
     }
 
     @Test
-    void totalDurationReturnsAnErrorWhenGivenNullDurationSteps() {
+    void totalDurationReturnsEmptyOptionalWhenGivenNullDurationSteps() {
         Step step1 = new Step("Préchauffer le four à 180 °C.", null);
         Step step2 = new Step("Faire cuire les lasagnes.", null);
         Step step3 = new Step("Laisser reposer les lasagnes.", null);
         Step step4 = new Step("Déguster les lasagnes.", null);
 
-        assertThatThrownBy(() -> Step.totalDuration(List.of(step1, step2, step3, step4)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Step duration is empty.");
+        assertThat(Step.totalDuration(List.of(step1, step2, step3, step4))).isEmpty();
     }
 
     @Test
-    void totalDurationReturnsAnErrorWhenGivenEmptyList() {
-        assertThatThrownBy(() -> Step.totalDuration(Collections.emptyList()))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("List of steps is empty.");
+    void totalDurationReturnsEmptyOptionalWhenGivenEmptyList() {
+        assertThat(Step.totalDuration(Collections.emptyList())).isEmpty();
     }
 }

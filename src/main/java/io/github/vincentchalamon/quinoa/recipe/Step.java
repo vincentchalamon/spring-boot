@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 record Step(String text, @Nullable Duration duration) {
@@ -21,21 +22,19 @@ record Step(String text, @Nullable Duration duration) {
         }
     }
 
-    public static Duration totalDuration(List<Step> steps) {
+    static Optional<Duration> totalDuration(List<Step> steps) {
         if (steps.isEmpty()) {
-            throw new IllegalArgumentException("List of steps is empty.");
+            return Optional.empty();
         }
 
-        Duration totalDuration = steps.stream()
-                .map(step -> step.duration())
-                .filter(Objects::nonNull)
-                .reduce(Duration.ZERO, Duration::plus);
+        Duration totalDuration =
+                steps.stream().map(Step::duration).filter(Objects::nonNull).reduce(Duration.ZERO, Duration::plus);
 
         if (totalDuration.equals(Duration.ZERO)) {
-            throw new IllegalArgumentException("Step duration is empty.");
+            return Optional.empty();
         }
 
-        return totalDuration;
+        return Optional.of(totalDuration);
     }
 
     @Override
