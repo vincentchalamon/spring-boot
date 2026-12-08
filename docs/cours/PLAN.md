@@ -44,8 +44,8 @@ Syntaxe de référence : [mémo Java pour un développeur PHP](memo-java-pour-ph
 | 0. Environnement et dépôt | guidée | 0,5 | terminé |
 | 1. Java moderne, sans framework | guidée | 2 | terminé |
 | 2. Qualité et CI | guidée | 1,5 | terminé |
-| Bilan 1. Étapes de recette | bilan | 0,5 | en cours |
-| 3. Fondamentaux Spring Boot | semi-guidée | 2 | à faire |
+| Bilan 1. Étapes de recette | bilan | 0,5 | terminé |
+| 3. Fondamentaux Spring Boot | semi-guidée | 2 | en cours |
 | 4. Persistance | semi-guidée | 2,5 | à faire |
 | 5. API REST : lecture | semi-guidée | 2 | à faire |
 | 6. Contrat OpenAPI | semi-guidée | 1 | à faire |
@@ -145,7 +145,7 @@ Apport au projet : formatage, analyse statique, couverture, tests de mutation, C
 
 Détail : [bilan-1](bilan-1.md).
 
-- [ ] **Bilan 1 Record `Step`**
+- [x] **Bilan 1 Record `Step`**
   - Objectif : vérifier, sans exemple fourni, les acquis des chapitres 1 et 2 ; fixer le niveau d'accompagnement du chapitre 3.
   - Notions mobilisées : record et invariants, `Optional`, collections, streams, tests paramétrés, chaîne qualité complète. Petite nouveauté à découvrir seul dans la Javadoc : `java.time.Duration`.
   - Livrable : record `Step` (texte + durée optionnelle) et ses règles de validation, avec tests.
@@ -153,7 +153,7 @@ Détail : [bilan-1](bilan-1.md).
 
 ## Chapitre 3 - Fondamentaux Spring Boot
 
-Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQL en local via Compose.
+Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQL en local via Compose. Détail : [chapitre-03](chapitre-03/README.md).
 
 - [ ] **3.1 Initialiser l'application**
   - Objectif : passer du projet Maven pur à une application Spring Boot.
@@ -175,7 +175,7 @@ Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQ
 
 - [ ] **3.4 Docker Compose et Actuator**
   - Objectif : environnement local reproductible en une commande.
-  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), Actuator (`health`, `info`, exposition des endpoints), premier test `@SpringBootTest`.
+  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), configuration d'Actuator (`health` enrichi par la base, `info`, exposition des endpoints ; la 3.1 n'utilise que le endpoint par défaut), premier test `@SpringBootTest`.
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
   - Validation : `health` inclut l'état de la base de données.
 
@@ -411,3 +411,6 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-12-07 | Étape 2.4, choix de Vincent : le `if` du workflow n'accepte que l'auteur `OWNER` (PR et commentaire), en plus du contrôle du droit d'écriture fait par l'action ; il évite de démarrer un runner pour un tiers et exclut Dependabot. `synchronize` essayé puis retiré (revue complète et doublons à chaque push) : une nouvelle revue se demande par `@claude`. |
 | 2026-12-07 | Maven 3.10.x accepté (PR Dependabot #28, mergée par Vincent) : l'Enforcer `[3.9,4)` l'autorise, Maven 4 reste hors périmètre. |
 | 2026-11-18 | Traduction des messages de l'API (erreurs de validation selon `Accept-Language`) ajoutée à l'étape 7.1. Traduction du contenu des recettes : en attente, à décider en fin de projet. |
+| 2026-12-08 | Bilan 1 : `Step.totalDuration` renvoie `Optional<Duration>` (une recette sans minuteur est un cas normal, pas une erreur) ; `toString` au format humain accepté (initiative de Vincent ; l'affichage final reste au front) ; pas de `Step.parse` sur texte libre (hors périmètre, à rediscuter si le besoin apparaît). |
+| 2026-12-08 | Descriptions de PR, à la demande de Vincent : courtes, sans paraphraser le code. L'exigence porte sur la fidélité (sortie réelle des commandes) et sur la raison de chaque choix non évident, pas sur le volume. |
+| 2026-12-08 | Étape 3.1 : Spring Boot 4.2.0 (GA vérifiée sur Maven Central) via le parent `spring-boot-starter-parent` plutôt qu'un import de BOM (le projet n'a pas d'autre parent ; le parent apporte aussi les versions de plugins et la configuration par défaut). Boot 4 renomme les starters web : `spring-boot-starter-webmvc`, tests découpés (`-webmvc-test`, `-actuator-test`). |
