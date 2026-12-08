@@ -23,14 +23,10 @@ record Step(String text, @Nullable Duration duration) {
     }
 
     static Optional<Duration> totalDuration(List<Step> steps) {
-        if (steps.isEmpty()) {
-            return Optional.empty();
-        }
-
         Duration totalDuration =
                 steps.stream().map(Step::duration).filter(Objects::nonNull).reduce(Duration.ZERO, Duration::plus);
 
-        if (totalDuration.equals(Duration.ZERO)) {
+        if (totalDuration.isZero()) {
             return Optional.empty();
         }
 

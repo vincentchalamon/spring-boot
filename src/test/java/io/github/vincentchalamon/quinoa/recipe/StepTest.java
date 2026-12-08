@@ -39,7 +39,7 @@ class StepTest {
     @CsvSource(
             value = {
                 "Préchauffer le four à 180 °C, PT10M, Préchauffer le four à 180 °C (10m)",
-                "Cuir au four, PT1H35M, Cuir au four (1h 35m)",
+                "Cuire au four, PT1H35M, Cuire au four (1h 35m)",
                 // Test that text is stripped
                 "'Cuire au four ', PT1H, Cuire au four (1h)",
                 // Test with text without duration
