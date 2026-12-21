@@ -186,12 +186,12 @@ Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et l
 - [ ] **4.1 Migrations Flyway et premier test d'intégration**
   - Objectif : schéma versionné, jamais généré par Hibernate, vérifié contre un vrai PostgreSQL.
   - Notions : Flyway (équivalent de Doctrine Migrations), nommage `V1__...sql` ; Testcontainers 2 avec `@ServiceConnection` ; premier `@SpringBootTest` du projet (équivalent de `KernelTestCase`) ; Failsafe et tests `*IT` ; PIT limité aux tests unitaires (décision du 2026-11-25).
-  - Livrable : migration du schéma des recettes (recette, ingrédients ordonnés, étapes ordonnées) ; un test d'intégration qui démarre l'application contre PostgreSQL.
+  - Livrable : migration du schéma des recettes (recette, régimes, ingrédients ordonnés, étapes ordonnées) ; un test d'intégration qui démarre l'application contre PostgreSQL.
   - Validation : Flyway crée tout le schéma sur une base vierge (conteneur de test, ou base de dev recréée : par défaut, la base de Docker Compose survit entre deux lancements) ; CI verte (Docker disponible sur les runners).
 
 - [ ] **4.2 Entité Recipe**
   - Objectif : mapper le modèle avec JPA.
-  - Notions : `@Entity`, identifiant (UUID vs séquence), `spring.jpa.hibernate.ddl-auto=validate`, `@DataJpaTest` (premier test de slice), `@Enumerated(STRING)` (type, régime), `@Embeddable` (réutiliser `Quantity` / `Ingredient`), `@ElementCollection` + `@OrderColumn` pour les listes ordonnées, durée optionnelle d'une étape (`Duration`), température du four optionnelle (°C) ; contraintes JPA (constructeur sans argument, mutabilité) et pourquoi un record ne peut pas être une entité ; invariants de l'entité, dont le refus des ingrédients en double (`Ingredient.duplicateNames`, décision du 2026-11-18) ; `equals` / `hashCode` d'une entité.
+  - Notions : `@Entity`, identifiant (UUID vs séquence), `spring.jpa.hibernate.ddl-auto=validate`, `@DataJpaTest` (premier test de slice), `@Enumerated(STRING)` (type, régimes), régimes multiples (`Set<Diet>` en `@ElementCollection`), `@Embeddable` (réutiliser `Quantity` / `Ingredient`), `@ElementCollection` + `@OrderColumn` pour les listes ordonnées, durée optionnelle d'une étape (`Duration`), température du four optionnelle (°C) ; contraintes JPA (constructeur sans argument, mutabilité) et pourquoi un record ne peut pas être une entité ; invariants de l'entité, dont le refus des ingrédients en double (`Ingredient.duplicateNames`, décision du 2026-11-18) ; `equals` / `hashCode` d'une entité.
   - Livrable : entité `Recipe` complète (sauf image).
   - Validation : test de persistance aller-retour ; Hibernate valide le mapping contre le schéma de Flyway.
 
@@ -224,7 +224,7 @@ Apport au projet : `GET /recipes/{id}` et `GET /recipes` (pagination, filtres, r
   - Validation : tests des bornes (taille max, tri inconnu refusé).
 
 - [ ] **5.3 Filtres**
-  - Objectif : filtrer par type, régime, calories min / max.
+  - Objectif : filtrer par type, régime, calories min / max (une recette a plusieurs régimes : sens d'un filtre sur plusieurs régimes à fixer en début d'étape).
   - Notions : binding des paramètres dans un record de critères, validation, `Specification` JPA (`JpaSpecificationExecutor`) composables ; comparaison avec les filtres d'API Platform.
   - Livrable : filtres combinables.
   - Validation : tests d'intégration sur un jeu de données.
@@ -418,3 +418,4 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-12-21 | Premier `@SpringBootTest` du projet et Testcontainers déplacés de 3.4 et 4.4 vers 4.1 : dès qu'une `DataSource` existe, un `@SpringBootTest` exige une base (le support Docker Compose est désactivé en test : `spring.docker.compose.skip.in-tests`, vrai par défaut), et les validations de 4.2 et 4.3 testent déjà contre PostgreSQL. Failsafe et la restriction de PIT aux tests unitaires arrivent avec lui. La 3.4 se vérifie par `curl` ; la validation du mapping par Hibernate passe de 4.1 à 4.2 (pas d'entité en 4.1) ; la question "test unitaire, `@SpringBootTest`, slice" passe de 3.2 à 5.1, quand Vincent aura écrit les trois, dont deux slices différentes (`@DataJpaTest` en 4.2, `@WebMvcTest` en 5.1). Le sandbox de la 3.3 teste sa configuration avec `ApplicationContextRunner` (signalé par la revue de Claude). |
 | 2026-12-21 | Pagination (5.2) : sérialisation par la propriété `spring.data.web.pageable.serialization-mode`, plutôt que `@EnableSpringDataWebSupport`. L'auto-configuration de Spring Boot est `@ConditionalOnMissingBean(PageableHandlerMethodArgumentResolver)` : l'annotation déclarée à la main la désactive, avec toutes les propriétés `spring.data.web.pageable.*` (vérifié dans `spring-boot-data-commons` 4.2.1). |
 | 2026-12-21 | Cohérence des chapitres suivants avec le cahier des charges et la stack : l'autocomplétion est une fonction d'administration, donc réservée aux admins (8.1) ; les invariants de l'entité, dont les doublons promis par la décision du 2026-11-18, sont placés en 4.2 ; Mockito (dans la stack, sans étape jusqu'ici) arrive en 5.1 avec `@MockitoBean`. |
+| 2026-12-21 | Choix de Vincent : une recette a zéro, un ou plusieurs régimes (valeurs combinables, `Set<Diet>`), ce qui touche la migration (4.1), l'entité (4.2) et le filtre (5.3) ; l'autocomplétion couvre aussi les contenants déjà utilisés (bilan 2). Cahier des charges mis à jour. |
