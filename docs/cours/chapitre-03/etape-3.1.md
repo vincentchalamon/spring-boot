@@ -11,9 +11,9 @@
 
 Avancement :
 
-- [ ] 1. Créer la branche
-- [ ] 2. Explorer un projet généré (sandbox)
-- [ ] 3. Brancher le projet sur Spring Boot
+- [x] 1. Créer la branche
+- [x] 2. Explorer un projet généré (sandbox)
+- [x] 3. Brancher le projet sur Spring Boot
 - [ ] 4. La classe d'application
 - [ ] 5. Ouvrir la PR
 - [ ] Validation en session
@@ -199,13 +199,40 @@ Adaptez le `pom.xml` du projet en comparant avec celui du sandbox :
 - les trois dépendances Spring Boot de l'exemple et le `spring-boot-maven-plugin` ;
 - faites le ménage : tout ce que le parent gère désormais (versions de dépendances, `junit-bom`, versions de plugins) sort de votre POM. Vos configurations (Error Prone, seuils JaCoCo et PIT, Spotless, Enforcer) restent.
 
-Pour savoir ce que le parent gère : `./mvnw -ntp help:effective-pom` (le POM complet après héritage) ou la [liste des versions gérées](https://docs.spring.io/spring-boot/4.2/appendix/dependency-versions/coordinates.html).
+Pour savoir si le parent gère un artefact, et à quelle version, interrogez la propriété `<artifactId>.version` qu'il définit :
+
+```bash
+./mvnw -ntp -q help:evaluate -Dexpression=maven-enforcer-plugin.version -DforceStdout
+```
+
+Sortie réelle, pour quatre plugins du projet :
+
+```
+maven-compiler-plugin.version = 3.16.0
+maven-surefire-plugin.version = 3.6.1
+maven-enforcer-plugin.version = 3.6.3
+jacoco-maven-plugin.version = null object or invalid expression
+```
+
+- Une version affichée : le parent gère l'artefact. Comparez-la à la vôtre.
+- `null object` : le parent ne le gère pas. Gardez votre version.
+
+`help:effective-pom` ne suffit pas ici : il montre le résultat de la fusion, où votre version écrase toujours celle du parent. La source des propriétés est le POM [spring-boot-dependencies](https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.0/spring-boot-dependencies-4.2.0.pom) (section `<properties>`).
 
 **Piège** : ne retirez une version que si celle du parent est au moins égale à la vôtre, sinon vous rétrogradez en silence. Un cas concret dans ce POM : le parent gère Enforcer en 3.6.3, plus ancien que votre 3.7.0.
 
-**Résultat attendu** : `./mvnw -ntp clean verify` passe, seuils inchangés, sans aucune balise `<version>` devenue inutile.
+**Erreur volontaire** : lancez `./mvnw -ntp clean verify`. Il échoue, sortie réelle :
 
-> **Point d'arrêt** : committez (`build:`).
+```
+Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.2.0:repackage (repackage)
+... failed: Unable to find main class
+```
+
+C'est normal. Le parent branche l'objectif `repackage` du plugin sur la phase `package` : il fabrique le JAR exécutable, et pour cela il lui faut une classe avec un `main`. Elle arrive à la sous-étape 4. Doc : [Packaging Executable Archives](https://docs.spring.io/spring-boot/4.2/maven-plugin/packaging.html).
+
+**Résultat attendu** : `./mvnw -ntp clean test` passe, sans aucune balise `<version>` devenue inutile ; `verify` échoue seulement sur `repackage`.
+
+> **Point d'arrêt** : rien à committer encore. Un commit ici casserait le build : le POM part avec la classe d'application, dans le commit de la sous-étape 4.
 
 ### 4. La classe d'application
 
@@ -214,11 +241,11 @@ Créez la classe d'application du projet, sur le modèle de `ShopApplication`.
 - Choisissez son package en pensant au scan des composants : `recipe` doit être couvert.
 - `./mvnw -ntp spotless:apply` avant de committer.
 
-**Résultat attendu** : `./mvnw -ntp spring-boot:run` démarre, `curl -s localhost:8080/actuator/health` renvoie `UP`, et `clean verify` passe toujours.
+**Résultat attendu** : `./mvnw -ntp spring-boot:run` démarre, `curl -s localhost:8080/actuator/health` renvoie `UP`, et `clean verify` passe, seuils inchangés.
 
-**Piège** : si JaCoCo ou PIT refusent le build à cause de cette classe sans test, c'est un cas connu : une classe d'amorçage s'exclut de la couverture. Cherchez "excludes" dans la documentation des deux plugins, et notez le choix dans la PR. Le premier vrai test Spring arrive en 3.4.
+Cette classe n'a pas de test, mais les seuils JaCoCo et PIT sont globaux et restent atteints. Le premier vrai test Spring arrive en 3.4.
 
-> **Point d'arrêt** : committez (`feat:`).
+> **Point d'arrêt** : committez le POM et la classe ensemble (`feat:`).
 
 ### 5. Ouvrir la PR
 
