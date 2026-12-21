@@ -14,7 +14,7 @@ Gestionnaire de recettes accessible sur desktop (web) et mobile (PWA), adossé �
 |---|---|
 | Titre | obligatoire |
 | Type de repas | dessert, plat, accompagnement, etc. (liste fermée) |
-| Régime | vegan, végétarien, etc. (liste fermée) |
+| Régimes | zéro, un ou plusieurs : vegan, sans gluten, etc. (liste fermée, valeurs combinables) |
 | Rendement | nombre de portions |
 | Calories par portion | |
 | Contenant de cuisson | ex. moule à cake, cocotte |
@@ -49,7 +49,7 @@ Liste définitive fixée à l'étape 1.2 du cours ; elle peut s'enrichir (ajout 
 ### Administration - API
 - Réservée aux administrateurs authentifiés.
 - Ajout, modification, suppression d'une recette (formulaire unique côté front).
-- Autocomplétion de certains champs (type, régime).
+- Autocomplétion de certains champs (type, régime, contenant de cuisson déjà utilisé).
 - Suppression avec confirmation (côté front).
 
 ### Hors périmètre (front)

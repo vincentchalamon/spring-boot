@@ -50,7 +50,7 @@ Règles :
 ### Exercices et projet
 
 - Les **exemples** (théorie) portent sur un autre sujet que le projet : ils ne donnent jamais le livrable.
-- Les **exercices** (pratique) produisent du code du projet, sauf au chapitre 0 (vérification de l'environnement).
+- Les **exercices** (pratique) produisent du code du projet, sauf au chapitre 0 (vérification de l'environnement) et aux étapes 3.2 et 3.3 (rien dans l'API n'en a encore besoin, voir les décisions du plan).
 - Les fichiers temporaires vont dans `sandbox/X.Y/` (ignoré par git, jamais committé) et Claude les vérifie en local.
 - Le résultat de chaque chapitre sert le projet : chaque chapitre du plan indique son "apport au projet".
 

@@ -153,7 +153,7 @@ Détail : [bilan-1](bilan-1.md).
 
 ## Chapitre 3 - Fondamentaux Spring Boot
 
-Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQL en local via Compose. Détail : [chapitre-03](chapitre-03/README.md).
+Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose. Le conteneur et la configuration typée s'apprennent en sandbox (3.2, 3.3) : rien dans l'API n'en a encore besoin. Détail : [chapitre-03](chapitre-03/README.md).
 
 - [x] **3.1 Initialiser l'application**
   - Objectif : passer du projet Maven pur à une application Spring Boot.
@@ -163,37 +163,37 @@ Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQ
 
 - [ ] **3.2 Conteneur IoC et injection de dépendances**
   - Objectif : comprendre ce que Spring fait de vos classes.
-  - Notions : interfaces (et pourquoi ne pas en créer pour une seule implémentation), beans, `@Component` / `@Service` / `@Repository`, injection par constructeur (pourquoi pas par champ), `@Configuration` / `@Bean`, scopes (singleton par défaut : conséquences sur l'état), cycle de vie, profils ; parallèle avec l'autowiring de `services.yaml`.
-  - Livrable : un service applicatif injecté (ex. adaptation d'une liste d'ingrédients) et un test unitaire sans Spring.
-  - Validation : Vincent explique la différence entre un test unitaire pur, `@SpringBootTest` et un test de slice.
+  - Notions : beans, `@Component` / `@Service` / `@Repository`, injection par constructeur (pourquoi pas par champ), `@Configuration` / `@Bean`, interfaces (et pourquoi ne pas en créer pour une seule implémentation), plusieurs candidats pour une injection (`@Primary`, `@Profile` sur un bean), scopes (singleton par défaut : conséquences sur l'état, thread-safety), cycle de vie ; parallèle avec l'autowiring de `services.yaml`.
+  - Livrable : dans `sandbox/3.2/`, une mini-application (minuteurs de cuisine) : un service injecté par constructeur, un `@Bean` (`Clock`), un test unitaire sans Spring. Pas de code de production : rien dans l'API n'en a encore besoin, le premier service du projet arrive en 4.3.
+  - Validation : Vincent explique pourquoi l'injection par constructeur permet de tester sans Spring, et ce que coûte un état dans un singleton.
 
 - [ ] **3.3 Configuration**
   - Objectif : une configuration typée, validée et surchargeable.
-  - Notions : `application.yaml`, profils (`dev`, `test`), `@ConfigurationProperties` avec records et validation, variables d'environnement, ordre de priorité des sources (équivalent de `%env()%` et des `.env`).
-  - Livrable : une configuration applicative typée (ex. taille de page maximale) utilisée par un bean.
+  - Notions : `application.yaml`, profils (`dev`, `test`), `@ConfigurationProperties` avec records et validation, test de la configuration avec `ApplicationContextRunner` (sans démarrer toute l'application), variables d'environnement, ordre de priorité des sources (équivalent de `%env()%` et des `.env`).
+  - Livrable : dans le sandbox de la 3.2, une configuration typée et validée (ex. durée maximale d'un minuteur) utilisée par le service. Dans le projet : `application.yaml` en 3.4, profils en 8.4 et 10.1, configuration typée en 8.3 (clé et durée de vie du JWT) et 9.1 (répertoire des images).
   - Validation : test qui vérifie le chargement et le rejet d'une valeur invalide.
 
 - [ ] **3.4 Docker Compose et Actuator**
   - Objectif : environnement local reproductible en une commande.
-  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), configuration d'Actuator (`health` enrichi par la base, `info`, exposition des endpoints ; la 3.1 n'utilise que le endpoint par défaut), premier test `@SpringBootTest`.
+  - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), pilote PostgreSQL et `DataSource` auto-configurée, `application.yaml` du projet (vu en 3.3), configuration d'Actuator (`health` enrichi par la base, `info`, exposition des endpoints ; la 3.1 n'utilise que le endpoint par défaut).
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
-  - Validation : `health` inclut l'état de la base de données.
+  - Validation : `curl` sur `health` montre l'état de la base de données. Pas encore de `@SpringBootTest` dans le projet : il lui faudrait une base de test, il arrive en 4.1 avec Testcontainers.
 
 ## Chapitre 4 - Persistance
 
 Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et le service de lecture, testés contre un vrai PostgreSQL.
 
-- [ ] **4.1 Migrations Flyway**
-  - Objectif : schéma versionné, jamais généré par Hibernate.
-  - Notions : Flyway (équivalent de Doctrine Migrations), nommage `V1__...sql`, `spring.jpa.hibernate.ddl-auto=validate`.
-  - Livrable : migration du schéma des recettes (recette, ingrédients ordonnés, étapes ordonnées).
-  - Validation : base recréée de zéro par Flyway au démarrage ; Hibernate valide le mapping.
+- [ ] **4.1 Migrations Flyway et premier test d'intégration**
+  - Objectif : schéma versionné, jamais généré par Hibernate, vérifié contre un vrai PostgreSQL.
+  - Notions : Flyway (équivalent de Doctrine Migrations), nommage `V1__...sql` ; Testcontainers 2 avec `@ServiceConnection` ; premier `@SpringBootTest` du projet (équivalent de `KernelTestCase`) ; Failsafe et tests `*IT` ; PIT limité aux tests unitaires (décision du 2026-11-25).
+  - Livrable : migration du schéma des recettes (recette, régimes, ingrédients ordonnés, étapes ordonnées) ; un test d'intégration qui démarre l'application contre PostgreSQL.
+  - Validation : Flyway crée tout le schéma sur une base vierge (conteneur de test, ou base de dev recréée : par défaut, la base de Docker Compose survit entre deux lancements) ; CI verte (Docker disponible sur les runners).
 
 - [ ] **4.2 Entité Recipe**
   - Objectif : mapper le modèle avec JPA.
-  - Notions : `@Entity`, identifiant (UUID vs séquence), `@Enumerated(STRING)` (type, régime), `@Embeddable` (réutiliser `Quantity` / `Ingredient`), `@ElementCollection` + `@OrderColumn` pour les listes ordonnées, durée optionnelle d'une étape (`Duration`), température du four optionnelle (°C) ; contraintes JPA (constructeur sans argument, mutabilité) et pourquoi un record ne peut pas être une entité ; `equals` / `hashCode` d'une entité.
+  - Notions : `@Entity`, identifiant (UUID vs séquence), `spring.jpa.hibernate.ddl-auto=validate`, `@DataJpaTest` (premier test de slice), `@Enumerated(STRING)` (type, régimes), régimes multiples (`Set<Diet>` en `@ElementCollection`), `@Embeddable` (réutiliser `Quantity` / `Ingredient`), `@ElementCollection` + `@OrderColumn` pour les listes ordonnées, durée optionnelle d'une étape (`Duration`), température du four optionnelle (°C) ; contraintes JPA (constructeur sans argument, mutabilité) et pourquoi un record ne peut pas être une entité ; invariants de l'entité, dont le refus des ingrédients en double (`Ingredient.duplicateNames`, décision du 2026-11-18) ; `equals` / `hashCode` d'une entité.
   - Livrable : entité `Recipe` complète (sauf image).
-  - Validation : test de persistance aller-retour.
+  - Validation : test de persistance aller-retour ; Hibernate valide le mapping contre le schéma de Flyway.
 
 - [ ] **4.3 Repositories et transactions**
   - Objectif : accéder aux données sans piège de performance.
@@ -201,11 +201,11 @@ Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et l
   - Livrable : `RecipeRepository` et `RecipeService` (lecture par id, liste).
   - Validation : test qui compte les requêtes SQL et prouve l'absence de N+1.
 
-- [ ] **4.4 Tests de persistance**
-  - Objectif : tester contre un vrai PostgreSQL.
-  - Notions : `@DataJpaTest`, Testcontainers 2 avec `@ServiceConnection`, réutilisation de conteneur, données de test (builder de test, équivalent de Foundry), isolation transactionnelle.
-  - Livrable : tests d'intégration du repository.
-  - Validation : tests verts en local et en CI (Docker disponible sur les runners).
+- [ ] **4.4 Données de test et isolation**
+  - Objectif : des tests de persistance lisibles, indépendants et rapides.
+  - Notions : données de test (builder de test, équivalent de Foundry), isolation transactionnelle (rollback, et ses limites), réutilisation du conteneur entre classes de test.
+  - Livrable : builder de test ; tests du repository réécrits avec lui.
+  - Validation : tests indépendants de leur ordre ; durée du build comparée avant et après la réutilisation du conteneur.
 
 ## Chapitre 5 - API REST : lecture
 
@@ -213,18 +213,18 @@ Apport au projet : `GET /recipes/{id}` et `GET /recipes` (pagination, filtres, r
 
 - [ ] **5.1 Premier endpoint**
   - Objectif : `GET /recipes/{id}`.
-  - Notions : `@RestController`, `@GetMapping`, `@PathVariable`, DTO de réponse (record) et mapping manuel entité vers DTO (pourquoi ne pas exposer l'entité), Jackson 3, erreurs RFC 9457 `ProblemDetail` (`spring.mvc.problemdetails`, `@RestControllerAdvice`), 404.
+  - Notions : `@RestController`, `@GetMapping`, `@PathVariable`, DTO de réponse (record) et mapping manuel entité vers DTO (pourquoi ne pas exposer l'entité), Jackson 3, erreurs RFC 9457 `ProblemDetail` (`spring.mvc.problemdetails`, `@RestControllerAdvice`), 404 ; `@MockitoBean` pour simuler le service dans le test de slice (Mockito, `@MockBean` n'existe plus en Boot 4).
   - Livrable : endpoint et gestion d'erreur.
-  - Validation : test `@WebMvcTest` avec `MockMvcTester` ; fichier `.http` exécutable depuis VSCode.
+  - Validation : test `@WebMvcTest` avec `MockMvcTester` ; fichier `.http` exécutable depuis VSCode ; Vincent explique la différence entre un test unitaire pur, `@SpringBootTest` et un test de slice.
 
 - [ ] **5.2 Liste paginée et tri**
   - Objectif : `GET /recipes?page=&size=&sort=`.
-  - Notions : `Pageable`, `Page` vs `Slice`, `PagedModel` (sérialisation stable via `@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)`), taille maximale, tri autorisé (liste blanche) ; comparaison avec la pagination d'API Platform.
+  - Notions : `Pageable`, `Page` vs `Slice`, `PagedModel` (sérialisation stable via la propriété `spring.data.web.pageable.serialization-mode=via-dto`), taille maximale (`spring.data.web.pageable.max-page-size`, propriété de Spring Boot : pas de configuration maison), piège : déclarer soi-même `@EnableSpringDataWebSupport` désactive ces propriétés, tri autorisé (liste blanche) ; comparaison avec la pagination d'API Platform.
   - Livrable : endpoint paginé.
   - Validation : tests des bornes (taille max, tri inconnu refusé).
 
 - [ ] **5.3 Filtres**
-  - Objectif : filtrer par type, régime, calories min / max.
+  - Objectif : filtrer par type, régime, calories min / max (une recette a plusieurs régimes : sens d'un filtre sur plusieurs régimes à fixer en début d'étape).
   - Notions : binding des paramètres dans un record de critères, validation, `Specification` JPA (`JpaSpecificationExecutor`) composables ; comparaison avec les filtres d'API Platform.
   - Livrable : filtres combinables.
   - Validation : tests d'intégration sur un jeu de données.
@@ -233,7 +233,7 @@ Apport au projet : `GET /recipes/{id}` et `GET /recipes` (pagination, filtres, r
   - Objectif : rechercher dans le titre, les ingrédients et le contenant.
   - Notions : recherche plein texte PostgreSQL (`tsvector`, configuration `french`, `unaccent`, index GIN, colonne générée par migration) vs `ILIKE` ; intégration à la `Specification` ; pertinence et tri.
   - Livrable : paramètre `q` combinable avec les filtres.
-  - Validation : tests avec accents, pluriels et plusieurs mots ; premier test d'intégration complet (`@SpringBootTest` + `RestTestClient`).
+  - Validation : tests avec accents, pluriels et plusieurs mots ; premier test HTTP de bout en bout (`@SpringBootTest(webEnvironment = RANDOM_PORT)` + `RestTestClient`).
 
 ## Chapitre 6 - Contrat OpenAPI
 
@@ -292,8 +292,8 @@ Apport au projet : création, modification et suppression des recettes, avec val
 Apport au projet : lecture publique, écriture réservée aux administrateurs authentifiés par JWT.
 
 - [ ] **8.1 Spring Security : les bases**
-  - Objectif : lecture publique, écriture protégée.
-  - Notions : chaîne de filtres (`SecurityFilterChain`), règles d'autorisation par méthode HTTP et chemin, API stateless (pas de session, CSRF désactivé et pourquoi), `401` vs `403` en `ProblemDetail` ; parallèle avec le firewall et l'`access_control` Symfony.
+  - Objectif : lecture publique ; écriture et autocomplétion protégées.
+  - Notions : chaîne de filtres (`SecurityFilterChain`), règles d'autorisation par méthode HTTP et chemin (l'autocomplétion du bilan 2 relève de l'administration : réservée aux admins, cahier des charges), API stateless (pas de session, CSRF désactivé et pourquoi), `401` vs `403` en `ProblemDetail` ; parallèle avec le firewall et l'`access_control` Symfony.
   - Livrable : configuration de sécurité.
   - Validation : tests avec `@WithMockUser`.
 
@@ -305,7 +305,7 @@ Apport au projet : lecture publique, écriture réservée aux administrateurs au
 
 - [ ] **8.3 Authentification JWT**
   - Objectif : `POST /auth/token` renvoie un JWT ; les endpoints d'écriture l'exigent.
-  - Notions : `spring-boot-starter-oauth2-resource-server`, `JwtEncoder` / `JwtDecoder` (Nimbus), clé RSA fournie par configuration, claims (sujet, rôles, expiration), conversion des claims en autorités ; pourquoi pas de refresh token pour l'instant ; parallèle avec LexikJWTAuthenticationBundle.
+  - Notions : `spring-boot-starter-oauth2-resource-server`, `JwtEncoder` / `JwtDecoder` (Nimbus), clé RSA et durée de vie fournies par configuration (`@ConfigurationProperties`, vu en 3.3), claims (sujet, rôles, expiration), conversion des claims en autorités ; pourquoi pas de refresh token pour l'instant ; parallèle avec LexikJWTAuthenticationBundle.
   - Livrable : émission et vérification du JWT.
   - Validation : tests (jeton valide, expiré, signature invalide, rôle insuffisant).
 
@@ -321,7 +321,7 @@ Apport au projet : une image par recette, envoyée, servie et supprimée avec la
 
 - [ ] **9.1 Upload**
   - Objectif : `PUT /recipes/{id}/image`.
-  - Notions : `MultipartFile`, limites `spring.servlet.multipart.*`, validation du type réel (pas seulement l'extension) et de la taille, nom de fichier généré (traversée de répertoire), stockage sur le système de fichiers local dans un répertoire configuré (service simple, sans abstraction) ; parallèle avec VichUploader.
+  - Notions : `MultipartFile`, limites `spring.servlet.multipart.*`, validation du type réel (pas seulement l'extension) et de la taille, nom de fichier généré (traversée de répertoire), stockage sur le système de fichiers local dans un répertoire configuré (`@ConfigurationProperties` validé au démarrage ; service simple, sans abstraction) ; parallèle avec VichUploader.
   - Livrable : upload sécurisé (admin).
   - Validation : tests avec `@TempDir` (fichier valide, trop gros, faux type).
 
@@ -414,3 +414,8 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-12-08 | Bilan 1 : `Step.totalDuration` renvoie `Optional<Duration>` (une recette sans minuteur est un cas normal, pas une erreur) ; `toString` au format humain accepté (initiative de Vincent ; l'affichage final reste au front) ; pas de `Step.parse` sur texte libre (hors périmètre, à rediscuter si le besoin apparaît). |
 | 2026-12-08 | Descriptions de PR, à la demande de Vincent : courtes, sans paraphraser le code. L'exigence porte sur la fidélité (sortie réelle des commandes) et sur la raison de chaque choix non évident, pas sur le volume. |
 | 2026-12-08 | Étape 3.1 : Spring Boot 4.2.0 (GA vérifiée sur Maven Central) via le parent `spring-boot-starter-parent` plutôt qu'un import de BOM (le projet n'a pas d'autre parent ; le parent apporte aussi les versions de plugins et la configuration par défaut). Boot 4 renomme les starters web : `spring-boot-starter-webmvc`, tests découpés (`-webmvc-test`, `-actuator-test`). |
+| 2026-12-21 | Étapes 3.2 et 3.3 en sandbox, sans code de production (choix de Vincent pour la 3.2, étendu à la 3.3) : l'adaptation aux portions prévue en 3.2 est à la charge du front (cahier des charges), et aucun service ni configuration typée n'a de raison d'exister dans l'API avant le chapitre 4. Premier service du projet en 4.3 ; `application.yaml` dès la 3.4, configuration typée en 8.3 et 9.1. La taille de page maximale (ex-3.3) est une propriété de Spring Boot, vue en 5.2. Ni branche ni PR pour ces deux étapes : Claude vérifie le sandbox en local, comme en 1.0. |
+| 2026-12-21 | Premier `@SpringBootTest` du projet et Testcontainers déplacés de 3.4 et 4.4 vers 4.1 : dès qu'une `DataSource` existe, un `@SpringBootTest` exige une base (le support Docker Compose est désactivé en test : `spring.docker.compose.skip.in-tests`, vrai par défaut), et les validations de 4.2 et 4.3 testent déjà contre PostgreSQL. Failsafe et la restriction de PIT aux tests unitaires arrivent avec lui. La 3.4 se vérifie par `curl` ; la validation du mapping par Hibernate passe de 4.1 à 4.2 (pas d'entité en 4.1) ; la question "test unitaire, `@SpringBootTest`, slice" passe de 3.2 à 5.1, quand Vincent aura écrit les trois, dont deux slices différentes (`@DataJpaTest` en 4.2, `@WebMvcTest` en 5.1). Le sandbox de la 3.3 teste sa configuration avec `ApplicationContextRunner` (signalé par la revue de Claude). |
+| 2026-12-21 | Pagination (5.2) : sérialisation par la propriété `spring.data.web.pageable.serialization-mode`, plutôt que `@EnableSpringDataWebSupport`. L'auto-configuration de Spring Boot est `@ConditionalOnMissingBean(PageableHandlerMethodArgumentResolver)` : l'annotation déclarée à la main la désactive, avec toutes les propriétés `spring.data.web.pageable.*` (vérifié dans `spring-boot-data-commons` 4.2.1). |
+| 2026-12-21 | Cohérence des chapitres suivants avec le cahier des charges et la stack : l'autocomplétion est une fonction d'administration, donc réservée aux admins (8.1) ; les invariants de l'entité, dont les doublons promis par la décision du 2026-11-18, sont placés en 4.2 ; Mockito (dans la stack, sans étape jusqu'ici) arrive en 5.1 avec `@MockitoBean`. |
+| 2026-12-21 | Choix de Vincent : une recette a zéro, un ou plusieurs régimes (valeurs combinables, `Set<Diet>`), ce qui touche la migration (4.1), l'entité (4.2) et le filtre (5.3) ; l'autocomplétion couvre aussi les contenants déjà utilisés (bilan 2). Cahier des charges mis à jour. |

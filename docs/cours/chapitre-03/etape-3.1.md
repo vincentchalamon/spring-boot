@@ -243,7 +243,7 @@ Créez la classe d'application du projet, sur le modèle de `ShopApplication`.
 
 **Résultat attendu** : `./mvnw -ntp spring-boot:run` démarre, `curl -s localhost:8080/actuator/health` renvoie `UP`, et `clean verify` passe, seuils inchangés.
 
-Cette classe n'a pas de test, mais les seuils JaCoCo et PIT sont globaux et restent atteints. Le premier vrai test Spring arrive en 3.4.
+Cette classe n'a pas de test, mais les seuils JaCoCo et PIT sont globaux et restent atteints. Le premier test Spring du projet arrive en 4.1.
 
 > **Point d'arrêt** : committez le POM et la classe ensemble (`feat:`).
 
