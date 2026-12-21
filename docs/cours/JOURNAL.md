@@ -6,8 +6,8 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.2 (conteneur IoC et injection de dépendances), pas encore rédigée.
-- **Prochaine action** : Claude rédige `chapitre-03/etape-3.2.md` ; Vincent la lit, puis travaille dans `sandbox/3.2/` (ni branche ni PR : aucun code du projet en 3.2 et 3.3).
+- **Étape en cours** : 3.2 (conteneur IoC et injection de dépendances), rédigée.
+- **Prochaine action** : lire la théorie A de [l'étape 3.2](chapitre-03/etape-3.2.md) en exécutant les exemples dans `sandbox/3.2/shop`, puis la pratique A dans `sandbox/3.2/kitchen` (ni branche ni PR).
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
