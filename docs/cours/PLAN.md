@@ -155,7 +155,7 @@ Détail : [bilan-1](bilan-1.md).
 
 Apport au projet : l'application Spring Boot, sa configuration typée, PostgreSQL en local via Compose. Détail : [chapitre-03](chapitre-03/README.md).
 
-- [ ] **3.1 Initialiser l'application**
+- [x] **3.1 Initialiser l'application**
   - Objectif : passer du projet Maven pur à une application Spring Boot.
   - Notions : Spring Initializr (start.spring.io ou l'extension VSCode) ; `spring-boot-starter-parent` et BOM ; starters (équivalent des recipes Flex) ; `@SpringBootApplication` ; auto-configuration (équivalent de la configuration par défaut des bundles) ; `./mvnw spring-boot:run`, Spring Boot Dashboard, DevTools.
   - Livrable : application Spring Boot 4.2 qui démarre et intègre la bibliothèque du chapitre 1.

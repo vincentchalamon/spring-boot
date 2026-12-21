@@ -14,9 +14,9 @@ Avancement :
 - [x] 1. Créer la branche
 - [x] 2. Explorer un projet généré (sandbox)
 - [x] 3. Brancher le projet sur Spring Boot
-- [ ] 4. La classe d'application
-- [ ] 5. Ouvrir la PR
-- [ ] Validation en session
+- [x] 4. La classe d'application
+- [x] 5. Ouvrir la PR
+- [x] Validation en session
 
 Phase semi-guidée : l'exemple porte sur le projet `shop` et s'arrête aux API nouvelles. Les sous-étapes donnent l'objectif et le résultat attendu, pas le pas-à-pas.
 
@@ -263,10 +263,10 @@ gh pr create
 
 ## Validation
 
-- [ ] L'application démarre ; `GET /actuator/health` renvoie `UP`.
-- [ ] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
-- [ ] Le `pom.xml` ne fixe plus aucune version que le parent gère déjà.
-- [ ] Les types du chapitre 1 sont intacts (aucun fichier de `recipe/` modifié).
+- [x] L'application démarre ; `GET /actuator/health` renvoie `UP`.
+- [x] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
+- [x] Le `pom.xml` ne fixe plus aucune version que le parent gère déjà.
+- [x] Les types du chapitre 1 sont intacts (aucun fichier de `recipe/` modifié).
 
 Questions "expliquez" :
 
