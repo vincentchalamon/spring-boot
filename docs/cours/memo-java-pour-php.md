@@ -215,6 +215,7 @@ String n = lille.getName();
 | `readonly` | `final` sur le champ |
 | `extends`, `implements` | identiques |
 | `abstract`, `interface` | identiques |
+| `#[\Override]` (PHP 8.3) | `@Override` : le compilateur refuse la méthode si elle ne redéfinit rien |
 | `final class` | `final class` |
 | visibilité par défaut : `public` | sans mot-clé : visibilité *package* (accessible dans le même package uniquement) |
 

@@ -37,12 +37,13 @@ Spring Boot joue le rôle de Symfony + Flex : conteneur, auto-configuration, con
 ## Étapes
 
 1. [Étape 3.1 - Initialiser l'application](etape-3.1.md)
-2. Étape 3.2 - Conteneur IoC et injection de dépendances (à rédiger)
+2. [Étape 3.2 - Conteneur IoC et injection de dépendances](etape-3.2.md)
 3. Étape 3.3 - Configuration (à rédiger)
 4. Étape 3.4 - Docker Compose et Actuator (à rédiger)
 
 ## Mémo
 
 - [Java pour PHP](../memo-java-pour-php.md) ;
+- [Spring pour Symfony](../memo-spring.md) ;
 - [Maven](../memo-maven.md) ;
 - [tests](../memo-tests.md).
