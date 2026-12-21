@@ -1,12 +1,12 @@
-package io.github.vincentchalamon.quinoa.recipe;
+package io.github.vincentchalamon.quinoa;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class RecipeApplication {
+public class QuinoaApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(RecipeApplication.class, args);
+        SpringApplication.run(QuinoaApplication.class, args);
     }
 }
