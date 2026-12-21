@@ -5,7 +5,7 @@
 ## En bref
 
 - **Objectif** : transformer le projet Maven pur en application Spring Boot, et comprendre ce que Spring fait de vos classes (conteneur, configuration, environnement local).
-- **Apport au projet** : l'application qui portera l'API, sa configuration typée, PostgreSQL démarré en une commande.
+- **Apport au projet** : l'application qui portera l'API et PostgreSQL démarré en une commande. Le conteneur et la configuration typée s'apprennent en sandbox : rien dans l'API n'en a encore besoin.
 - **Phase** : semi-guidée. Des exemples pour la syntaxe et les API nouvelles seulement ; le travail sur le projet se fait sans modèle complet.
 - **Durée indicative** : deux jours d'effort.
 
@@ -21,9 +21,11 @@
 Chaque étape rapproche le projet d'une vraie application :
 
 1. étape 3.1 : l'application démarre, `GET /actuator/health` renvoie `UP` ;
-2. étape 3.2 : vos classes deviennent des beans, injectés par constructeur ;
-3. étape 3.3 : la configuration est typée et validée au démarrage ;
-4. étape 3.4 : PostgreSQL démarre avec l'application (Docker Compose), `health` inclut l'état de la base, premier test `@SpringBootTest`. La 3.1 se contente du endpoint par défaut ; la configuration d'Actuator (exposition, contenu de `health`) se fait ici.
+2. étape 3.2, en sandbox : une mini-application de minuteurs de cuisine, ses beans injectés par constructeur et un test unitaire sans Spring ;
+3. étape 3.3, dans le même sandbox : la configuration est typée et validée au démarrage ;
+4. étape 3.4 : PostgreSQL démarre avec l'application (Docker Compose), `health` inclut l'état de la base. La 3.1 se contente du endpoint par défaut ; la configuration d'Actuator (exposition, contenu de `health`) se fait ici.
+
+Pourquoi un sandbox en 3.2 et 3.3 : l'adaptation aux portions est faite par le front (cahier des charges), et l'API n'a besoin d'un service qu'avec la persistance (4.3). Le premier test Spring arrive en 4.1, avec la base de test (Testcontainers).
 
 ## Parallèle Symfony
 
