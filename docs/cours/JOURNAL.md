@@ -6,12 +6,23 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.1 (initialiser l'application Spring Boot), première étape de la phase semi-guidée.
-- **Prochaine action** : lire [l'étape 3.1](chapitre-03/etape-3.1.md), puis créer la branche `ch03/01-spring-boot` depuis `origin/main`.
+- **Étape en cours** : 3.2 (conteneur IoC et injection de dépendances), pas encore rédigée.
+- **Prochaine action** : Claude rédige `chapitre-03/etape-3.2.md` ; Vincent la lit, puis crée la branche `ch03/02-...` depuis `origin/main`.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-21 - Étape 3.1 validée
+
+- **Fait** : parent `spring-boot-starter-parent` 4.2.0 ; starters webmvc, actuator, devtools (`runtime`, `optional`) et starters de test ; `spring-boot-maven-plugin` ; ménage du POM (`junit-bom`, versions d'AssertJ, JSpecify et du compiler retirées, `java.version` au lieu de `maven.compiler.release`) ; `QuinoaApplication` dans le package racine. PR #39. Vérifié sur `main` : `spring-boot:run` démarre, `/actuator/health` renvoie `UP`.
+- **Initiatives** : starters de test repris du sandbox (ils fournissent JUnit, AssertJ et Mockito) ; question posée avant de committer sur le package de la classe d'application (`recipe` ou racine) ; conflit avec Dependabot (#37) bien résolu : surefire garde 3.7.0, plus récent que la 3.6.1 du parent (même raisonnement qu'Enforcer).
+- **Corrigé en revue** : première vérification avec le parent seul ; JSpecify laissée en dépendance transitive alors qu'elle est importée dans le code ; versions du compiler et de surefire identiques au parent ; `ShopApplication` (nom de l'exemple) dans `recipe` ; commit `fix:` pour un renommage (`refactor:`) ; description de PR : "Pourquoi" général sans les choix techniques, sortie de `spring-boot:run` absente, message Arcmutate présenté comme un résultat.
+- **Appris** : serveur HTTP embarqué (l'application est le serveur) ; parent = BOM + versions et configuration des plugins ; auto-configuration selon le classpath ; `repackage` exige une classe `main` (d'où l'échec de `verify` sans elle) ; `help:evaluate` pour lire la version gérée par le parent (`effective-pom` montre la version fusionnée) ; le scan part du package de la classe d'application ; Arcmutate (extensions payantes de PIT) ; GitHub ne lance aucun workflow `pull_request` sur une PR en conflit.
+- **Flou** : théorie, question 2 (le parent réduit à la version de Java, au lieu des versions de dépendances et de plugins) ; théorie, question 3 (Actuator vu comme "intégré à Spring Boot", au lieu du starter + auto-configuration) ; validation, question 2 (`optional` de devtools, "je ne sais pas"), expliquée ; validation, question 3 : "le parent : spring-boot" au lieu de `spring-boot-dependencies` (le grand-parent) et sa propriété `junit-jupiter.version`.
+- **À consolider** : "Pourquoi" d'une PR avec les choix non évidents (déjà noté aux étapes 2.3 et 2.4).
+- **Incident** : la revue de Claude ne s'est pas lancée sur la PR #39 (ouverte en conflit, `opened` perdu ; le workflow n'écoute pas `synchronize`). Relance possible par un commentaire `@claude`. Revue faite en session.
+- **Cours** : étape 3.1 corrigée en cours de route (PR #38) : `help:evaluate`, échec `repackage` en erreur volontaire, un seul commit pour le POM et la classe, piège JaCoCo/PIT retiré (il ne se déclenche pas).
 
 ## 2026-12-08 - Bilan 1 validé, phase guidée terminée
 
