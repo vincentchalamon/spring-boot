@@ -2,7 +2,7 @@
 
 Aide-mémoire, complété au fil des chapitres. Exemples génériques, sans lien avec le code du projet.
 
-Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Nom d'un bean](#nom-dun-bean) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils)
+Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Nom d'un bean](#nom-dun-bean) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils) - [Configuration](#configuration) - [Sources et priorité](#sources-et-priorité)
 
 Référence officielle : [Spring Framework, le conteneur](https://docs.spring.io/spring-framework/reference/core/beans.html) et [Spring Boot](https://docs.spring.io/spring-boot/4.2/reference/index.html).
 
@@ -120,3 +120,52 @@ public class ConsoleMailer implements Mailer { ... }
 - `@Profile` se place sur une classe ou sur une méthode `@Bean`.
 - Plusieurs profils peuvent être actifs en même temps (`dev,demo`) : ce n'est pas un `APP_ENV` unique.
 - Au lancement : `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`.
+- Un fichier par profil : `application-dev.yaml`, lu en plus de `application.yaml` (fusion clé par clé, le profil l'emporte).
+- Par variable d'environnement : `SPRING_PROFILES_ACTIVE=dev`.
+
+## Configuration
+
+Détails : [étape 3.3](chapitre-03/etape-3.3.md).
+
+| Spring | Symfony |
+|---|---|
+| `application.yaml` | `config/packages/*.yaml`, `parameters:` |
+| record `@ConfigurationProperties` | classe `Configuration` d'un bundle (`TreeBuilder`) |
+| `@Value("${...}")` | `#[Autowire('%...%')]` |
+| `${CART_LIFETIME:30m}` | `%env(CART_LIFETIME)%` |
+
+```yaml
+shop:
+  cart:
+    lifetime: 30m          # Duration : 30m, 2h, 45s, PT30M
+    max-items: 50          # kebab-case dans le fichier
+```
+
+```java
+@Validated
+@ConfigurationProperties("shop.cart")
+public record CartProperties(
+        @NotNull @DurationMin(minutes = 5) Duration lifetime,
+        @Positive int maxItems) {}       // camelCase dans le record
+```
+
+- Enregistrement : `@ConfigurationPropertiesScan` sur la classe d'application (ou `@EnableConfigurationProperties(CartProperties.class)`).
+- Validation : `spring-boot-starter-validation` et `@Validated` ; sans `@Validated`, les contraintes sont ignorées.
+- Une clé inconnue ou mal orthographiée est ignorée ; une clé absente donne `null` ou `0`. D'où `@NotNull`.
+- `@Value` : échoue si la clé manque, mais ignore les contraintes (`@Positive`...). Préférer `@ConfigurationProperties`, même pour une seule valeur.
+- Après la suppression d'un fichier de `src/main/resources` : `./mvnw clean`, sinon il reste dans `target/classes`.
+
+## Sources et priorité
+
+De la plus forte à la plus faible :
+
+1. arguments : `./mvnw spring-boot:run -Dspring-boot.run.arguments=--shop.cart.max-items=7` ;
+2. variables d'environnement : `SHOP_CART_MAXITEMS=7` ;
+3. `application-{profil}.yaml` ;
+4. `application.yaml`.
+
+- Nom d'une variable : points en `_`, tirets supprimés, majuscules. `shop.cart.max-items` donne `SHOP_CART_MAXITEMS`.
+- Toute propriété est surchargeable par une variable, sans `%env()%`.
+- `./mvnw spring-boot:run -Dshop.cart.max-items=7` règle Maven, pas l'application.
+- Pas de lecture de `.env` par défaut.
+- En cas d'erreur, la ligne `Origin` donne la source de la valeur.
