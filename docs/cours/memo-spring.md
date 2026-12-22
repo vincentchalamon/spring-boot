@@ -2,7 +2,7 @@
 
 Aide-mémoire, complété au fil des chapitres. Exemples génériques, sans lien avec le code du projet.
 
-Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils)
+Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Nom d'un bean](#nom-dun-bean) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils)
 
 Référence officielle : [Spring Framework, le conteneur](https://docs.spring.io/spring-framework/reference/core/beans.html) et [Spring Boot](https://docs.spring.io/spring-boot/4.2/reference/index.html).
 
@@ -55,11 +55,41 @@ public class Greeter {
 
 Deux beans du même type pour un paramètre : `required a single bean, but 2 were found`.
 
-| Spring | Symfony |
-|---|---|
-| `@Primary` | alias de l'interface |
-| `@Qualifier("nom")` | `#[Target]`, argument nommé |
-| `@Profile("dev")` | `when@dev:` |
+| Spring | Qui décide | Symfony |
+|---|---|---|
+| `@Primary` sur le bean | le bean | `#[AsAlias]` |
+| `@Qualifier("nom")` sur le paramètre | le consommateur | `#[Autowire(service: '...')]` |
+| `@Profile("dev")` sur le bean | l'environnement | `when@dev:` |
+
+```java
+@Service
+@Primary
+public class EmailMailer implements Mailer { ... }
+
+@Service
+public class Alerts {
+
+    private final Mailer mailer;
+
+    public Alerts(@Qualifier("consoleMailer") Mailer mailer) {
+        this.mailer = mailer;
+    }
+}
+```
+
+- Sans `@Qualifier`, un consommateur reçoit le bean `@Primary`.
+- `@Qualifier` l'emporte sur `@Primary`.
+- Imports : `org.springframework.context.annotation.Primary`, `org.springframework.beans.factory.annotation.Qualifier`.
+
+## Nom d'un bean
+
+1. Nom explicite : `@Service("console")`, ou `@Bean("systemClock")` sur une méthode.
+2. Sinon, nom de la classe sans package, minuscule au début : `ConsoleMailer` donne `consoleMailer`.
+3. Exception : deux majuscules au début, nom inchangé. `SMSMailer` donne `SMSMailer`.
+4. Méthode `@Bean` sans nom : le nom de la méthode (`clock()` donne `clock`).
+
+- Symfony : identifiant par défaut = nom complet de la classe, donc unique. Spring : pas de package dans le nom, deux classes homonymes donnent une `ConflictingBeanDefinitionException` au démarrage.
+- Le nom dans `@Qualifier` est une chaîne : une faute de frappe ou un renommage de classe casse l'injection au démarrage. Un nom explicite protège des renommages.
 
 ## Portée et état
 

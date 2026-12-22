@@ -614,8 +614,8 @@ Trois sorties propres, comme en Symfony quand deux services implémentent la mê
 
 | Spring | Symfony |
 |---|---|
-| `@Primary` sur un bean | alias de l'interface vers un service |
-| `@Qualifier("emailNotifier")` sur le paramètre | `#[Target]` ou argument nommé |
+| `@Primary` sur un bean | `#[AsAlias]`, ou alias de l'interface |
+| `@Qualifier("emailNotifier")` sur le paramètre | `#[Autowire(service: '...')]` |
 | `@Profile` | `when@dev:` dans la configuration |
 
 Ici, le choix dépend de l'environnement : la console en dev, l'e-mail ailleurs. Ajoutez `@Profile("dev")` sur `ConsoleNotifier` et `@Profile("!dev")` sur `EmailNotifier` (import `org.springframework.context.annotation.Profile`).
@@ -643,6 +643,135 @@ Lecture :
 - `@Profile("dev")` : le bean n'existe que si le profil `dev` est actif.
 - `@Profile("!dev")` : le bean existe si `dev` n'est pas actif.
 - `-Dspring-boot.run.profiles=dev` : option du plugin Maven pour activer un profil (la configuration des profils par fichier arrive en 3.3).
+
+### Exemple 5 bis : `@Primary` et `@Qualifier`
+
+Cette fois, le choix ne dépend plus de l'environnement : les deux `Notifier` existent en même temps. Retirez les deux `@Profile` de l'exemple 5.
+
+`EmailNotifier` devient le choix par défaut :
+
+```java
+package com.example.shop;
+
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Service;
+
+@Service
+@Primary
+public class EmailNotifier implements Notifier {
+
+    @Override
+    public void send(String message) {
+        System.out.println("[email] " + message);
+    }
+}
+```
+
+`OrderService` reste inchangé : il demande un `Notifier`, sans préciser lequel.
+
+Un second consommateur, `StockMonitor.java`, veut la console :
+
+```java
+package com.example.shop;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StockMonitor {
+
+    private final Notifier notifier;
+
+    public StockMonitor(@Qualifier("consoleNotifier") Notifier notifier) {
+        this.notifier = notifier;
+    }
+
+    public void lowStock(String product) {
+        notifier.send("Low stock: " + product);
+    }
+}
+```
+
+`main` remplacé :
+
+```java
+public static void main(String[] args) {
+    ConfigurableApplicationContext context = SpringApplication.run(ShopApplication.class, args);
+
+    context.getBean(OrderService.class).place("42");
+    context.getBean(StockMonitor.class).lowStock("flour");
+}
+```
+
+Sortie réelle, réduite :
+
+```
+...INFO ... : Started ShopApplication in 0.455 seconds (process running for 0.707)
+[email] Order 42 placed
+[console] Low stock: flour
+```
+
+Lecture :
+
+- `@Primary` : quand plusieurs beans conviennent, celui-ci est injecté par défaut. Import : `org.springframework.context.annotation.Primary`.
+- `OrderService` ne précise rien : il reçoit le bean `@Primary`, l'e-mail.
+- `@Qualifier("consoleNotifier")` sur le paramètre : le consommateur demande un bean précis, par son nom. Import : `org.springframework.beans.factory.annotation.Qualifier`.
+- `@Qualifier` l'emporte sur `@Primary` : le consommateur qui précise un nom obtient ce qu'il demande.
+
+Qui décide, selon l'outil :
+
+| Outil | Qui décide | Équivalent Symfony |
+|---|---|---|
+| `@Primary` | le bean | `#[AsAlias]` |
+| `@Qualifier` | le consommateur | `#[Autowire(service: '...')]` |
+| `@Profile` | l'environnement | `when@dev:` |
+
+En pratique : `@Primary` sur l'implémentation qui sert presque partout, `@Qualifier` aux rares endroits qui en veulent une autre.
+
+### Le nom d'un bean
+
+`@Qualifier` désigne un bean par son nom. D'où vient `consoleNotifier` ? Quatre règles, dans l'ordre :
+
+1. **Nom explicite** : `@Service("push")` donne le nom `push`. Il l'emporte sur les règles suivantes.
+2. **Nom par défaut** : le nom de la classe sans son package, avec une minuscule au début. `ConsoleNotifier` donne `consoleNotifier`.
+3. **Exception** : si les deux premières lettres sont des majuscules, le nom reste tel quel. `SMSNotifier` donne `SMSNotifier`. C'est la convention JavaBeans, celle des noms de propriétés.
+4. **Méthode `@Bean`** : le nom de la méthode (`clock` à l'exemple 2), ou le nom donné par `@Bean("systemClock")`.
+
+Pour l'observer, ajoutez deux implémentations, identiques à `ConsoleNotifier` :
+
+- `PushNotifier`, annotée `@Service("push")`, qui affiche `[push]` ;
+- `SMSNotifier`, annotée `@Service`, qui affiche `[sms]`.
+
+Dans `ShopConfiguration`, remplacez `@Bean` par `@Bean("systemClock")`.
+
+`main` remplacé :
+
+```java
+public static void main(String[] args) {
+    ConfigurableApplicationContext context = SpringApplication.run(ShopApplication.class, args);
+
+    System.out.println("Notifiers: " + context.getBeansOfType(Notifier.class).keySet());
+    System.out.println("Clocks: " + context.getBeansOfType(Clock.class).keySet());
+}
+```
+
+Import à ajouter dans `ShopApplication` : `java.time.Clock`.
+
+Sortie réelle, réduite :
+
+```
+Notifiers: [consoleNotifier, emailNotifier, push, SMSNotifier]
+Clocks: [systemClock]
+```
+
+Lecture :
+
+- `getBeansOfType(Notifier.class)` : tous les beans de ce type, sous forme de `Map` (nom du bean, bean). Uniquement pour explorer, comme `getBean`.
+- `.keySet()` : les clés de la `Map`, donc les noms.
+- `push` : le nom explicite remplace `pushNotifier`.
+- `systemClock` : le nom de `@Bean` remplace le nom de la méthode, `clock`.
+
+Ce qui change par rapport à Symfony : l'identifiant d'un service y est par défaut le nom complet de la classe (`App\Notifier\ConsoleNotifier`), donc unique. En Spring, le nom par défaut ne contient pas le package : deux classes de même nom entrent en conflit (voir les pièges).
 
 ### Exemple 6 : le cycle de vie d'un bean
 
@@ -710,6 +839,23 @@ Lecture :
 
 - **État modifiable dans un singleton** : l'exemple 4. Le bug n'apparaît que sous charge, jamais dans un test simple.
 - **`javax.annotation`** : les vieux tutoriels importent `javax.annotation.PostConstruct`. Depuis Spring 6, c'est `jakarta.annotation`.
+- **Faute de frappe dans `@Qualifier`** : le nom est une simple chaîne, le compilateur ne la vérifie pas. L'erreur arrive au démarrage, sortie réelle avec `"consolNotifier"` :
+
+  ```
+  Parameter 0 of constructor in com.example.shop.StockMonitor required a bean of type 'com.example.shop.Notifier' that could not be found.
+
+  The injection point has the following annotations:
+  	- @org.springframework.beans.factory.annotation.Qualifier("consolNotifier")
+  ```
+
+  Même effet si vous renommez la classe `ConsoleNotifier` : son nom de bean change. Un nom explicite (`@Service("console")`) protège des renommages.
+- **Deux classes de même nom** : `com.example.shop.ConsoleNotifier` et `com.example.shop.legacy.ConsoleNotifier` donnent toutes les deux `consoleNotifier`. L'application refuse de démarrer, sortie réelle :
+
+  ```
+  ConflictingBeanDefinitionException: Annotation-specified bean name 'consoleNotifier' for bean class [com.example.shop.legacy.ConsoleNotifier] conflicts with existing, non-compatible bean definition of same name and class [com.example.shop.ConsoleNotifier]
+  ```
+
+  Correction : un nom explicite sur l'une des deux classes.
 - **Profils multiples** : plusieurs profils peuvent être actifs en même temps (`dev,demo`). Ce n'est pas un `APP_ENV` unique.
 - **`@PreDestroy` n'est pas garanti** : un `kill -9` ou un crash l'empêchent. Rien de critique ne doit en dépendre.
 
@@ -797,6 +943,7 @@ Questions "expliquez" :
 - `@PostConstruct` et `@PreDestroy` : https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/postconstruct-and-predestroy-annotations.html
 - `@Primary` : https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-primary.html
 - `@Qualifier` : https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html
+- Nom d'un bean : https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html#beans-scanning-name-generator
 - Profils : https://docs.spring.io/spring-boot/4.2/reference/features/profiles.html
 - Profils au lancement (`spring-boot:run`) : https://docs.spring.io/spring-boot/4.2/maven-plugin/run.html
 - `Clock` : https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html
@@ -808,6 +955,5 @@ Questions "expliquez" :
 
 ## Pour aller plus loin (facultatif)
 
-- `@Qualifier` : remplacez les profils de l'exemple 5 par un `@Qualifier("emailNotifier")` sur le paramètre d'`OrderService`, et observez la différence : le choix ne dépend plus de l'environnement, mais du consommateur.
 - Un constructeur qui demande `List<Notifier>` reçoit tous les beans de ce type, dans un ordre réglable par `@Order`. C'est l'équivalent des services taggés (`!tagged_iterator`) de Symfony.
 - Lancez l'application en débogage depuis le Spring Boot Dashboard, avec un point d'arrêt dans le constructeur de `CartExpiration` : la pile d'appels montre le conteneur qui crée le bean.
