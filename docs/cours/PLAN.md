@@ -161,7 +161,7 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
   - Livrable : application Spring Boot 4.2 qui démarre et intègre la bibliothèque du chapitre 1.
   - Validation : l'application démarre ; `GET /actuator/health` renvoie `UP`.
 
-- [ ] **3.2 Conteneur IoC et injection de dépendances**
+- [x] **3.2 Conteneur IoC et injection de dépendances**
   - Objectif : comprendre ce que Spring fait de vos classes.
   - Notions : beans, `@Component` / `@Service` / `@Repository`, injection par constructeur (pourquoi pas par champ), `@Configuration` / `@Bean`, interfaces (et pourquoi ne pas en créer pour une seule implémentation), plusieurs candidats pour une injection (`@Primary`, `@Profile` sur un bean), scopes (singleton par défaut : conséquences sur l'état, thread-safety), cycle de vie ; parallèle avec l'autowiring de `services.yaml`.
   - Livrable : dans `sandbox/3.2/`, une mini-application (minuteurs de cuisine) : un service injecté par constructeur, un `@Bean` (`Clock`), un test unitaire sans Spring. Pas de code de production : rien dans l'API n'en a encore besoin, le premier service du projet arrive en 4.3.

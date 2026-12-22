@@ -11,17 +11,17 @@
 
 Avancement :
 
-- [ ] Théorie A : exemples 1 à 3
-- [ ] A1. Générer le projet `kitchen`
-- [ ] A2. L'horloge en bean
-- [ ] A3. Le service de minuteurs
-- [ ] A4. Le test unitaire sans Spring
-- [ ] A5. Erreur volontaire : le bean manquant
-- [ ] Théorie B : exemples 4 à 6
-- [ ] B1. Des minuteurs partagés entre threads
-- [ ] B2. Une horloge de démo par profil
-- [ ] B3. L'arrêt de l'application
-- [ ] Validation en session
+- [x] Théorie A : exemples 1 à 3
+- [x] A1. Générer le projet `kitchen`
+- [x] A2. L'horloge en bean
+- [x] A3. Le service de minuteurs
+- [x] A4. Le test unitaire sans Spring
+- [x] A5. Erreur volontaire : le bean manquant
+- [x] Théorie B : exemples 4 à 6
+- [x] B1. Des minuteurs partagés entre threads
+- [x] B2. Une horloge de démo par profil
+- [x] B3. L'arrêt de l'application
+- [x] Validation en session
 
 Phase semi-guidée : les exemples portent sur un projet `shop` et montrent les API nouvelles ; les exercices portent sur un autre sujet (des minuteurs de cuisine) et donnent l'objectif, le modèle à adapter et le résultat attendu.
 
@@ -920,10 +920,10 @@ Deux méthodes `@Bean` de type `Clock` dans `KitchenConfiguration`, chacune avec
 
 ## Validation
 
-- [ ] `kitchen` démarre, avec et sans le profil `demo`, et affiche les résultats attendus.
-- [ ] `./mvnw -ntp test` passe dans `kitchen/` ; `TimerServiceTest` n'utilise pas Spring.
-- [ ] 10 000 minuteurs sur 10 000, à chaque exécution.
-- [ ] Aucune injection par champ, aucun `getBean` hors de `main`.
+- [x] `kitchen` démarre, avec et sans le profil `demo`, et affiche les résultats attendus.
+- [x] `./mvnw -ntp test` passe dans `kitchen/` ; `TimerServiceTest` n'utilise pas Spring.
+- [x] 10 000 minuteurs sur 10 000, à chaque exécution.
+- [x] Aucune injection par champ, aucun `getBean` hors de `main`.
 
 Questions "expliquez" :
 
