@@ -757,6 +757,12 @@ Prédisez la valeur avant d'exécuter.
 
 **Modèle** : exemple 5, troisième lancement.
 
+```bash
+NOM_DE_LA_VARIABLE=1h ./mvnw -ntp -q spring-boot:run \
+  -Dspring-boot.run.profiles=demo \
+  -Dspring-boot.run.arguments=--kitchen.timer.max-duration=30m
+```
+
 **Résultat attendu** :
 
 ```
