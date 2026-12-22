@@ -863,7 +863,7 @@ Lecture :
 
 1. Combien d'instances de `VisitCounter` pendant toute la vie de l'application ? Et sous PHP-FPM, pour 10 000 requêtes ?
 2. Pourquoi `count++` perd-il des visites, alors que le code semble juste ?
-3. Sans profil actif, quel `Notifier` est injecté, et pourquoi ?
+3. Sans profil actif, quel `Notifier` `OrderService` reçoit-il à l'exemple 5 (avec les `@Profile`), puis à l'exemple 5 bis (avec `@Primary`) ? Pourquoi ?
 
 ---
 
