@@ -123,6 +123,11 @@ class CartPropertiesTest {
 }
 ```
 
+- Le contexte est vide : ni scan, ni auto-configuration, ni `application.yaml`.
+- `PropertiesConfiguration` : porte l'annotation qui enregistre le record. Elle joue le rôle de la classe `*Application`, pour ce seul record.
+- **Piège** : `withUserConfiguration(CartProperties.class)` échoue (`No qualifying bean of type 'java.time.Duration'`). Spring y cherche des beans au lieu de lire la configuration.
+- Ajouter un service : `withUserConfiguration(PropertiesConfiguration.class, CartPolicy.class)`.
+- Pourquoi pas `@SpringBootTest` pour un refus : le contexte échoue avant la méthode de test, qui n'est jamais exécutée.
 - Valeur chargée : `.run(context -> assertThat(context.getBean(CartProperties.class).lifetime())...)`.
 - Un démarrage raté ne lève pas d'exception : `assertThat(context).hasFailed()`.
 - Imports : `org.springframework.boot.test.context.runner.ApplicationContextRunner`, `org.springframework.boot.context.properties.EnableConfigurationProperties`, `org.springframework.boot.context.properties.bind.validation.BindValidationException`.

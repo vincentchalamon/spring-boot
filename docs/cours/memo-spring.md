@@ -136,6 +136,13 @@ Détails : [étape 3.3](chapitre-03/etape-3.3.md).
 
 **À retenir** : préférer un record `@ConfigurationProperties`, car ses valeurs sont validées au démarrage. `@Value` reste possible pour injecter un paramètre isolé, sans validation.
 
+### `*Properties` ou `*Configuration`
+
+- **`*Properties`** : porte et valide des **valeurs**. En Symfony : la classe `Configuration` d'un bundle (`TreeBuilder`).
+- **`*Configuration`** : déclare des **beans**. En Symfony : `services.yaml`, ou la classe `Extension` d'un bundle.
+- **Piège** : le mot "Configuration" n'a pas le même sens dans les deux mondes.
+- La classe `*Application` est aussi une classe de configuration : `@SpringBootApplication` inclut `@Configuration`.
+
 ### Un record validé (à préférer)
 
 ```yaml
@@ -153,10 +160,17 @@ public record CartProperties(
         @Positive int maxItems) {}       // camelCase dans le record
 ```
 
-- Enregistrement : `@ConfigurationPropertiesScan` sur la classe d'application (ou `@EnableConfigurationProperties(CartProperties.class)`).
 - Validation : `spring-boot-starter-validation` et `@Validated` ; sans `@Validated`, les contraintes sont ignorées.
 - Une clé inconnue ou mal orthographiée est ignorée ; une clé absente donne `null` ou `0`. D'où `@NotNull`.
 - Après la suppression d'un fichier de `src/main/resources` : `./mvnw clean`, sinon il reste dans `target/classes`.
+
+### Enregistrer le record
+
+`@ConfigurationProperties` décrit comment remplir le record. Elle n'en fait pas un bean : il faut une seconde annotation, sur une classe de configuration.
+
+- `@ConfigurationPropertiesScan` : tous les records du package et de ses sous-packages. Le choix habituel, sur la classe `*Application`.
+- `@EnableConfigurationProperties(CartProperties.class)` : ce record seulement. Utile dans un test ou une bibliothèque.
+- **Piège** : ne pas déclarer le record par une méthode `@Bean`. Le `new` fixe les valeurs, et celles du fichier sont ignorées sans erreur.
 
 ### Une classe unique, en sections
 
