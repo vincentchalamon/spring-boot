@@ -540,7 +540,7 @@ Règle, depuis le nom de la propriété :
 
 `shop.cart.max-items` donne `SHOP_CART_MAXITEMS`.
 
-J'ai vérifié que `SHOP_CART_MAX_ITEMS` fonctionne aussi en 4.2.1, mais la documentation ne décrit que la forme sans tiret : utilisez celle-là.
+Vérifié en 4.2.1 : `SHOP_CART_MAX_ITEMS` fonctionne aussi, mais la documentation ne décrit que la forme sans tiret. Utilisez celle-là.
 
 ### L'ordre de priorité
 
@@ -764,16 +764,6 @@ TimerProperties[maxDuration=PT30M]
 Remaining: PT10M
 ```
 
-**Piège** : essayez un argument à `4m`. Les 10 000 minuteurs de 5 minutes sont refusés, et pourtant rien ne s'affiche. Sortie réelle, réduite :
-
-```
-TimerProperties[maxDuration=PT4M]
-Remaining: PT9M59.999937945S
-Running: 0
-```
-
-`executor.submit` garde l'exception de chaque tâche dans un `Future`, que personne ne lit. L'exception existe, mais personne ne la voit. Javadoc : [ExecutorService.submit](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html#submit(java.lang.Runnable)).
-
 > **Point d'arrêt** : cycle B terminé. Prévenez-moi : je vérifie `sandbox/3.2/kitchen` en local, puis on fait la validation.
 
 ---
@@ -822,4 +812,13 @@ Questions "expliquez" :
 - **Valeur par défaut** : `@DefaultValue("50")` (`org.springframework.boot.context.properties.bind`) sur un composant du record donne une valeur quand la clé est absente, comme `defaultValue()` dans un `TreeBuilder`. Vérifié : sans `max-items` dans le fichier, `maxItems=50`.
 - **Fichier `.env`** : Spring Boot ne le lit pas. `spring.config.import: optional:file:.env[.properties]` l'importe comme un fichier de propriétés, mais ses clés ne sont pas des variables d'environnement. Vérifié : `SHOP_CART_MAXITEMS=12` dans `.env` ne change rien, sauf avec `${SHOP_CART_MAXITEMS}` dans le YAML. Documentation : [importing extensionless files](https://docs.spring.io/spring-boot/4.2/reference/features/external-config.html#features.external-config.files.importing-extensionless).
 - **Autocomplétion de vos clés** : la dépendance `spring-boot-configuration-processor` génère des métadonnées sur vos `@ConfigurationProperties`, que l'extension Spring Boot de VSCode utilise pour l'autocomplétion dans `application.yaml`. Documentation : [annotation processor](https://docs.spring.io/spring-boot/4.2/specification/configuration-metadata/annotation-processor.html).
+- **Une exception que personne ne voit** : lancez `kitchen` avec un argument à `4m`. Les 10 000 minuteurs de 5 minutes sont refusés, et pourtant rien ne s'affiche. Sortie réelle, réduite :
+
+  ```
+  TimerProperties[maxDuration=PT4M]
+  Remaining: PT9M59.999937945S
+  Running: 0
+  ```
+
+  `executor.submit` garde l'exception de chaque tâche dans un `Future`, que personne ne lit. Javadoc : [ExecutorService.submit](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html#submit(java.lang.Runnable)).
 - **Voir la configuration d'une application qui tourne** : les endpoints Actuator `configprops` et `env` affichent les valeurs et leur source. Configuration d'Actuator en 3.4.
