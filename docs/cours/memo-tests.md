@@ -41,6 +41,11 @@ class PriceTest {                                    // pas de public, pas d'ext
 | `expectException(Foo::class)` | `assertThatThrownBy(() -> ...).isInstanceOf(Foo.class)` |
 | `expectExceptionMessage` | `.hasMessage("...")` ou `.hasMessageContaining("...")` |
 | `phpunit.xml` | rien : Surefire trouve les classes `*Test` |
+| `setUp()` | méthode `@BeforeEach` |
+| `tearDown()` | méthode `@AfterEach` |
+| `setUpBeforeClass()` | méthode `static` `@BeforeAll` |
+
+JUnit crée une instance de la classe de test par méthode, comme PHPUnit. Un champ initialisé à sa déclaration (`private final ... = ...;`) est donc recréé pour chaque test : `@BeforeEach` ne sert que pour une mise en place en plusieurs instructions.
 
 ## Exceptions
 
@@ -91,6 +96,36 @@ Imports : `org.junit.jupiter.params.ParameterizedTest`, `org.junit.jupiter.param
 | vide | `assertThat(list).isEmpty()` |
 
 Données partagées entre tests : une constante `private static final List<...> CATALOG = List.of(...)`. Elle ne tue aucun mutant PIT : la valeur à vérifier se construit dans le test.
+
+## Tester une configuration
+
+Détails : [étape 3.3](chapitre-03/etape-3.3.md). Un petit contexte Spring, sans `application.yaml` ni auto-configuration.
+
+```java
+class CartPropertiesTest {
+
+    private final ApplicationContextRunner runner =
+            new ApplicationContextRunner().withUserConfiguration(PropertiesConfiguration.class);
+
+    @Test
+    void rejectsTooShortLifetime() {
+        runner.withPropertyValues("shop.cart.lifetime=1m", "shop.cart.max-items=10")
+                .run(context -> assertThat(context)
+                        .hasFailed()
+                        .getFailure()
+                        .rootCause()
+                        .isInstanceOf(BindValidationException.class)
+                        .hasMessageContaining("on field 'lifetime'"));
+    }
+
+    @EnableConfigurationProperties(CartProperties.class)
+    static class PropertiesConfiguration {}
+}
+```
+
+- Valeur chargée : `.run(context -> assertThat(context.getBean(CartProperties.class).lifetime())...)`.
+- Un démarrage raté ne lève pas d'exception : `assertThat(context).hasFailed()`.
+- Imports : `org.springframework.boot.test.context.runner.ApplicationContextRunner`, `org.springframework.boot.context.properties.EnableConfigurationProperties`, `org.springframework.boot.context.properties.bind.validation.BindValidationException`.
 
 ## Couverture et mutation
 
