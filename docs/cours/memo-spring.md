@@ -134,6 +134,10 @@ Détails : [étape 3.3](chapitre-03/etape-3.3.md).
 | `@Value("${...}")` | `#[Autowire('%...%')]` |
 | `${CART_LIFETIME:30m}` | `%env(CART_LIFETIME)%` |
 
+**À retenir** : préférer un record `@ConfigurationProperties`, car ses valeurs sont validées au démarrage. `@Value` reste possible pour injecter un paramètre isolé, sans validation.
+
+### Un record validé (à préférer)
+
 ```yaml
 shop:
   cart:
@@ -152,8 +156,51 @@ public record CartProperties(
 - Enregistrement : `@ConfigurationPropertiesScan` sur la classe d'application (ou `@EnableConfigurationProperties(CartProperties.class)`).
 - Validation : `spring-boot-starter-validation` et `@Validated` ; sans `@Validated`, les contraintes sont ignorées.
 - Une clé inconnue ou mal orthographiée est ignorée ; une clé absente donne `null` ou `0`. D'où `@NotNull`.
-- `@Value` : échoue si la clé manque, mais ignore les contraintes (`@Positive`...). Préférer `@ConfigurationProperties`, même pour une seule valeur.
 - Après la suppression d'un fichier de `src/main/resources` : `./mvnw clean`, sinon il reste dans `target/classes`.
+
+### Une classe unique, en sections
+
+Un record imbriqué par section du YAML, comme l'arbre d'une classe `Configuration` de bundle :
+
+```java
+@Validated
+@ConfigurationProperties("shop")
+public record ShopProperties(
+        @NotNull @Valid Cart cart,
+        @NotNull @Valid Shipping shipping) {
+
+    public record Cart(@Positive int maxItems) {}
+
+    public record Shipping(@Positive int maxWeight) {}
+}
+```
+
+- Lecture d'une valeur : `properties.cart().maxItems()`.
+- `@Valid` : valide aussi le record imbriqué, comme `#[Assert\Valid]`. Sans elle, `max-items: 0` est accepté.
+- `@NotNull` : refuse une section absente. Sans elle, `shipping` vaut `null` et l'application démarre.
+- Petite application : une classe unique suffit. Application qui grossit : une classe par fonctionnalité, pour qu'un service ne dépende que de sa configuration.
+
+### Un paramètre isolé, sans record
+
+`@Value` se mélange avec l'injection de beans, comme `#[Autowire(param: '...')]` :
+
+```java
+@Service
+public class CartPolicy {
+
+    private final Clock clock;
+    private final int maxItems;
+
+    public CartPolicy(Clock clock, @Value("${shop.cart.max-items}") int maxItems) {
+        this.clock = clock;
+        this.maxItems = maxItems;
+    }
+}
+```
+
+- Une clé absente fait échouer le démarrage.
+- **Piège** : les contraintes (`@Positive`...) sont ignorées sur ce paramètre.
+- La clé est répétée en chaîne dans chaque classe qui l'utilise.
 
 ## Sources et priorité
 
