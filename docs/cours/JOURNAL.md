@@ -6,12 +6,23 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.2 (conteneur IoC et injection de dépendances), rédigée.
-- **Prochaine action** : lire la théorie A de [l'étape 3.2](chapitre-03/etape-3.2.md) en exécutant les exemples dans `sandbox/3.2/shop`, puis la pratique A dans `sandbox/3.2/kitchen` (ni branche ni PR).
+- **Étape en cours** : 3.3 (configuration), à rédiger.
+- **Prochaine action** : Claude rédige `chapitre-03/etape-3.3.md`. Elle reprend le sandbox `sandbox/3.2/kitchen` (configuration typée et validée, ex. durée maximale d'un minuteur) : le garder.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-22 - Étape 3.2 validée
+
+- **Fait** : théorie A et B, exemples exécutés. Sandbox `kitchen`, sans branche ni PR : `TimerService` (horloge injectée par constructeur, `endOf`, `remaining`, minuteurs nommés dans une `ConcurrentHashMap`, bilan en `@PreDestroy`) ; `KitchenConfiguration` (deux `@Bean` `Clock` avec `@Profile("!demo")` et `@Profile("demo")`) ; `TimerServiceTest` sans Spring (4 cas). Vérifié en local : 10 000 minuteurs sur 10 000 à chaque exécution, `PT10M` en profil `demo`, 5 tests verts. Sessions du 2026-12-21 et du 2026-12-22.
+- **Initiatives** : `@ParameterizedTest` et `@ValueSource` découverts seuls ; cas limite (fin = maintenant) ajouté au test ; questions hors étape sur `@Primary`, `@Qualifier`, le nom d'un bean et les combinaisons de profils, qui ont complété le cours ; question de théorie ambiguë signalée ; équivalents Symfony justes proposés (`#[AsAlias]`, `#[Autowire(service: ...)]`).
+- **Corrigé en revue** : classe nommée `TimeService` au lieu de `TimerService` ; nom complet `java.time.Duration` au lieu d'un import ; tests de `remaining` construits via `endOf` (deux bugs peuvent se compenser) ; minuteur de durée négative pour simuler une fin dépassée ; constante `CREATED_AT` reprise de l'exemple.
+- **Non corrigé (sandbox)** : `start` et `running` sans test ; `close()` recalcule `timers.size()` au lieu d'appeler `running()`.
+- **Appris** : rien n'est un bean sans annotation ; dépendance manquante = échec au démarrage ; `@Configuration` est un `@Component`, et `@Bean` n'est lu que dans un bean ; injection par constructeur et `Clock.fixed` pour tester sans Spring ni attente ; JUnit crée une instance de la classe de test par méthode, `@BeforeEach` ; singleton partagé entre threads, `count++` non atomique (race condition), `AtomicInteger`, `ConcurrentHashMap` ; `@Profile` retire des candidats, `@Primary` en préfère un, `@Qualifier` en désigne un ; nom d'un bean (explicite, classe avec minuscule, exception JavaBeans, méthode `@Bean`) et conflit entre classes homonymes ; profil `default`.
+- **Flou** : moment de l'erreur en Symfony (vue "à la première requête", au lieu de la compilation du conteneur ; et la classe y serait enregistrée de toute façon par `resource`) ; théorie B, question 3 : erreur "au build" au lieu de "au démarrage" ; validation, question 2 : raisonnement juste, mais temps relevés (1,8 s et 3 s) loin du `Time elapsed` par classe (0,07 s et 1,3 s) ; validation, question 3 incomplète (seulement "classe du JDK" ; manquent la construction avec logique ou paramètres, et plusieurs beans d'une même classe, comme en B2).
+- **Question de Vincent** : "pas d'abstraction pour une seule implémentation" et SOLID : compatibles (la DIP ne demande pas une interface Java ; Mockito et les proxies CGLIB n'en ont pas besoin).
+- **Cours** : exemple 5 bis (`@Primary`, `@Qualifier`), section "Le nom d'un bean", deux pièges et mémo Spring complétés (PR #46) ; question 3 de la théorie B précisée (PR #47).
 
 ## 2026-12-21 - Étape 3.1 validée
 
