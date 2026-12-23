@@ -6,12 +6,23 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.3 (configuration), rédigée.
-- **Prochaine action** : lire la théorie A de [l'étape 3.3](chapitre-03/etape-3.3.md) en exécutant les exemples dans `sandbox/3.3/shop`, puis la pratique A dans `sandbox/3.2/kitchen` (ni branche ni PR).
+- **Étape en cours** : 3.4 (Docker Compose et Actuator), à rédiger. Retour dans le projet : une branche et une PR.
+- **Prochaine action** : Claude rédige `chapitre-03/etape-3.4.md`, adaptée à l'état du code sur `main` ; puis Vincent lit la théorie.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-23 - Étape 3.3 validée
+
+- **Fait** : théorie A et B, pratique A et B. Sandbox `kitchen`, sans branche ni PR : `application.yaml` ; record `TimerProperties` (`kitchen.timer`, `@NotNull`, 1 minute à 24 heures) ; `TimerService.start` refuse une durée supérieure au maximum ; `TimerPropertiesTest` avec `ApplicationContextRunner` (8 cas) ; `application-demo.yaml`. Vérifié en local : 15 tests verts (Java en français et en anglais) ; `PT3H` sans profil, `PT15M` en `demo`, `PT1H` par variable d'environnement, `PT30M` par argument. Sessions du 2026-12-22 et du 2026-12-23.
+- **Initiatives** : tests paramétrés avec `@CsvSource`, conversion en `Duration` comprise ; bornes testées à une unité près ; ligne de configuration entière en paramètre du test, pour couvrir la clé absente ; comparaison juste entre `*Properties` et la classe `Configuration` d'un bundle.
+- **Corrigé en revue** : tests de rejet comparant des messages en français (3 échecs sur 9 avec Java en anglais), d'abord réglés par des `message = "..."` dans le record, puis par les codes d'erreur (`DurationMin.kitchen.timer.maxDuration`) ; clé absente et borne basse acceptée non testées ; classe de test nommée `KitchenPropertiesTest` ; imports inutilisés.
+- **Appris** : `@ConfigurationProperties` décrit le binding, `@ConfigurationPropertiesScan` ou `@EnableConfigurationProperties` enregistre le bean, `@Validated` déclenche les contraintes ; `*Properties` (valeurs) contre `*Configuration` (beans) ; `@Value` pour un paramètre isolé, sans validation ; pas de record `*Properties` par `@Bean` ; ordre de priorité des sources ; un test ne doit pas dépendre de la langue de la machine.
+- **Flou** : un `import static` n'importe qu'un nom (blocage sur `assertThatThrownBy`) ; répondre par la solution au lieu de la cause (théorie A, question 1 : clé inconnue ignorée et `0` par défaut ; théorie B, question 3 : deux JVM) ; validation, question 1 : manquent le record construit par `new` et l'injection par constructeur ; rappel : `spring-boot-dependencies` vu comme fournissant les dépendances, au lieu de leurs versions.
+- **Acquis au rappel** : le mutant (flou au bilan 1).
+- **Avis de Vincent** : un record intermédiaire pour une seule valeur est lourd dans un projet simple (RAD) ; une classe unique par application a plus de sens.
+- **Cours** : mémo Spring (classe unique en sections, `@Value`, `*Properties` ou `*Configuration`, enregistrement du record) et mémo tests (`ApplicationContextRunner`) complétés (PR #50 et #51).
 
 ## 2026-12-22 - Étape 3.2 validée
 

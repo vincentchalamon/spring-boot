@@ -11,17 +11,17 @@
 
 Avancement :
 
-- [ ] Théorie A : exemples 1 à 3
-- [ ] A1. Passer à `application.yaml`
-- [ ] A2. Les propriétés des minuteurs
-- [ ] A3. Le service respecte la durée maximale
-- [ ] A4. Valider au démarrage
-- [ ] A5. Tester la configuration
-- [ ] Théorie B : exemples 4 et 5
-- [ ] B1. Une durée maximale de démo
-- [ ] B2. Surcharger par une variable d'environnement
-- [ ] B3. L'ordre de priorité
-- [ ] Validation en session
+- [x] Théorie A : exemples 1 à 3
+- [x] A1. Passer à `application.yaml`
+- [x] A2. Les propriétés des minuteurs
+- [x] A3. Le service respecte la durée maximale
+- [x] A4. Valider au démarrage
+- [x] A5. Tester la configuration
+- [x] Théorie B : exemples 4 et 5
+- [x] B1. Une durée maximale de démo
+- [x] B2. Surcharger par une variable d'environnement
+- [x] B3. L'ordre de priorité
+- [x] Validation en session
 
 Phase semi-guidée : les exemples portent sur un projet `shop` (un panier d'achat) et montrent les API nouvelles ; les exercices portent sur les minuteurs de `kitchen` et donnent l'objectif, le modèle à adapter et le résultat attendu.
 
@@ -776,10 +776,10 @@ Remaining: PT10M
 
 ## Validation
 
-- [ ] `kitchen` démarre avec la durée maximale de `application.yaml`, du profil `demo`, d'une variable d'environnement et d'un argument, avec les valeurs attendues.
-- [ ] Une durée absente ou hors limites empêche le démarrage, avec un message qui nomme la propriété.
-- [ ] `start` refuse un minuteur plus long que le maximum, et c'est testé.
-- [ ] `./mvnw -ntp test` passe ; `TimerPropertiesTest` utilise `ApplicationContextRunner` et couvre le chargement et le rejet ; `TimerServiceTest` n'utilise toujours pas Spring.
+- [x] `kitchen` démarre avec la durée maximale de `application.yaml`, du profil `demo`, d'une variable d'environnement et d'un argument, avec les valeurs attendues.
+- [x] Une durée absente ou hors limites empêche le démarrage, avec un message qui nomme la propriété.
+- [x] `start` refuse un minuteur plus long que le maximum, et c'est testé.
+- [x] `./mvnw -ntp test` passe ; `TimerPropertiesTest` utilise `ApplicationContextRunner` et couvre le chargement et le rejet ; `TimerServiceTest` n'utilise toujours pas Spring.
 
 Questions "expliquez" :
 
