@@ -2,7 +2,7 @@
 
 Aide-mémoire, complété au fil des chapitres. Exemples génériques, sans lien avec le code du projet.
 
-Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Nom d'un bean](#nom-dun-bean) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils) - [Configuration](#configuration) - [Sources et priorité](#sources-et-priorité)
+Sections : [Beans](#beans) - [Injection](#injection) - [Plusieurs candidats](#plusieurs-candidats) - [Nom d'un bean](#nom-dun-bean) - [Portée et état](#portée-et-état) - [Cycle de vie](#cycle-de-vie) - [Profils](#profils) - [Configuration](#configuration) - [Sources et priorité](#sources-et-priorité) - [Base de données en dev](#base-de-données-en-dev) - [Actuator](#actuator)
 
 Référence officielle : [Spring Framework, le conteneur](https://docs.spring.io/spring-framework/reference/core/beans.html) et [Spring Boot](https://docs.spring.io/spring-boot/4.2/reference/index.html).
 
@@ -230,3 +230,48 @@ De la plus forte à la plus faible :
 - `./mvnw spring-boot:run -Dshop.cart.max-items=7` règle Maven, pas l'application.
 - Pas de lecture de `.env` par défaut.
 - En cas d'erreur, la ligne `Origin` donne la source de la valeur.
+
+## Base de données en dev
+
+Détails : [étape 3.4](chapitre-03/etape-3.4.md).
+
+| Spring | Symfony |
+|---|---|
+| `spring-boot-starter-jdbc` | `doctrine/dbal` |
+| driver JDBC, en `runtime` | extension `pdo_pgsql` |
+| `spring.datasource.url`, `.username`, `.password` | `DATABASE_URL` |
+| `spring-boot-docker-compose` | intégration Docker de la CLI |
+
+- **`DataSource`** : le bean qui fournit les connexions, créé par l'auto-configuration.
+- **Pool** (HikariCP) : 10 connexions au plus par défaut, ouvertes à la première utilisation, partagées entre les threads.
+- `spring-boot:run` lance `docker compose up`, puis `stop` à l'arrêt. Si les conteneurs tournaient déjà, Spring Boot ne les arrête pas.
+- L'adresse est lue dans le conteneur : pas de `spring.datasource.*` en dev, elles seraient ignorées.
+- Hors dev (`java -jar`), Compose est absent du JAR : les propriétés `spring.datasource.*` viennent de variables d'environnement. Format de l'URL : `jdbc:postgresql://hote:5432/base`.
+- **Piège** : avec un port libre (`ports: '5432'`), redémarrer la base change son port. Il faut relancer l'application.
+
+| Commande | Effet |
+|---|---|
+| `docker compose port database 5432` | le port choisi sur la machine |
+| `docker compose stop` | arrête la base, garde les données |
+| `docker compose down -v` | supprime la base et ses données |
+
+## Actuator
+
+Détails : [étape 3.4](chapitre-03/etape-3.4.md).
+
+```yaml
+management:
+  endpoint:
+    health:
+      show-details: when-authorized    # never (défaut), when-authorized, always
+  endpoints:
+    web:
+      exposure:
+        include: health,info           # remplace la liste par défaut (health)
+```
+
+- `health` : `200` si tout est `UP`, `503` si un indicateur est `DOWN`.
+- `show-components` : l'état de chaque indicateur. `show-details` : l'état et les détails.
+- `/actuator/health/liveness` et `/readiness` : pour Kubernetes, sans tenir compte de la base.
+- `info` : vide par défaut. Le goal `build-info` du `spring-boot-maven-plugin` y ajoute la version du projet.
+- **Piège** : `include: "*"` expose tout. À éviter sur une API publique.
