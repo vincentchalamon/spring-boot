@@ -167,7 +167,7 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
   - Livrable : dans `sandbox/3.2/`, une mini-application (minuteurs de cuisine) : un service injecté par constructeur, un `@Bean` (`Clock`), un test unitaire sans Spring. Pas de code de production : rien dans l'API n'en a encore besoin, le premier service du projet arrive en 4.3.
   - Validation : Vincent explique pourquoi l'injection par constructeur permet de tester sans Spring, et ce que coûte un état dans un singleton.
 
-- [ ] **3.3 Configuration**
+- [x] **3.3 Configuration**
   - Objectif : une configuration typée, validée et surchargeable.
   - Notions : `application.yaml`, profils (`dev`, `test`), `@ConfigurationProperties` avec records et validation, test de la configuration avec `ApplicationContextRunner` (sans démarrer toute l'application), variables d'environnement, ordre de priorité des sources (équivalent de `%env()%` et des `.env`).
   - Livrable : dans le sandbox de la 3.2, une configuration typée et validée (ex. durée maximale d'un minuteur) utilisée par le service. Dans le projet : `application.yaml` en 3.4, profils en 8.4 et 10.1, configuration typée en 8.3 (clé et durée de vie du JWT) et 9.1 (répertoire des images).
