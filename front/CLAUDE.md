@@ -21,7 +21,16 @@ Depuis `front/` :
 - `npm run lint` : Biome, avec corrections.
 - `npm test` : tests unitaires.
 - `npm run build && npm run e2e` : tests de bout en bout, sur le build.
-- `npm run check` : tout, comme la CI.
+- `npm run check` : tout, comme la CI (sauf l'APK).
+- `npm run android` : installe la version de développement ("Quinoa dev") sur le téléphone branché.
+- `npx cap sync android && (cd android && ./gradlew assembleRelease)` : APK de release, non signé.
+
+## Android
+
+- `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
+- Tout ce qui est propre à l'APK passe par `src/app/native.ts`.
+- L'APK d'usage vient toujours des releases GitHub (`release-front.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris.
+- Claude ne manipule jamais la clé ni son mot de passe : ils sont dans l'environnement GitHub `release`.
 
 ## Conventions
 

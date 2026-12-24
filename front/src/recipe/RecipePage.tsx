@@ -40,6 +40,8 @@ export function RecipePage() {
       <title>{`${title} - Obi-Wan Quinoa`}</title>
       <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150">
         <RecipePhoto recipe={recipe} />
+        {/* Dans l'APK, la photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
+        <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60" />
       </div>
       <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10">
         <BackLink />

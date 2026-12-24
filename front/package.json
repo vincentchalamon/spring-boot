@@ -12,9 +12,13 @@
     "lint": "biome check --write .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "android": "npm run build && cap sync android && cd android && ./gradlew installDebug",
     "check": "biome ci . && npm test && npm run build && npm run e2e"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/figtree": "^5.3.1",
     "react": "^19.3.1",
@@ -24,6 +28,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.12",
+    "@capacitor/cli": "^9.2.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
