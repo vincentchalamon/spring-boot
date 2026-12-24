@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 export function createStore<T extends object>(key: string, initial: T) {
   const listeners = new Set<() => void>()
   let value = read()
+  let saved = true
 
   function read(): T {
     try {
@@ -22,14 +23,21 @@ export function createStore<T extends object>(key: string, initial: T) {
     return value
   }
 
-  function set(changes: Partial<T>) {
-    value = { ...value, ...changes }
+  /** Part de la valeur enregistrée : un autre onglet a pu la changer pendant que cette page dormait. */
+  function update(change: (current: T) => T) {
+    value = change(saved ? read() : value)
     try {
       localStorage.setItem(key, JSON.stringify(value))
+      saved = true
     } catch {
       // Stockage plein ou interdit : la valeur reste valable jusqu'à la fermeture.
+      saved = false
     }
     for (const listener of listeners) listener()
+  }
+
+  function set(changes: Partial<T>) {
+    update((current) => ({ ...current, ...changes }))
   }
 
   window.addEventListener('storage', (event) => {
@@ -38,5 +46,5 @@ export function createStore<T extends object>(key: string, initial: T) {
     for (const listener of listeners) listener()
   })
 
-  return { get, set, subscribe, use: () => useSyncExternalStore(subscribe, get) }
+  return { get, set, update, subscribe, use: () => useSyncExternalStore(subscribe, get) }
 }

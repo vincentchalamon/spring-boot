@@ -24,13 +24,7 @@ import com.getcapacitor.annotation.Permission;
 )
 public class TimersPlugin extends Plugin {
 
-    @Override
-    public void load() {
-        Intent intent = getActivity().getIntent();
-        boolean fromHistory = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
-        if (!fromHistory) openStep(intent);
-    }
-
+    /** Appelé aussi au démarrage, par BridgeActivity. */
     @Override
     protected void handleOnNewIntent(Intent intent) {
         openStep(intent);
@@ -73,7 +67,9 @@ public class TimersPlugin extends Plugin {
     /** L'événement est gardé jusqu'à ce que la page l'écoute : la notification peut démarrer l'application. */
     private void openStep(Intent intent) {
         String recipeId = intent.getStringExtra("recipeId");
-        if (recipeId == null) return;
+        // Rouverte depuis les applications récentes, l'application reçoit à nouveau l'ancienne notification.
+        boolean fromHistory = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (recipeId == null || fromHistory) return;
         JSObject step = new JSObject().put("recipeId", recipeId).put("step", intent.getIntExtra("step", 0));
         intent.removeExtra("recipeId");
         notifyListeners("open", step, true);

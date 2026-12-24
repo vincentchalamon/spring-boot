@@ -4,8 +4,9 @@ import { RouterProvider } from 'react-router/dom'
 import { setUpNative } from './app/native'
 import { router } from './app/router'
 import { setUpAlarm } from './cooking/alarm'
-import { jump, prune } from './cooking/cooking'
+import { prune } from './cooking/cooking'
 import { setUpNotifications } from './cooking/notifications'
+import { openStep } from './cooking/openStep'
 import { cook } from './cooking/state'
 import { followTheme } from './settings/settings'
 import './styles.css'
@@ -22,9 +23,7 @@ document.addEventListener('visibilitychange', () => {
 })
 setUpAlarm()
 setUpNotifications((recipeId, step) => {
-  const path = `/recipes/${recipeId}/cook`
-  cook((state, now) => jump(state, recipeId, step, now))
-  router.navigate(path, { replace: window.location.pathname === path })
+  openStep(router.navigate, router.state.location, recipeId, step)
 })
 
 createRoot(root).render(

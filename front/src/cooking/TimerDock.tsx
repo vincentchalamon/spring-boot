@@ -1,8 +1,9 @@
 import { useLocation, useNavigate } from 'react-router'
 import { TimerIcon } from '../recipe/TimerIcon'
-import { addMinute, isEnding, jump, removeTimer, secondsLeft, type Timer } from './cooking'
+import { addMinute, type Cooking, isEnding, removeTimer, secondsLeft, type Timer } from './cooking'
 import { formatClock } from './formatClock'
 import { useNotificationsDenied } from './notifications'
+import { openStep } from './openStep'
 import { cook, useTimers } from './state'
 
 type Props = {
@@ -16,7 +17,9 @@ type Props = {
 export function TimerDock({ recipeId, step }: Props) {
   const { timers, now } = useTimers()
   const denied = useNotificationsDenied()
-  const open = useOpenStep()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const open = (timer: Timer) => openStep(navigate, location, timer.recipeId, timer.step)
   if (timers.length === 0) return null
 
   const all = timers.map((timer) => ({ timer, left: secondsLeft(timer, now) }))
@@ -63,26 +66,15 @@ export function TimerDock({ recipeId, step }: Props) {
   )
 }
 
-/** Toucher un minuteur ramène à son étape, en mode cuisine. */
-function useOpenStep() {
-  const navigate = useNavigate()
-  const { pathname, state } = useLocation()
-
-  return ({ recipeId, step }: Timer) => {
-    cook((current, now) => jump(current, recipeId, step, now))
-    const recipe = `/recipes/${recipeId}`
-    const cooking = `${recipe}/cook`
-    navigate(cooking, {
-      replace: pathname === cooking,
-      state: pathname === cooking ? state : { fromParent: pathname === recipe },
-    })
-  }
-}
-
 type FinishedProps = { timer: Timer; description: string; onOpen: () => void }
 
 function FinishedTimer({ timer: { id, step }, description, onOpen }: FinishedProps) {
   const name = `Étape ${step + 1}`
+  // Le bandeau disparaît avec le bouton touché : le focus va au titre de la page.
+  const act = (change: (state: Cooking, now: number) => Cooking) => {
+    cook(change)
+    document.querySelector('h1')?.focus({ preventScroll: true })
+  }
 
   return (
     <div
@@ -99,7 +91,7 @@ function FinishedTimer({ timer: { id, step }, description, onOpen }: FinishedPro
       </button>
       <button
         type="button"
-        onClick={() => cook((state, now) => addMinute(state, id, now))}
+        onClick={() => act((state, now) => addMinute(state, id, now))}
         className="min-h-12 shrink-0 rounded-full border-2 border-ink px-3.5 font-bold"
       >
         +1 min
@@ -107,7 +99,7 @@ function FinishedTimer({ timer: { id, step }, description, onOpen }: FinishedPro
       </button>
       <button
         type="button"
-        onClick={() => cook((state) => removeTimer(state, id))}
+        onClick={() => act((state) => removeTimer(state, id))}
         className="min-h-12 shrink-0 rounded-full bg-ink px-5 font-bold text-[1.0625rem] text-white"
       >
         OK

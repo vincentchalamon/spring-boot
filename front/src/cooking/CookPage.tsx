@@ -131,7 +131,9 @@ function Cook({ recipe }: { recipe: Recipe }) {
           </div>
         )}
         {view !== 'step' && (
-          <h1 className="sr-only">{view === 'list' ? 'Toutes les étapes' : 'Ingrédients'}</h1>
+          <h1 tabIndex={-1} className="sr-only">
+            {view === 'list' ? 'Toutes les étapes' : 'Ingrédients'}
+          </h1>
         )}
         {view === 'list' && (
           <StepList
@@ -161,7 +163,11 @@ function Cook({ recipe }: { recipe: Recipe }) {
               isLast={!following}
               onPrevious={() => act((current, now) => move(current, id, step - 1, now))}
               onNext={goNext}
-              onBack={(index) => act((current, now) => jump(current, id, index, now))}
+              onBack={(index) => {
+                act((current, now) => jump(current, id, index, now))
+                // Le bouton touché disparaît.
+                heading.current?.focus({ preventScroll: true })
+              }}
             />
           ) : (
             <button
@@ -257,6 +263,7 @@ function ProgressBar({ recipe, step }: { recipe: Recipe; step: number }) {
 
 function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; servings: number }) {
   const running = useStepTimer(recipe.id, step)
+  const launched = useRef(false)
   const duration = recipe.steps[step]?.duration
   if (!duration) return null
 
@@ -266,7 +273,10 @@ function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; s
       <button
         type="button"
         aria-label={`Lancer un minuteur de ${label}`}
-        onClick={() => launchTimer(recipe, step, servings)}
+        onClick={() => {
+          launched.current = true
+          launchTimer(recipe, step, servings)
+        }}
         className="flex min-h-17 w-full max-w-120 items-center justify-center gap-3 rounded-full bg-sun font-bold text-2xl text-ink short:min-h-15"
       >
         <TimerIcon className="size-7.5" />
@@ -287,6 +297,11 @@ function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; s
         </span>
         <button
           type="button"
+          // Remplace le bouton qui vient de lancer le minuteur : il reprend le focus.
+          ref={(pause) => {
+            if (launched.current) pause?.focus({ preventScroll: true })
+            launched.current = false
+          }}
           onClick={() => cook((state, now) => togglePause(state, timer.id, now))}
           className="min-h-14 rounded-full border-[1.5px] border-brand-line px-5.5 font-bold text-lg"
         >

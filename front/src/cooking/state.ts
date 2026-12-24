@@ -8,7 +8,7 @@ import { type Cooking, findTimer, jump, secondsLeft, setServings, startTimer } f
 export const cooking = createStore<Cooking>('cooking', { sessions: {}, timers: [] })
 
 export function cook(change: (state: Cooking, now: number) => Cooking) {
-  cooking.set(change(cooking.get(), Date.now()))
+  cooking.update((state) => change(state, Date.now()))
 }
 
 /** Lancé depuis la fiche, un minuteur commence la recette à cette étape. */

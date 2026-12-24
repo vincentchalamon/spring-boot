@@ -44,7 +44,13 @@ describe('minuteurs', () => {
     const later = NOW + 1000 * 1000
     const more = c.addMinute(over, idOf(NOW), later)
     expect(left(more, later + 10_000)).toBe(50)
+    expect(more.timers[0]?.total).toBe(60)
     expect(c.removeTimer(more, idOf(NOW)).timers).toEqual([])
+  })
+
+  test("une pause arrivée après la fin n'a pas d'effet", () => {
+    const over = c.startTimer(empty, rest, NOW)
+    expect(c.togglePause(over, idOf(NOW), NOW + 900_100)).toEqual(over)
   })
 
   test.each([
@@ -106,6 +112,17 @@ describe('expiration', () => {
   test('un minuteur qui tourne la garde', () => {
     const state = c.startTimer(cookingAt(NOW), { ...rest, total: 24 * 3600 }, NOW)
     expect(c.prune(state, NOW + 13 * HOUR)).toEqual(state)
+  })
+
+  test('chaque action repousse cette limite', () => {
+    const later = c.next(cookingAt(NOW), 'pancakes', NOW + 11 * HOUR)
+    expect(c.prune(later, NOW + 13 * HOUR)).toEqual(later)
+  })
+
+  test('un minuteur en pause survit à la fin de la recette', () => {
+    const started = c.startTimer(cookingAt(NOW), rest, NOW)
+    const paused = c.togglePause(started, started.timers[0]?.id ?? 0, NOW + 1000)
+    expect(c.prune(c.finish(paused, 'pancakes'), NOW + HOUR).timers).toHaveLength(1)
   })
 
   test('un minuteur en pause ou terminé depuis longtemps ne la garde pas', () => {

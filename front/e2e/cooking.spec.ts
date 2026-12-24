@@ -24,7 +24,11 @@ test.beforeEach(async ({ page }) => {
       ringing: 0,
       Audio: class {
         paused = true
+        src = ''
+        loop = false
         play() {
+          if (!this.src || !this.loop)
+            return Promise.reject(new Error('Sonnerie sans fichier ou sans boucle'))
           this.paused = false
           Object.assign(window, { ringing: 1 })
           return Promise.resolve()
@@ -73,6 +77,7 @@ test('deux minuteurs, un détour, puis le retour', async ({ page }) => {
   await cookUntil(page, 4)
   await button(page, 'Lancer un minuteur de 15 min').click()
   await expect(page.getByRole('timer')).toHaveText('15:00')
+  await expect(button(page, 'Pause')).toBeFocused()
   await expect(timers(page).getByRole('button')).toHaveCount(0)
   await button(page, 'Suivante').click()
   await button(page, 'Lancer un minuteur de 2 min').click()
@@ -94,6 +99,7 @@ test('deux minuteurs, un détour, puis le retour', async ({ page }) => {
 
   await button(page, "Revenir à l'étape 6").click()
   await expect(step(page)).toContainText('Étape 6 :')
+  await expect(step(page)).toBeFocused()
   await expect(button(page, 'Précédente')).toHaveText('Précédente')
 })
 
@@ -143,6 +149,7 @@ test('un minuteur se termine sur un autre écran', async ({ page }) => {
   await expect(step(page)).toContainText('Étape 5 :')
   await alert.getByRole('button', { name: 'OK' }).click()
   await expect(alert).toBeHidden()
+  await expect(step(page)).toBeFocused()
   await expect(button(page, 'Lancer un minuteur de 2 min')).toBeVisible()
 })
 
@@ -152,6 +159,36 @@ test('un minuteur survit au rechargement', async ({ page }) => {
   await page.clock.fastForward('05:00')
   await page.reload()
   await expect(page.getByRole('timer')).toHaveText(/09:5\d|10:00/)
+})
+
+test('toucher un minuteur garde les portions choisies', async ({ page }) => {
+  await page.goto(`${RECIPE}?servings=2`)
+  await button(page, 'Lancer un minuteur de 15 min').click()
+  await page.goto(`${RECIPE}?servings=6`)
+  await page.getByRole('link', { name: /^Reprendre/ }).click()
+  await button(page, 'Suivante').click()
+  await timers(page).getByRole('button', { name: 'Étape 4' }).click()
+  await expect(page).toHaveURL(`${RECIPE}/cook?servings=6`)
+  await page.getByRole('link', { name: 'Pancakes aux noix' }).click()
+  await timers(page).getByRole('button', { name: 'Étape 4' }).click()
+  await expect(page).toHaveURL(`${RECIPE}/cook?servings=6`)
+})
+
+test("une page restée en arrière-plan n'efface pas un minuteur lancé ailleurs", async ({ page }) => {
+  await cookUntil(page, 4)
+  await button(page, 'Lancer un minuteur de 15 min').click()
+  const written = await page.evaluate(() => localStorage.getItem('cooking') ?? '')
+  await button(page, 'Suivante').click()
+  await expect(timers(page)).toBeVisible()
+  // Écrit par un autre onglet, sans que cette page ait reçu l'événement `storage`.
+  const other = JSON.parse(written)
+  other.timers.push({ ...other.timers[0], id: 1, step: 4, endsAt: other.timers[0].endsAt + 60_000 })
+  other.sessions['pancakes-aux-noix'].step = 5
+  await page.evaluate((value) => {
+    localStorage.setItem('cooking', value)
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, JSON.stringify(other))
+  await expect(timers(page).getByRole('listitem')).toHaveCount(2)
 })
 
 test('pire cas : rien ne recouvre le minuteur ni les boutons', async ({ page }) => {

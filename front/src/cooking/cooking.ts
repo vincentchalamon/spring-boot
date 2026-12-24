@@ -51,15 +51,19 @@ export function startTimer(state: Cooking, timer: Omit<Timer, 'id' | 'endsAt'>, 
 }
 
 export function togglePause(state: Cooking, id: number, now: number): Cooking {
-  return updateTimer(state, id, ({ pausedAt, ...timer }) =>
-    pausedAt === undefined
-      ? { ...timer, pausedAt: now }
-      : { ...timer, endsAt: timer.endsAt + now - pausedAt },
-  )
+  return updateTimer(state, id, ({ pausedAt, ...timer }) => {
+    if (pausedAt !== undefined) return { ...timer, endsAt: timer.endsAt + now - pausedAt }
+    // Terminé avant que l'écran l'affiche : trop tard pour une pause.
+    return timer.endsAt <= now ? timer : { ...timer, pausedAt: now }
+  })
 }
 
 export function addMinute(state: Cooking, id: number, now: number): Cooking {
-  return updateTimer(state, id, (timer) => ({ ...timer, total: 60, endsAt: now + 60_000 }))
+  return updateTimer(state, id, ({ pausedAt: _, ...timer }) => ({
+    ...timer,
+    total: 60,
+    endsAt: now + 60_000,
+  }))
 }
 
 export function removeTimer(state: Cooking, id: number): Cooking {
@@ -119,15 +123,15 @@ function updateSession(
   return { ...state, sessions: { ...state.sessions, [recipeId]: { ...update(session), updatedAt: now } } }
 }
 
-/** Oublie ce qui date de plus de 12 h, sauf une recette dont un minuteur tourne encore. */
+/** Oublie ce qui date de plus de 12 h : dernière action pour une recette, fin ou pause pour un minuteur. */
 export function prune(state: Cooking, now: number): Cooking {
-  const running = (timer: Timer) => timer.pausedAt === undefined && timer.endsAt > now - EXPIRES_AFTER
+  const isActive = ({ pausedAt, endsAt }: Timer) => (pausedAt ?? endsAt) > now - EXPIRES_AFTER
   const isRecent = (id: string) => now - (state.sessions[id]?.updatedAt ?? 0) < EXPIRES_AFTER
   const kept = Object.entries(state.sessions).filter(
-    ([id]) => isRecent(id) || state.timers.some((timer) => timer.recipeId === id && running(timer)),
+    ([id]) => isRecent(id) || state.timers.some((timer) => timer.recipeId === id && isActive(timer)),
   )
   return {
     sessions: Object.fromEntries(kept),
-    timers: state.timers.filter((timer) => running(timer) || isRecent(timer.recipeId)),
+    timers: state.timers.filter((timer) => isActive(timer) || isRecent(timer.recipeId)),
   }
 }

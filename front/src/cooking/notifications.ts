@@ -33,18 +33,21 @@ export function useNotificationsDenied(): boolean {
 }
 
 /** Programme une notification par minuteur. Elle suit ses changements : pause, +1 min, arrêt. */
-export async function setUpNotifications(openStep: (recipeId: string, step: number) => void) {
+export function setUpNotifications(openStep: (recipeId: string, step: number) => void) {
   if (!isNative) return
 
   let previous = cooking.get().timers
   let queue = Promise.resolve()
+  const enqueue = (task: () => Promise<void>) => {
+    queue = queue.then(task).catch(console.error)
+  }
 
   cooking.subscribe(() => {
     const { timers } = cooking.get()
     const obsolete = previous.filter((timer) => !timers.some((other) => isSame(timer, other)))
     const started = timers.filter((timer) => !previous.some((other) => isSame(timer, other)))
     previous = timers
-    queue = queue.then(async () => {
+    enqueue(async () => {
       for (const { id } of obsolete) await Timers.cancel({ id })
       await schedule(started)
     })
@@ -52,14 +55,34 @@ export async function setUpNotifications(openStep: (recipeId: string, step: numb
 
   Timers.addListener('open', ({ recipeId, step }) => openStep(recipeId, step))
 
+  enqueue(checkPermission)
+  // L'autorisation a pu être donnée dans les réglages d'Android.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') enqueue(checkPermission)
+  })
+}
+
+async function checkPermission() {
   const { notifications } = await Timers.checkPermissions()
-  if (notifications !== 'prompt') setPermission(notifications === 'granted' ? 'granted' : 'denied')
-  // Android oublie les alarmes quand le téléphone redémarre : on les reprogramme à l'ouverture.
-  if (notifications === 'granted') queue = queue.then(() => schedule(cooking.get().timers))
+  if (notifications !== 'prompt') await followPermission(notifications)
+}
+
+/**
+ * Autorisation reçue : la page ne sonne plus, donc tous les minuteurs passent aux notifications.
+ * Vrai aussi à l'ouverture : Android oublie les alarmes quand le téléphone redémarre.
+ */
+async function followPermission(notifications: PermissionState) {
+  const isNew = notifications === 'granted' && permission !== 'granted'
+  setPermission(notifications === 'granted' ? 'granted' : 'denied')
+  if (isNew) await program(cooking.get().timers)
 }
 
 function isSame(a: Timer, b: Timer): boolean {
   return a.id === b.id && a.endsAt === b.endsAt && a.pausedAt === b.pausedAt
+}
+
+function isRunning({ endsAt, pausedAt }: Timer): boolean {
+  return pausedAt === undefined && endsAt > Date.now()
 }
 
 function setPermission(value: typeof permission) {
@@ -69,12 +92,15 @@ function setPermission(value: typeof permission) {
 
 /** L'autorisation est demandée au premier minuteur, pas à l'ouverture. */
 async function schedule(timers: Timer[]) {
-  const running = timers.filter(({ endsAt, pausedAt }) => pausedAt === undefined && endsAt > Date.now())
-  if (running.length === 0) return
+  if (!timers.some(isRunning)) return
   const { notifications } = await Timers.requestPermissions()
-  setPermission(notifications === 'granted' ? 'granted' : 'denied')
-  if (notifications !== 'granted') return
-  for (const { id, recipeId, recipeTitle, step, text, endsAt } of running) {
+  await followPermission(notifications)
+  if (notifications === 'granted') await program(timers)
+}
+
+/** Sans risque si le minuteur est déjà programmé : même identifiant, l'alarme est remplacée. */
+async function program(timers: Timer[]) {
+  for (const { id, recipeId, recipeTitle, step, text, endsAt } of timers.filter(isRunning)) {
     await Timers.schedule({
       id,
       at: endsAt,
