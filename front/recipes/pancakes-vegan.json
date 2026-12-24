@@ -1,0 +1,38 @@
+{
+  "title": "Pancakes vegan",
+  "type": "BREAKFAST",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "servings": 10,
+  "calories": 110,
+  "cookware": "poêle",
+  "recommended": true,
+  "ingredients": [
+    { "name": "farine de blé", "quantity": { "value": 170, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 7, "unit": "GRAM" } },
+    { "name": "yaourt de soja", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "lait végétal", "quantity": { "value": 190, "unit": "MILLILITER" } },
+    { "name": "huile végétale", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "vinaigre de pomme", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Mélanger le yaourt de soja, la vanille, le lait végétal, le vinaigre et l'huile." },
+    { "text": "Ajouter le sucre et le sel, puis mélanger." },
+    { "text": "Incorporer la moitié de la farine." },
+    { "text": "Ajouter le reste de la farine et la levure, sans trop remuer." },
+    { "text": "Laisser reposer la pâte à température ambiante.", "duration": "PT15M" },
+    { "text": "Verser une bonne cuillère à soupe de pâte dans une poêle chaude, à feu moyen." },
+    { "text": "Cuire jusqu'à ce que des bulles se forment à la surface.", "duration": "PT1M" },
+    { "text": "Retourner le pancake et laisser dorer l'autre côté." },
+    { "text": "Recommencer jusqu'à épuisement de la pâte." },
+    { "text": "Servir avec des fruits frais ou du sirop d'érable." }
+  ],
+  "tips": "Le premier pancake sert à régler la chaleur de la poêle. Le dernier est toujours moche, c'est normal.",
+  "photo": {
+    "author": "Veganbaking.net",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegan_Banana_Walnut_Pancakes_(4107494686).jpg"
+  }
+}
