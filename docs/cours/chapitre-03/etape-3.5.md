@@ -322,7 +322,15 @@ Ajoutez le second job :
 
 Trois droits sont nécessaires : à vous de les retrouver dans la théorie B.
 
-**Modèle** : la fin du job `sign` de `release-front.yml` pour l'envoi, la théorie B pour l'attestation.
+**Modèle** : l'étape "Ajouter à la release" du job `sign` de `release-front.yml` pour l'envoi, la théorie B pour l'attestation.
+
+**Piège** : ce job ne récupère pas le code, donc `gh` n'a aucun dépôt git pour deviner où publier. Sortie réelle, hors d'un dépôt :
+
+```
+failed to run git: fatal: not a git repository (or any of the parent directories): .git
+```
+
+`actionlint` ne voit pas cette erreur : elle n'apparaîtrait qu'à la release. Cherchez dans le modèle comment `gh` reçoit le dépôt et le jeton. Documentation : [variables d'environnement de `gh`](https://cli.github.com/manual/gh_help_environment).
 
 Relancez `actionlint`.
 

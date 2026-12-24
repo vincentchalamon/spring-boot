@@ -107,7 +107,7 @@ Les durées sont des estimations d'effort : une étape, un bilan ou une session 
 **Fin de session :**
 
 1. Rituel d'explication : 2 ou 3 questions "expliquez pourquoi..." sur ce qui a été fait.
-2. Claude met à jour le journal : section "Reprise" (prochaine action), et une entrée datée (fait, appris, flou, questions en attente). Rien de tout cela ne va dans les PR.
+2. Claude met à jour le journal : section "Reprise" (prochaine action), et une entrée datée (fait, appris, flou, questions en attente). Rien de tout cela ne va dans les PR de code : le journal passe par une PR `docs/`.
 3. Claude coche dans `etape-X.Y.md` les sous-étapes terminées.
 4. Si du code est en cours sur une branche : rappeler de committer (point de sauvegarde).
 
