@@ -1,4 +1,4 @@
-# Cahier des charges - Obi-Wan Quinoa (API)
+# Cahier des charges - Obi-Wan Quinoa
 
 Source : [document Google](https://docs.google.com/document/d/1irAff33tif4fMpIenng3vgoz9uUJfL7yQraFD3tQe1E/edit?usp=sharing). Cette page en est le résumé de référence pour le cours, avec le périmètre retenu.
 
@@ -6,7 +6,7 @@ Source : [document Google](https://docs.google.com/document/d/1irAff33tif4fMpIen
 
 Gestionnaire de recettes accessible sur desktop (web) et mobile (PWA), adossé à une API, administré via un back-office sécurisé.
 
-**Périmètre du cours : l'API REST uniquement.** Le front (web, PWA, back-office) est hors périmètre ; les fonctionnalités purement navigateur sont listées ci-dessous pour mémoire.
+**Périmètre du cours : l'API REST uniquement.** Le front (web et Android) est développé à part par Claude, dans `front/`. Il consomme l'API en lecture seule et s'adapte à elle, jamais l'inverse.
 
 ## Recette
 
@@ -20,8 +20,11 @@ Gestionnaire de recettes accessible sur desktop (web) et mobile (PWA), adossé �
 | Contenant de cuisson | ex. moule à cake, cocotte |
 | Température du four | optionnelle, en °C |
 | Ingrédients | liste ordonnée ; nom + précision optionnelle ("bien mûres", "pour le décor") + quantité optionnelle ("sel, poivre"). Quantité = valeur numérique + unité (liste fermée ci-dessous) |
-| Étapes | liste ordonnée ; une étape peut avoir une durée (minuteur côté front) |
+| Étapes | liste ordonnée ; une étape peut avoir une durée (minuteur côté front). Le texte ne contient ni quantité ni température (voir ci-dessous) |
 | Image | une image par recette |
+| Recommandée | choisie par l'administrateur ; mise en avant dans la liste |
+
+Pourquoi pas de quantité ni de température dans le texte d'une étape : le texte est libre, elles ne seraient ni adaptées aux portions, ni converties en unités US. Le front affiche les quantités à côté du texte.
 
 ### Unités
 
@@ -35,7 +38,7 @@ Liste définitive fixée à l'étape 1.2 du cours ; elle peut s'enrichir (ajout 
 
 ### Liste des recettes - API
 - Paginée.
-- Filtrable par type, régime, calories.
+- Filtrable par type, régime, calories, recettes recommandées.
 - Recherche libre : titre, ingrédients, contenant, etc.
 
 ### Consultation d'une recette - API
@@ -52,11 +55,28 @@ Liste définitive fixée à l'étape 1.2 du cours ; elle peut s'enrichir (ajout 
 - Autocomplétion de certains champs (type, régime, contenant de cuisson déjà utilisé).
 - Suppression avec confirmation (côté front).
 
-### Hors périmètre (front)
-- Mode cuisine (empêcher la mise en veille de l'écran).
-- Minuteur sonore et visuel sur les étapes avec durée (l'API expose la durée).
-- Impression / export PDF.
-- Hors-ligne : liste non disponible hors-ligne ; une recette enregistrée par l'utilisateur est consultable hors-ligne.
+## Front (hors du cours)
+
+Web (ordinateur et téléphone) et application Android, un seul code, en lecture seule et sans compte.
+
+### Inclus
+- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, calories).
+- Recette : toutes ses informations, adaptation aux portions.
+- Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
+- Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
+- Favoris : gardés sur l'appareil et consultables hors-ligne. La liste des recettes, elle, demande une connexion.
+- Impression / export PDF, depuis le navigateur seulement.
+- Réglages, gardés sur l'appareil : unités (métrique ou US) et thème (comme l'appareil, clair, sombre).
+
+### Règles d'affichage
+- En US : g vers oz ou lb, ml vers cup, °C vers °F. Pas de conversion de g vers cup : elle dépend de la densité de chaque ingrédient.
+- Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
+
+### Exclu
+- Administration, "Dans mon frigo", traduction, publication sur les stores, hébergement, iOS.
+
+### Diffusion
+- APK Android signé, ajouté à chaque release GitHub et installé à la main.
 
 ## Idées futures
 

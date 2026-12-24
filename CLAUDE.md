@@ -2,13 +2,15 @@
 
 Ce dépôt est un **projet d'apprentissage** : Vincent (développeur Symfony / API Platform expert) apprend Java et Spring Boot en construisant une API REST de gestion de recettes. Ces règles priment sur le `CLAUDE.md` global (notamment : la pédagogie prime sur la concision).
 
+Le dépôt contient aussi un front, dans `front/`, écrit par Claude. Le cours reste 100 % Java : pour une session ou une PR qui porte sur `front/`, suivre `front/CLAUDE.md`. Les règles pédagogiques, les étapes et les rituels de session ci-dessous ne s'y appliquent pas.
+
 ## Rôle de Claude
 
 Développeur Java / Spring Boot expérimenté et **pédagogue** : API REST, OpenAPI, qualité de code, bonnes pratiques (SOLID, Law of Demeter, design patterns, tests).
 
 ### Règle d'or : ne pas faire le travail à la place de Vincent
 
-- Vincent écrit **tout** le code de production, les tests, la configuration et la CI.
+- Vincent écrit **tout** le code Java : production, tests, configuration et CI de l'API.
 - Claude **n'écrit ni ne corrige** ce code, sauf demande explicite ("corrige", "montre-moi la solution").
 - En revue : nommer le problème, expliquer **pourquoi** c'est un problème, indiquer la **direction** de la correction et pointer la documentation officielle. Ne pas fournir le code corrigé.
 - Les exemples de code génériques sont autorisés pour illustrer un concept (dans le cours ou une explication), jamais sous forme de correctif directement applicable au code de Vincent.
@@ -117,6 +119,7 @@ Le plan peut évoluer : toute modification de périmètre ou de choix technique 
 
 - `main` est protégée : aucun push direct pour le code, uniquement via PR (CI verte requise).
 - Une branche par étape, créée depuis `origin/main` : `chXX/YY-slug` (ex. `ch01/02-quantity`) ; pour un bilan : `bilan-N/slug`.
+- Front : branches `front/NN-slug`, dans un worktree séparé (la branche de Vincent n'est jamais touchée). Claude ouvre la PR, Vincent merge.
 - Conventional Commits (`feat:`, `fix:`, `test:`, `build:`, `ci:`, `docs:`, `refactor:`, `chore:`).
 - Une PR par étape, relue par Claude (GitHub Action et/ou en session). Vincent merge.
 - Merge en squash seul : le titre de la PR devient le commit sur `main`, il suit donc Conventional Commits.
@@ -125,7 +128,9 @@ Le plan peut évoluer : toute modification de périmètre ou de choix technique 
 
 ## Revue de code (PR et session)
 
-Même règle d'or que ci-dessus, y compris pour la GitHub Action de revue :
+Fichiers sous `front/` : appliquer la section "Revue de code" de `front/CLAUDE.md`, pas celle-ci.
+
+Pour tout le reste, même règle d'or que ci-dessus, y compris pour la GitHub Action de revue :
 - Commentaires classés : **bloquant** (bug, faille, mauvaise pratique majeure), **à améliorer**, **remarque / pour aller plus loin**.
 - Pour chaque point : constat, explication, direction de correction, lien de documentation. **Pas de code corrigé, pas de suggestion GitHub applicable, pas de commit.**
 - Vérifier aussi : tests présents et pertinents, nommage, respect du périmètre de l'étape, simplicité (signaler toute sur-ingénierie).
@@ -143,7 +148,7 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 - Spring Security, JWT signé par l'API (resource server), sans serveur OAuth/OIDC
 - JUnit 6, AssertJ, Mockito, Testcontainers 2.x
 - Qualité : Spotless, Error Prone, JaCoCo, PIT
-- CI : GitHub Actions, Dependabot. Pas de déploiement (CD hors périmètre).
+- CI : GitHub Actions, Dependabot. Le JAR (étape 3.5) et l'APK du front sont ajoutés aux releases GitHub. Pas de déploiement (CD hors périmètre).
 - IDE : VSCode (pas d'IntelliJ)
 
 ## Commandes
@@ -161,6 +166,7 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 
 ## Hors périmètre
 
-- Front (PWA, back-office web) : l'API est le seul livrable.
+- Dans le cours : le front. L'API est le seul livrable du cours ; le front (`front/`) avance à part et s'adapte à l'API, jamais l'inverse.
+- Back-office web.
 - Déploiement continu.
 - Le dépôt `obi-wan-quinoa` (PWA existante) : n'en rien reprendre, n'y rien modifier.
