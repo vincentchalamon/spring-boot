@@ -169,4 +169,4 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 - Dans le cours : le front. L'API est le seul livrable du cours ; le front (`front/`) avance à part et s'adapte à l'API, jamais l'inverse.
 - Back-office web.
 - Déploiement continu.
-- Le dépôt `obi-wan-quinoa` (PWA existante) : n'en rien reprendre, n'y rien modifier.
+- Le dépôt `obi-wan-quinoa` (PWA existante) : ne rien y modifier, n'en reprendre aucun code. Ses recettes sont reprises dans `front/recipes/`.

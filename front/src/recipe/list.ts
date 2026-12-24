@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { type LoaderFunctionArgs, useLoaderData, useRevalidator } from 'react-router'
 import { listRecipes } from '../api/recipes'
 import type { RecipeQuery, RecipeSummary } from '../api/types'
@@ -26,23 +25,14 @@ export async function listLoader({ request }: LoaderFunctionArgs): Promise<Loade
 export function useRecipeList() {
   const list = useLoaderData<typeof listLoader>()
   const { revalidate } = useRevalidator()
-  const [attempt, setAttempt] = useState<{ list: LoadedList; status: 'loading' | 'error' }>()
-  // Lié à la liste affichée : une erreur ne survit pas à un changement de filtres.
-  const status = attempt?.list === list ? attempt.status : 'idle'
 
   async function loadMore() {
-    if (status === 'loading') return
-    setAttempt({ list, status: 'loading' })
-    try {
-      const { items, hasNext } = await listRecipes(list.query, list.pages)
-      if (current?.list === list) {
-        current.list = { ...list, recipes: [...list.recipes, ...items], pages: list.pages + 1, hasNext }
-        await revalidate()
-      }
-    } catch {
-      setAttempt({ list, status: 'error' })
-    }
+    const { items, hasNext } = await listRecipes(list.query, list.pages)
+    // Filtres changés, ou page déjà ajoutée.
+    if (current?.list !== list) return
+    current.list = { ...list, recipes: [...list.recipes, ...items], pages: list.pages + 1, hasNext }
+    await revalidate()
   }
 
-  return { ...list, status, loadMore }
+  return { ...list, loadMore }
 }

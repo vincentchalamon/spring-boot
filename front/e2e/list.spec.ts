@@ -1,6 +1,6 @@
+import { readdirSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import demo from '../public/demo/recipes.json' with { type: 'json' }
 
 const cards = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 })
 const search = (page: Page) => page.getByRole('searchbox', { name: 'Rechercher une recette' })
@@ -16,7 +16,8 @@ test('le défilement charge toutes les recettes, sans doublon', async ({ page })
   await page.goto('/')
   await scrollToEnd(page)
   const titles = await cards(page).allTextContents()
-  expect(titles.toSorted()).toEqual(demo.map(({ title }) => title).toSorted())
+  expect(new Set(titles).size).toBe(titles.length)
+  expect(titles).toHaveLength(readdirSync('recipes').filter((file) => file.endsWith('.json')).length)
 })
 
 test("la recherche filtre pendant la frappe et se garde dans l'adresse", async ({ page }) => {
@@ -47,10 +48,10 @@ test('le panneau applique les filtres, puis chacun se retire', async ({ page }) 
   await panel.getByLabel('Maximum').fill('300')
   await panel.getByRole('button', { name: 'Voir les recettes' }).click()
   await expect(panel).toBeHidden()
-  await expect(cards(page)).toHaveText(['Verrine chocolat framboise', 'Riz au lait'])
+  await expect(cards(page)).toHaveText(['Riz au lait', 'Verrine chocolat framboise'])
 
   await page.getByRole('button', { name: '300 kcal max' }).click()
-  await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Verrine chocolat framboise', 'Riz au lait'])
+  await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Riz au lait', 'Verrine chocolat framboise'])
   await expect(page).toHaveURL('/?type=DESSERT&diet=GLUTEN_FREE')
 })
 
@@ -93,19 +94,13 @@ test('retour en haut, par le bouton et par "Recettes"', async ({ page }) => {
   await expect(up).toBeHidden()
   for (const target of [up, page.getByRole('link', { name: 'Recettes', exact: true })]) {
     await scrollToEnd(page)
-    // Sur ordinateur, la navigation est en haut de la page : seul le bouton sert.
+    // Sur tablette, la navigation est en haut de la page : seul le bouton sert.
     if (!(await target.isVisible())) continue
     await target.click()
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
     await expect(up).toBeHidden()
     await expect(page).toHaveURL('/?diet=VEGETARIAN')
   }
-})
-
-test("recettes indisponibles : une page d'erreur, pas un écran vide", async ({ page }) => {
-  await page.route('**/demo/recipes.json', (route) => route.abort())
-  await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oups')
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

@@ -20,10 +20,9 @@ export function createValue<T>(initial: T) {
   return { get, set, subscribe, use: () => useSyncExternalStore(subscribe, get) }
 }
 
-/** Valeur gardée sur l'appareil (`localStorage`), partagée aussi entre les onglets. */
+/** Valeur gardée sur l'appareil (`localStorage`). */
 export function createStore<T extends object>(key: string, initial: T) {
   const value = createValue(read())
-  let saved = true
 
   function read(): T {
     try {
@@ -33,26 +32,15 @@ export function createStore<T extends object>(key: string, initial: T) {
     }
   }
 
-  /** Part de la valeur enregistrée : un autre onglet a pu la changer pendant que cette page dormait. */
-  function update(change: (current: T) => T) {
-    const next = change(saved ? read() : value.get())
+  function set(changes: Partial<T>) {
+    const next = { ...value.get(), ...changes }
     try {
       localStorage.setItem(key, JSON.stringify(next))
-      saved = true
     } catch {
-      // Stockage plein ou interdit : la valeur reste valable jusqu'à la fermeture.
-      saved = false
+      // Stockage plein : la valeur reste valable jusqu'à la fermeture.
     }
     value.set(next)
   }
 
-  function set(changes: Partial<T>) {
-    update((current) => ({ ...current, ...changes }))
-  }
-
-  window.addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) value.set(read())
-  })
-
-  return { ...value, set, update }
+  return { ...value, set }
 }

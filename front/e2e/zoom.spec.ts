@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-/** Réglage de taille de police du système (Android) ou du navigateur. */
+/** Réglage de taille de police d'Android. */
 test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {

@@ -1,6 +1,6 @@
 # Obi-Wan Quinoa
 
-Gestionnaire de recettes : une API REST en Java / Spring Boot, développée dans le cadre d'un parcours d'apprentissage, et un front web et Android.
+Gestionnaire de recettes : une API REST en Java / Spring Boot, développée dans le cadre d'un parcours d'apprentissage, et une application Android.
 
 - [Cahier des charges](docs/cahier-des-charges.md)
 - [Plan du cours et avancement](docs/cours/PLAN.md)
@@ -39,9 +39,17 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://<host>:<port>/<name> SPRING_DATASOURCE_U
 
 > Notes : il faut adapter les variables avec les accès à la base de données.
 
-## Front
+## Application Android
 
-Dans `front/`, avec Node 26. Il utilise pour l'instant des recettes de démonstration : il sera branché sur l'API quand elle exposera les recettes.
+Dans `front/`. Les recettes sont embarquées : l'application fonctionne sans connexion et sans l'API.
+
+### Installer
+
+Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un APK signé, `obi-wan-quinoa-X.Y.Z.apk`. Le télécharger depuis le téléphone, puis l'ouvrir : Android demande une fois l'autorisation d'installer des applications depuis le navigateur. Une mise à jour s'installe par-dessus, sans perdre les favoris ni les réglages.
+
+### Développer
+
+Prérequis : Node 26, Java 25 et le SDK Android. Aperçu dans un navigateur :
 
 ```shell
 cd front
@@ -49,11 +57,7 @@ npm ci
 npm run dev
 ```
 
-### Application Android
-
-Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un APK signé, `obi-wan-quinoa-X.Y.Z.apk`. Le télécharger depuis le téléphone, puis l'ouvrir : Android demande une fois l'autorisation d'installer des applications depuis le navigateur. Une mise à jour s'installe par-dessus, sans perdre les favoris ni les réglages.
-
-Version de développement, téléphone branché en USB (débogage USB activé), avec le SDK Android et Java 25 :
+Version de développement sur un téléphone branché en USB (débogage USB activé) :
 
 ```shell
 npm run android

@@ -6,14 +6,10 @@ import { cooking } from './state'
 
 const RINGS_FOR = 30_000
 
-/**
- * Sonnerie de la page, dans un navigateur. Dans l'APK, elle vient de la notification Android :
- * la page ne sonne que si les notifications sont refusées.
- */
+/** La sonnerie vient de la notification Android. La page ne sonne que si les notifications sont refusées. */
 export function setUpAlarm() {
-  const audio = new Audio()
+  const audio = new Audio(alarmUrl)
   audio.loop = true
-  audio.preload = 'auto'
   let stopClock: (() => void) | undefined
 
   function update() {
@@ -23,8 +19,6 @@ export function setUpAlarm() {
 
     if (active.length > 0) {
       stopClock ??= clock.subscribe(update)
-      // Chargé dès maintenant : un navigateur ne charge pas de son dans un onglet masqué.
-      if (!audio.src) audio.src = alarmUrl
     } else {
       stopClock?.()
       stopClock = undefined
@@ -32,7 +26,7 @@ export function setUpAlarm() {
 
     const ringing = permission.get() !== 'granted' && active.some((timer) => secondsLeft(timer, now) === 0)
     if (ringing && audio.paused) {
-      // Refusé si la page vient d'être rechargée : nouvel essai à chaque tic, jusqu'au premier geste.
+      // Dans un navigateur, refusé jusqu'au premier geste : nouvel essai à chaque tic.
       audio.play().catch(() => {})
     } else if (!ringing && !audio.paused) {
       audio.pause()

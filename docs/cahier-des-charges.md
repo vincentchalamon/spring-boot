@@ -4,9 +4,15 @@ Source : [document Google](https://docs.google.com/document/d/1irAff33tif4fMpIen
 
 ## Vision
 
-Gestionnaire de recettes consultable sur le web (ordinateur et téléphone) et sur Android, adossé à une API. L'ajout et la modification des recettes passent par l'API, réservés aux administrateurs authentifiés.
+Gestionnaire de recettes sur Android, à terme adossé à une API. L'ajout et la modification des recettes passeront par l'API, réservés aux administrateurs authentifiés.
 
-**Périmètre du cours : l'API REST uniquement.** Le front (web et Android) est développé à part par Claude, dans `front/`. Il consomme l'API en lecture seule et s'adapte à elle, jamais l'inverse.
+**Périmètre du cours : l'API REST uniquement.** L'application Android est développée à part par Claude, dans `front/`. Elle s'adapte à l'API, jamais l'inverse.
+
+### Feuille de route
+
+1. Application Android autonome : recettes et photos embarquées, aucune connexion nécessaire.
+2. API déployée : l'application y lit les recettes. Les recettes embarquées restent, en secours.
+3. Administration : ajout, modification et suppression des recettes dans l'API. À rapprocher de l'étape 2 : c'est elle qui évite de publier une nouvelle version pour chaque recette.
 
 ## Recette
 
@@ -57,15 +63,15 @@ Liste définitive fixée à l'étape 1.2 du cours ; elle peut s'enrichir (ajout 
 
 ## Front (hors du cours)
 
-Web (ordinateur et téléphone) et application Android, un seul code, en lecture seule et sans compte.
+Application Android, en lecture seule et sans compte. Pas de version web ni ordinateur.
 
 ### Inclus
+- Recettes et photos embarquées dans l'application (`front/recipes/`) : tout fonctionne sans connexion.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, calories).
 - Recette : toutes ses informations, adaptation aux portions.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
-- Favoris : gardés sur l'appareil et consultables hors-ligne. La liste des recettes, elle, demande une connexion.
-- Impression / export PDF, depuis le navigateur seulement.
+- Favoris, gardés sur l'appareil.
 - Réglages, gardés sur l'appareil : unités (métrique ou US) et thème (comme l'appareil, clair, sombre).
 
 ### Règles d'affichage
@@ -73,7 +79,7 @@ Web (ordinateur et téléphone) et application Android, un seul code, en lecture
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
 
 ### Exclu
-- Administration, "Dans mon frigo", traduction, publication sur les stores, hébergement, iOS.
+- Version web ou ordinateur, impression, administration, "Dans mon frigo", traduction, publication sur les stores, iOS.
 
 ### Diffusion
 - APK Android signé, ajouté à chaque release GitHub et installé à la main.

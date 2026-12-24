@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import demo from '../../public/demo/recipes.json'
 import { parseQuery } from '../recipe/query'
-import { matches, normalize } from './recipes'
-import { DIETS, RECIPE_TYPES, type Recipe, UNITS } from './types'
-
-const recipes = demo as Recipe[]
+import { matches, normalize, recipes } from './recipes'
+import { DIETS, RECIPE_TYPES, UNITS } from './types'
 
 const find = (search: string) =>
   recipes.filter((recipe) => matches(recipe, parseQuery(new URLSearchParams(search)))).map(({ id }) => id)
@@ -33,10 +30,10 @@ describe('recherche et filtres', () => {
 
   test("plusieurs types : l'un ou l'autre", () => {
     expect(find('type=SAUCE&type=DRINK')).toEqual([
-      'smoothie-aux-fruits-rouges',
       'citronnade-a-la-menthe',
-      'sauce-tomate',
       'pesto',
+      'sauce-tomate',
+      'smoothie-aux-fruits-rouges',
     ])
   })
 
@@ -46,8 +43,8 @@ describe('recherche et filtres', () => {
 
   test('les calories incluent les bornes', () => {
     expect(find('minCalories=460&maxCalories=480')).toEqual([
-      'risotto-aux-champignons',
       'poulet-roti-au-citron',
+      'risotto-aux-champignons',
     ])
   })
 
@@ -59,10 +56,6 @@ describe('recherche et filtres', () => {
 })
 
 describe('données de démonstration', () => {
-  test('les identifiants sont uniques', () => {
-    expect(new Set(recipes.map(({ id }) => id)).size).toBe(recipes.length)
-  })
-
   test.each(recipes)('$id respecte le contrat', (recipe) => {
     expect(RECIPE_TYPES).toContain(recipe.type)
     expect(DIETS).toEqual(expect.arrayContaining(recipe.diets))
