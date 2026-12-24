@@ -6,12 +6,23 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.5 (Release GitHub), rédigée.
-- **Prochaine action** : lire la théorie A de [l'étape 3.5](chapitre-03/etape-3.5.md) en exécutant l'exemple dans `sandbox/3.5/shop`, puis la pratique A sur la branche `ch03/05-release-api`.
+- **Étape en cours** : aucune. Étape 3.5 validée, chapitre 3 terminé.
+- **Prochaine action** : démarrer le chapitre 4 (Persistance) : Claude rédige `chapitre-04/README.md` et l'étape 4.1 (migrations Flyway et premier test d'intégration).
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-24 - Étape 3.5 validée
+
+- **Fait** : théorie A et B, pratique A et B. Version pilotée par `${revision}` (`0.0.0-SNAPSHOT` par défaut) ; `release-api.yml` en deux jobs (`build` en lecture seule, `attest` pour l'attestation et l'envoi) ; section "Installer le jar" du `README.md`. PR #65, release `v0.2.0`. Vérifié : les deux workflows de release réussissent, le JAR et l'APK sont en `0.2.0`, l'attestation du JAR est valide et désigne `release-api.yml` sur le tag `v0.2.0`.
+- **Initiatives** : avantage des deux jobs trouvé seul (rejouer la publication sans refaire le build).
+- **Corrigé en revue** : `working-directory: front` repris du modèle ; `$JAR` dans une entrée `with:` ; `-DskipTests`, puis `package` au lieu de `verify` ; `environment: release`, qui donnait accès aux secrets de l'APK ; version insérée directement dans `run:` ; mot de passe en argument et chemin `target/` dans le `README.md`.
+- **Corrigé par Claude, à la demande de Vincent** : l'étape Maven du workflow. `-Drevision="$TAG"` était vide (`env:` déclaré dans une autre étape) et aurait gardé le `v`.
+- **Appris** : trajet de la version, du tag à `info` ; portée de `env:` limitée à son étape ; un workflow de release n'est testé ni par `actionlint` ni par la CI ; une attestation prouve l'origine et l'intégrité, pas l'absence de faille ; on ne republie pas une version, on en publie une nouvelle.
+- **Flou** : raison des deux jobs (le code tiers du build, qui pourrait attester un faux JAR) ; clé durable de l'APK contre certificat temporaire de l'attestation ("je ne sais pas", expliqué) ; `build-info` écrit `META-INF/build-info.properties`, qu'Actuator lit (fichier oublié).
+- **Acquis au rappel** : moment de l'erreur en Symfony (compilation du conteneur) et en Spring (démarrage) ; rôle de `spring-boot-dependencies` (versions seulement).
+- **À consolider** : "Pourquoi" d'une PR avec les choix non évidents (déjà noté aux étapes 2.3, 2.4, 3.1 et 3.4) : raison des deux jobs absente, case cochée quand même.
 
 ## 2026-12-24 - Étape 3.4 validée
 
