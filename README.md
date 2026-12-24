@@ -13,7 +13,7 @@ Prérequis :
 
 - [Docker](https://www.docker.com/)
 - [Docker Compose](https://docs.docker.com/compose/)
-- [JDK `25.0.5.0+8-tem`](https://jdk.java.net/25/)
+- [JDK](https://sdkman.io/usage)
 
 Lancer la commande suivante pour démarrer l'application en local :
 
