@@ -6,8 +6,8 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : aucune. Étape 3.5 validée, chapitre 3 terminé.
-- **Prochaine action** : démarrer le chapitre 4 (Persistance) : Claude rédige `chapitre-04/README.md` et l'étape 4.1 (migrations Flyway et premier test d'intégration).
+- **Étape en cours** : 4.1 (Migrations Flyway et premier test d'intégration), rédigée.
+- **Prochaine action** : lire la théorie A de [l'étape 4.1](chapitre-04/etape-4.1.md) en exécutant l'exemple dans `sandbox/4.1/shop`, puis la pratique A sur la branche `ch04/01-flyway`.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 

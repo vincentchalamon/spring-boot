@@ -132,6 +132,39 @@ class CartPropertiesTest {
 - Un démarrage raté ne lève pas d'exception : `assertThat(context).hasFailed()`.
 - Imports : `org.springframework.boot.test.context.runner.ApplicationContextRunner`, `org.springframework.boot.context.properties.EnableConfigurationProperties`, `org.springframework.boot.context.properties.bind.validation.BindValidationException`.
 
+## Test d'intégration
+
+Détails : [étape 4.1](chapitre-04/etape-4.1.md). Toute l'application démarre, avec un vrai PostgreSQL.
+
+```java
+@SpringBootTest                                       // équivalent de KernelTestCase
+@Import(TestcontainersConfiguration.class)            // fournit la base
+class ShopApplicationIT {                             // nom en ...IT : lancé par Failsafe
+
+    @Autowired
+    private JdbcClient jdbcClient;                    // équivalent de la Connection de DBAL
+}
+```
+
+```java
+@TestConfiguration(proxyBeanMethods = false)
+class TestcontainersConfiguration {
+
+    @Bean
+    @ServiceConnection                                // donne l'adresse à Spring Boot
+    PostgreSQLContainer postgresContainer() {
+        return new PostgreSQLContainer(DockerImageName.parse("postgres:18"));
+    }
+}
+```
+
+- Dépendances, en `test` : `spring-boot-testcontainers`, `testcontainers-postgresql`.
+- `jdbcClient.sql("...").query(String.class).list()` : lire une colonne. `.update()` : écrire.
+- Contrainte violée : `DataIntegrityViolationException`.
+- `*Test` : Surefire, `./mvnw test`, sans Docker. `*IT` : Failsafe, `./mvnw verify`, avec Docker.
+- Un seul test d'intégration : `./mvnw verify -Dit.test='ShopApplicationIT#createsTables' -DskipPitest`.
+- **Piège** : `Failed to configure a DataSource` dans un test signifie souvent que `@Import` manque.
+
 ## Couverture et mutation
 
 Détails : [étape 2.2](chapitre-02/etape-2.2.md).
