@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: obi-wan-quinoa-api
+
+management:
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
+  endpoints:
+    web:
+      exposure:
+        include: health
