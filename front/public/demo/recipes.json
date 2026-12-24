@@ -1,0 +1,2239 @@
+[
+  {
+    "id": "pancakes-aux-noix",
+    "title": "Pancakes aux noix",
+    "type": "BREAKFAST",
+    "diets": ["VEGETARIAN"],
+    "servings": 4,
+    "calories": 440,
+    "cookware": "poêle antiadhésive",
+    "image": "/demo/pancakes-aux-noix.webp",
+    "recommended": true,
+    "ingredients": [
+      {
+        "name": "farine de blé",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "lait",
+        "quantity": {
+          "value": 300,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "beurre",
+        "precision": "fondu",
+        "quantity": {
+          "value": 40,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "levure chimique",
+        "quantity": {
+          "value": 1,
+          "unit": "SACHET"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      },
+      {
+        "name": "cerneaux de noix",
+        "precision": "concassés"
+      },
+      {
+        "name": "sirop d'érable",
+        "precision": "pour servir"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Mélanger la farine, le sucre, la levure et le sel dans un saladier."
+      },
+      {
+        "text": "Creuser un puits, y casser les œufs, puis verser le lait petit à petit en fouettant."
+      },
+      {
+        "text": "Ajouter le beurre fondu et mélanger sans insister."
+      },
+      {
+        "text": "Laisser reposer la pâte.",
+        "duration": "PT15M"
+      },
+      {
+        "text": "Verser une petite louche de pâte dans la poêle chaude et cuire jusqu'à l'apparition de bulles.",
+        "duration": "PT2M"
+      },
+      {
+        "text": "Retourner le pancake et finir la cuisson.",
+        "duration": "PT1M"
+      },
+      {
+        "text": "Empiler, ajouter les noix et napper de sirop."
+      }
+    ]
+  },
+  {
+    "id": "mousse-au-chocolat",
+    "title": "Mousse au chocolat",
+    "type": "DESSERT",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+    "servings": 6,
+    "calories": 310,
+    "cookware": "ramequins",
+    "image": "/demo/mousse-au-chocolat.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "chocolat noir",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 6,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Faire fondre le chocolat au bain-marie, puis le laisser tiédir.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Séparer les blancs des jaunes d'œufs."
+      },
+      {
+        "text": "Incorporer les jaunes au chocolat en mélangeant vivement."
+      },
+      {
+        "text": "Monter les blancs en neige ferme avec le sel, puis ajouter le sucre."
+      },
+      {
+        "text": "Incorporer les blancs au mélange en plusieurs fois, délicatement."
+      },
+      {
+        "text": "Répartir dans les ramequins et laisser prendre au frais.",
+        "duration": "PT3H"
+      }
+    ]
+  },
+  {
+    "id": "houmous",
+    "title": "Houmous",
+    "type": "STARTER",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+    "servings": 6,
+    "calories": 180,
+    "cookware": "mixeur",
+    "image": "/demo/houmous.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "pois chiches",
+        "precision": "cuits et égouttés",
+        "quantity": {
+          "value": 400,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "purée de sésame",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "jus de citron",
+        "quantity": {
+          "value": 45,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 1,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "cumin",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      },
+      {
+        "name": "paprika",
+        "precision": "pour servir"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Rincer les pois chiches et en garder une poignée pour la décoration."
+      },
+      {
+        "text": "Mixer les pois chiches avec l'ail, la purée de sésame, le jus de citron, le cumin et le sel."
+      },
+      {
+        "text": "Verser l'huile en filet sans arrêter de mixer, jusqu'à obtenir une crème lisse."
+      },
+      {
+        "text": "Laisser reposer au frais pour que les goûts se mélangent.",
+        "duration": "PT30M"
+      },
+      {
+        "text": "Servir avec les pois chiches réservés et une pincée de paprika."
+      }
+    ]
+  },
+  {
+    "id": "cake-a-la-banane",
+    "title": "Cake à la banane",
+    "type": "SNACK",
+    "diets": ["VEGETARIAN"],
+    "servings": 8,
+    "calories": 270,
+    "cookware": "moule à cake",
+    "ovenTemperature": 180,
+    "image": "/demo/cake-a-la-banane.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "bananes",
+        "precision": "bien mûres",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "farine de blé",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre roux",
+        "quantity": {
+          "value": 100,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "beurre",
+        "precision": "fondu",
+        "quantity": {
+          "value": 80,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "levure chimique",
+        "quantity": {
+          "value": 1,
+          "unit": "SACHET"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Écraser les bananes à la fourchette."
+      },
+      {
+        "text": "Fouetter les œufs avec le sucre, puis ajouter le beurre et les bananes écrasées."
+      },
+      {
+        "text": "Incorporer la farine, la levure et le sel, sans trop travailler la pâte."
+      },
+      {
+        "text": "Verser dans le moule et enfourner.",
+        "duration": "PT50M"
+      },
+      {
+        "text": "Laisser tiédir avant de démouler.",
+        "duration": "PT15M"
+      }
+    ]
+  },
+  {
+    "id": "taboule",
+    "title": "Taboulé",
+    "type": "SIDE_DISH",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+    "servings": 6,
+    "calories": 210,
+    "cookware": "saladier",
+    "image": "/demo/taboule.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "boulgour",
+        "precision": "fin",
+        "quantity": {
+          "value": 60,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "persil plat",
+        "quantity": {
+          "value": 2,
+          "unit": "BUNCH"
+        }
+      },
+      {
+        "name": "menthe",
+        "quantity": {
+          "value": 1,
+          "unit": "BUNCH"
+        }
+      },
+      {
+        "name": "tomates",
+        "quantity": {
+          "value": 4,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "oignons nouveaux",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "jus de citron",
+        "quantity": {
+          "value": 60,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 5,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Couvrir le boulgour d'eau froide et le laisser gonfler, puis l'égoutter.",
+        "duration": "PT20M"
+      },
+      {
+        "text": "Laver le persil et la menthe, bien les sécher, puis les hacher au couteau."
+      },
+      {
+        "text": "Couper les tomates en petits dés et émincer les oignons."
+      },
+      {
+        "text": "Tout mélanger avec le jus de citron, l'huile et le sel."
+      },
+      {
+        "text": "Laisser reposer au frais avant de servir.",
+        "duration": "PT30M"
+      }
+    ]
+  },
+  {
+    "id": "verrine-chocolat-framboise",
+    "title": "Verrine chocolat framboise",
+    "type": "DESSERT",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+    "servings": 6,
+    "calories": 290,
+    "cookware": "verrines",
+    "image": "/demo/verrine-chocolat-framboise.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "chocolat noir",
+        "quantity": {
+          "value": 150,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "crème liquide",
+        "precision": "entière et bien froide",
+        "quantity": {
+          "value": 300,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "framboises",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre glace",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "noisettes",
+        "precision": "concassées"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Faire fondre le chocolat avec la moitié de la crème, à feu doux.",
+        "duration": "PT4M"
+      },
+      {
+        "text": "Verser dans les verrines et laisser figer au frais.",
+        "duration": "PT1H"
+      },
+      {
+        "text": "Fouetter le reste de la crème avec le sucre jusqu'à ce qu'elle soit ferme."
+      },
+      {
+        "text": "Répartir les framboises, puis la crème fouettée, et finir avec les noisettes."
+      }
+    ]
+  },
+  {
+    "id": "soupe-de-lentilles-corail",
+    "title": "Soupe de lentilles corail",
+    "type": "STARTER",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 240,
+    "cookware": "casserole",
+    "image": "/demo/soupe-de-lentilles-corail.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "lentilles corail",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "carottes",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "oignon",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 2,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "gingembre",
+        "precision": "frais, râpé",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "curcuma",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "lait de coco",
+        "quantity": {
+          "value": 200,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "bouillon de légumes",
+        "quantity": {
+          "value": 800,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Émincer l'oignon et l'ail, couper les carottes en rondelles."
+      },
+      {
+        "text": "Faire revenir l'oignon, l'ail, le gingembre et le curcuma dans l'huile.",
+        "duration": "PT3M"
+      },
+      {
+        "text": "Ajouter les carottes et les lentilles, puis verser le bouillon."
+      },
+      {
+        "text": "Laisser mijoter à couvert.",
+        "duration": "PT20M"
+      },
+      {
+        "text": "Verser le lait de coco et mixer."
+      }
+    ]
+  },
+  {
+    "id": "bowl-de-legumes-croquants",
+    "title": "Bowl de légumes croquants",
+    "type": "MAIN_COURSE",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+    "servings": 2,
+    "calories": 380,
+    "cookware": "saladier",
+    "image": "/demo/bowl-de-legumes-croquants.webp",
+    "recommended": true,
+    "ingredients": [
+      {
+        "name": "nouilles de riz",
+        "quantity": {
+          "value": 150,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "brocoli",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "carottes",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "courgette",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "chou rouge",
+        "quantity": {
+          "value": 100,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "oignons nouveaux",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "sauce soja",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "huile de sésame",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "jus de citron vert",
+        "quantity": {
+          "value": 15,
+          "unit": "MILLILITER"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Plonger les nouilles dans de l'eau bouillante, hors du feu, puis les rincer à l'eau froide.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Séparer le brocoli en petits bouquets et les blanchir.",
+        "duration": "PT2M"
+      },
+      {
+        "text": "Râper les carottes et la courgette, émincer le chou et les oignons."
+      },
+      {
+        "text": "Mélanger la sauce soja, l'huile de sésame et le jus de citron."
+      },
+      {
+        "text": "Répartir les nouilles et les légumes dans les bols, puis napper de sauce."
+      }
+    ]
+  },
+  {
+    "id": "cake-choco-banane",
+    "title": "Cake choco banane",
+    "type": "SNACK",
+    "diets": ["VEGETARIAN"],
+    "servings": 8,
+    "calories": 330,
+    "cookware": "moule à cake",
+    "ovenTemperature": 180,
+    "image": "/demo/cake-choco-banane.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "bananes",
+        "precision": "bien mûres",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "farine de blé",
+        "quantity": {
+          "value": 220,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 120,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "huile de tournesol",
+        "quantity": {
+          "value": 100,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "pépites de chocolat",
+        "quantity": {
+          "value": 150,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "levure chimique",
+        "quantity": {
+          "value": 1,
+          "unit": "SACHET"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Écraser les bananes, puis ajouter les œufs, le sucre et l'huile."
+      },
+      {
+        "text": "Incorporer la farine et la levure."
+      },
+      {
+        "text": "Ajouter les pépites de chocolat, en garder quelques-unes pour le dessus."
+      },
+      {
+        "text": "Verser dans le moule, parsemer des dernières pépites et enfourner.",
+        "duration": "PT55M"
+      },
+      {
+        "text": "Laisser refroidir avant de couper.",
+        "duration": "PT30M"
+      }
+    ]
+  },
+  {
+    "id": "riz-au-lait",
+    "title": "Riz au lait",
+    "type": "DESSERT",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 260,
+    "cookware": "casserole",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "riz rond",
+        "quantity": {
+          "value": 120,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "lait",
+        "precision": "entier",
+        "quantity": {
+          "value": 1000,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 60,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "vanille",
+        "precision": "gousse fendue",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Porter le lait à frémissement avec la vanille et le sel."
+      },
+      {
+        "text": "Verser le riz en pluie et cuire à feu très doux, en remuant souvent.",
+        "duration": "PT35M"
+      },
+      {
+        "text": "Ajouter le sucre et poursuivre la cuisson.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Répartir dans des coupelles et laisser refroidir.",
+        "duration": "PT1H"
+      }
+    ]
+  },
+  {
+    "id": "salade-de-quinoa",
+    "title": "Salade de quinoa",
+    "type": "MAIN_COURSE",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 410,
+    "cookware": "casserole",
+    "image": "/demo/salade-de-quinoa.webp",
+    "recommended": true,
+    "ingredients": [
+      {
+        "name": "quinoa",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "poivron rouge",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "concombre",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "tomates cerises",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "maïs",
+        "precision": "égoutté",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "coriandre",
+        "quantity": {
+          "value": 0.5,
+          "unit": "BUNCH"
+        }
+      },
+      {
+        "name": "jus de citron vert",
+        "quantity": {
+          "value": 45,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 4,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Rincer le quinoa à l'eau froide jusqu'à ce que l'eau soit claire."
+      },
+      {
+        "text": "Le cuire à couvert dans deux fois son volume d'eau.",
+        "duration": "PT12M"
+      },
+      {
+        "text": "Laisser gonfler hors du feu, puis égrener à la fourchette.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Couper le poivron et le concombre en dés, les tomates en deux."
+      },
+      {
+        "text": "Fouetter le jus de citron avec l'huile et le sel."
+      },
+      {
+        "text": "Mélanger le quinoa refroidi, les légumes, le maïs, la coriandre et la sauce."
+      }
+    ]
+  },
+  {
+    "id": "gaspacho",
+    "title": "Gaspacho",
+    "type": "STARTER",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+    "servings": 4,
+    "calories": 110,
+    "cookware": "mixeur",
+    "image": "/demo/gaspacho.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "tomates",
+        "precision": "bien mûres",
+        "quantity": {
+          "value": 1000,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "concombre",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "poivron rouge",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 1,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "pain",
+        "precision": "rassis",
+        "quantity": {
+          "value": 2,
+          "unit": "SLICE"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "vinaigre de Xérès",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Faire tremper le pain dans un peu d'eau.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Couper les tomates, le concombre et le poivron en morceaux."
+      },
+      {
+        "text": "Mixer les légumes avec l'ail, le pain essoré, l'huile, le vinaigre et le sel."
+      },
+      {
+        "text": "Passer au tamis pour une texture plus fine."
+      },
+      {
+        "text": "Laisser refroidir au frais.",
+        "duration": "PT2H"
+      }
+    ]
+  },
+  {
+    "id": "risotto-aux-champignons",
+    "title": "Risotto aux champignons",
+    "type": "MAIN_COURSE",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 460,
+    "cookware": "sauteuse",
+    "image": "/demo/risotto-aux-champignons.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "riz arborio",
+        "quantity": {
+          "value": 320,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "champignons de Paris",
+        "quantity": {
+          "value": 400,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "oignon",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "vin blanc sec",
+        "quantity": {
+          "value": 100,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "bouillon de légumes",
+        "precision": "bien chaud",
+        "quantity": {
+          "value": 1200,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "parmesan",
+        "precision": "râpé",
+        "quantity": {
+          "value": 60,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "beurre",
+        "quantity": {
+          "value": 40,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Émincer les champignons et les faire dorer à feu vif, puis les réserver.",
+        "duration": "PT8M"
+      },
+      {
+        "text": "Faire fondre l'oignon haché dans l'huile, sans coloration.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Ajouter le riz et le nacrer en remuant.",
+        "duration": "PT2M"
+      },
+      {
+        "text": "Verser le vin et laisser évaporer."
+      },
+      {
+        "text": "Ajouter le bouillon louche par louche, en attendant qu'il soit absorbé.",
+        "duration": "PT18M"
+      },
+      {
+        "text": "Hors du feu, incorporer le beurre, le parmesan et les champignons."
+      },
+      {
+        "text": "Couvrir et laisser reposer avant de servir.",
+        "duration": "PT2M"
+      }
+    ]
+  },
+  {
+    "id": "guacamole",
+    "title": "Guacamole",
+    "type": "STARTER",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 190,
+    "image": "/demo/guacamole.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "avocats",
+        "precision": "bien mûrs",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "tomate",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "oignon rouge",
+        "quantity": {
+          "value": 0.5,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "jus de citron vert",
+        "quantity": {
+          "value": 30,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "coriandre",
+        "quantity": {
+          "value": 4,
+          "unit": "SPRIG"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      },
+      {
+        "name": "piment",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Écraser les avocats à la fourchette, en gardant quelques morceaux."
+      },
+      {
+        "text": "Verser aussitôt le jus de citron pour éviter qu'ils noircissent."
+      },
+      {
+        "text": "Couper la tomate en petits dés, hacher l'oignon et la coriandre."
+      },
+      {
+        "text": "Tout mélanger, puis assaisonner avec le sel et le piment."
+      }
+    ]
+  },
+  {
+    "id": "poulet-roti-au-citron",
+    "title": "Poulet rôti au citron",
+    "type": "MAIN_COURSE",
+    "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+    "servings": 4,
+    "calories": 480,
+    "cookware": "plat à four",
+    "ovenTemperature": 200,
+    "image": "/demo/poulet-roti-au-citron.webp",
+    "recommended": true,
+    "ingredients": [
+      {
+        "name": "poulet fermier",
+        "precision": "environ un kilo et demi",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "citrons",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "pommes de terre",
+        "quantity": {
+          "value": 800,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 6,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "thym",
+        "quantity": {
+          "value": 4,
+          "unit": "SPRIG"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 2,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Sortir le poulet du réfrigérateur pour qu'il soit à température ambiante.",
+        "duration": "PT30M"
+      },
+      {
+        "text": "Couper les citrons en deux et les pommes de terre en quartiers."
+      },
+      {
+        "text": "Glisser un citron, le thym et la moitié de l'ail dans le poulet."
+      },
+      {
+        "text": "Masser le poulet avec l'huile et le sel, disposer les pommes de terre et le reste de l'ail autour."
+      },
+      {
+        "text": "Enfourner, et arroser régulièrement avec le jus de cuisson.",
+        "duration": "PT1H15M"
+      },
+      {
+        "text": "Couvrir et laisser reposer avant de découper.",
+        "duration": "PT10M"
+      }
+    ]
+  },
+  {
+    "id": "ratatouille",
+    "title": "Ratatouille",
+    "type": "SIDE_DISH",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+    "servings": 6,
+    "calories": 170,
+    "cookware": "cocotte",
+    "image": "/demo/ratatouille.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "aubergines",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "courgettes",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "poivrons",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "tomates",
+        "quantity": {
+          "value": 6,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "oignons",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 3,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 5,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "thym",
+        "quantity": {
+          "value": 2,
+          "unit": "BRANCH"
+        }
+      },
+      {
+        "name": "laurier",
+        "quantity": {
+          "value": 1,
+          "unit": "LEAF"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Couper tous les légumes en dés de même taille, en les gardant séparés."
+      },
+      {
+        "text": "Faire dorer les aubergines dans l'huile, puis les réserver.",
+        "duration": "PT8M"
+      },
+      {
+        "text": "Faire de même avec les courgettes.",
+        "duration": "PT6M"
+      },
+      {
+        "text": "Faire fondre les oignons et les poivrons.",
+        "duration": "PT10M"
+      },
+      {
+        "text": "Ajouter les tomates, l'ail, le thym et le laurier, puis tous les légumes."
+      },
+      {
+        "text": "Couvrir et laisser mijoter à feu doux.",
+        "duration": "PT45M"
+      }
+    ]
+  },
+  {
+    "id": "crepes",
+    "title": "Crêpes",
+    "type": "SNACK",
+    "diets": ["VEGETARIAN"],
+    "servings": 6,
+    "calories": 210,
+    "cookware": "poêle à crêpes",
+    "image": "/demo/crepes.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "farine de blé",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "lait",
+        "quantity": {
+          "value": 500,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "beurre",
+        "precision": "fondu",
+        "quantity": {
+          "value": 30,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Mélanger la farine, le sucre et le sel, puis ajouter les œufs au centre."
+      },
+      {
+        "text": "Verser le lait petit à petit en fouettant pour éviter les grumeaux."
+      },
+      {
+        "text": "Ajouter le beurre fondu."
+      },
+      {
+        "text": "Laisser reposer la pâte.",
+        "duration": "PT1H"
+      },
+      {
+        "text": "Verser une louche de pâte dans la poêle chaude et graissée.",
+        "duration": "PT1M"
+      },
+      {
+        "text": "Retourner la crêpe et finir la cuisson.",
+        "duration": "PT1M"
+      }
+    ]
+  },
+  {
+    "id": "granola",
+    "title": "Granola maison",
+    "type": "BREAKFAST",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+    "servings": 10,
+    "calories": 320,
+    "cookware": "plaque de cuisson",
+    "ovenTemperature": 150,
+    "image": "/demo/granola.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "flocons d'avoine",
+        "quantity": {
+          "value": 300,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "amandes",
+        "quantity": {
+          "value": 100,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "graines de courge",
+        "quantity": {
+          "value": 50,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sirop d'érable",
+        "quantity": {
+          "value": 80,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "huile de coco",
+        "precision": "fondue",
+        "quantity": {
+          "value": 60,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "cannelle",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "raisins secs",
+        "quantity": {
+          "value": 100,
+          "unit": "GRAM"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hacher grossièrement les amandes."
+      },
+      {
+        "text": "Mélanger les flocons, les amandes, les graines et la cannelle."
+      },
+      {
+        "text": "Ajouter le sirop et l'huile, bien enrober."
+      },
+      {
+        "text": "Étaler sur la plaque et enfourner, en remuant à mi-cuisson.",
+        "duration": "PT25M"
+      },
+      {
+        "text": "Laisser refroidir complètement : le granola devient croustillant.",
+        "duration": "PT40M"
+      },
+      {
+        "text": "Ajouter les raisins et conserver dans un bocal."
+      }
+    ]
+  },
+  {
+    "id": "smoothie-aux-fruits-rouges",
+    "title": "Smoothie aux fruits rouges",
+    "type": "DRINK",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE", "LOW_FAT"],
+    "servings": 2,
+    "calories": 160,
+    "cookware": "blender",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "fruits rouges",
+        "precision": "surgelés",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "banane",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "lait",
+        "quantity": {
+          "value": 200,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "miel",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Couper la banane en rondelles."
+      },
+      {
+        "text": "Mixer la banane, les fruits rouges, le lait et le miel jusqu'à obtenir une texture lisse."
+      },
+      {
+        "text": "Servir aussitôt."
+      }
+    ]
+  },
+  {
+    "id": "citronnade-a-la-menthe",
+    "title": "Citronnade à la menthe",
+    "type": "DRINK",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+    "servings": 6,
+    "calories": 70,
+    "cookware": "carafe",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "citrons",
+        "quantity": {
+          "value": 4,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 80,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "eau",
+        "precision": "bien fraîche",
+        "quantity": {
+          "value": 1000,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "menthe",
+        "quantity": {
+          "value": 10,
+          "unit": "LEAF"
+        }
+      },
+      {
+        "name": "glaçons",
+        "precision": "pour servir"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Prélever le zeste d'un citron, puis presser tous les citrons."
+      },
+      {
+        "text": "Chauffer le zeste et le sucre avec un verre d'eau, jusqu'à ce que le sucre soit dissous.",
+        "duration": "PT3M"
+      },
+      {
+        "text": "Ajouter la menthe hors du feu et laisser infuser.",
+        "duration": "PT15M"
+      },
+      {
+        "text": "Filtrer, puis ajouter le jus des citrons et le reste de l'eau."
+      },
+      {
+        "text": "Servir avec des glaçons."
+      }
+    ]
+  },
+  {
+    "id": "sauce-tomate",
+    "title": "Sauce tomate",
+    "type": "SAUCE",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+    "servings": 4,
+    "calories": 80,
+    "cookware": "casserole",
+    "image": "/demo/sauce-tomate.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "tomates",
+        "precision": "pelées",
+        "quantity": {
+          "value": 800,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "oignon",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 2,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "basilic",
+        "quantity": {
+          "value": 4,
+          "unit": "LEAF"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Faire fondre l'oignon émincé dans l'huile.",
+        "duration": "PT5M"
+      },
+      {
+        "text": "Ajouter l'ail haché et le laisser parfumer.",
+        "duration": "PT1M"
+      },
+      {
+        "text": "Ajouter les tomates, le sucre et le sel, puis écraser grossièrement."
+      },
+      {
+        "text": "Laisser mijoter à feu doux, sans couvrir.",
+        "duration": "PT30M"
+      },
+      {
+        "text": "Ajouter le basilic au moment de servir."
+      }
+    ]
+  },
+  {
+    "id": "pesto",
+    "title": "Pesto au basilic",
+    "type": "SAUCE",
+    "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+    "servings": 6,
+    "calories": 250,
+    "cookware": "mixeur",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "basilic",
+        "quantity": {
+          "value": 2,
+          "unit": "BUNCH"
+        }
+      },
+      {
+        "name": "pignons de pin",
+        "quantity": {
+          "value": 40,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "parmesan",
+        "precision": "râpé",
+        "quantity": {
+          "value": 50,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 1,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 100,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Faire dorer les pignons à sec dans une poêle.",
+        "duration": "PT3M"
+      },
+      {
+        "text": "Effeuiller, laver et sécher le basilic."
+      },
+      {
+        "text": "Mixer le basilic, les pignons, l'ail, le parmesan et le sel par à-coups."
+      },
+      {
+        "text": "Ajouter l'huile en filet, sans trop mixer pour garder de la texture."
+      }
+    ]
+  },
+  {
+    "id": "cookies",
+    "title": "Cookies aux pépites de chocolat",
+    "type": "SNACK",
+    "diets": ["VEGETARIAN"],
+    "servings": 16,
+    "calories": 190,
+    "cookware": "plaque de cuisson",
+    "ovenTemperature": 180,
+    "image": "/demo/cookies.webp",
+    "recommended": true,
+    "ingredients": [
+      {
+        "name": "farine de blé",
+        "quantity": {
+          "value": 250,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "beurre",
+        "precision": "mou",
+        "quantity": {
+          "value": 150,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre roux",
+        "quantity": {
+          "value": 100,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "sucre blanc",
+        "quantity": {
+          "value": 50,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "œuf",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "pépites de chocolat",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "levure chimique",
+        "quantity": {
+          "value": 0.5,
+          "unit": "SACHET"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Battre le beurre avec le sucre roux et le sucre blanc jusqu'à obtenir une crème."
+      },
+      {
+        "text": "Ajouter l'œuf, puis la farine, la levure et le sel."
+      },
+      {
+        "text": "Incorporer les pépites de chocolat."
+      },
+      {
+        "text": "Laisser durcir la pâte au frais.",
+        "duration": "PT30M"
+      },
+      {
+        "text": "Former des boules et les espacer sur la plaque."
+      },
+      {
+        "text": "Enfourner : le centre doit rester mou.",
+        "duration": "PT11M"
+      },
+      {
+        "text": "Laisser refroidir sur la plaque avant de les déplacer.",
+        "duration": "PT10M"
+      }
+    ]
+  },
+  {
+    "id": "tarte-aux-pommes",
+    "title": "Tarte aux pommes",
+    "type": "DESSERT",
+    "diets": ["VEGETARIAN"],
+    "servings": 8,
+    "calories": 290,
+    "cookware": "moule à tarte",
+    "ovenTemperature": 190,
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "pâte brisée",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "pommes",
+        "quantity": {
+          "value": 6,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "sucre",
+        "quantity": {
+          "value": 50,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "beurre",
+        "quantity": {
+          "value": 30,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "cannelle",
+        "quantity": {
+          "value": 1,
+          "unit": "TEASPOON"
+        }
+      },
+      {
+        "name": "confiture d'abricot",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Étaler la pâte dans le moule et la piquer à la fourchette."
+      },
+      {
+        "text": "Éplucher les pommes et les couper en fines lamelles."
+      },
+      {
+        "text": "Disposer les pommes en rosace, puis parsemer de sucre, de cannelle et de noisettes de beurre."
+      },
+      {
+        "text": "Enfourner jusqu'à ce que les bords soient dorés.",
+        "duration": "PT35M"
+      },
+      {
+        "text": "Faire tiédir la confiture et en badigeonner la tarte."
+      }
+    ]
+  },
+  {
+    "id": "curry-de-legumes",
+    "title": "Curry de légumes",
+    "type": "MAIN_COURSE",
+    "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+    "servings": 4,
+    "calories": 420,
+    "cookware": "sauteuse",
+    "image": "/demo/curry-de-legumes.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "chou-fleur",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "carottes",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "pois chiches",
+        "precision": "cuits",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "oignon",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "ail",
+        "quantity": {
+          "value": 2,
+          "unit": "CLOVE"
+        }
+      },
+      {
+        "name": "pâte de curry",
+        "quantity": {
+          "value": 2,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "lait de coco",
+        "quantity": {
+          "value": 400,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "huile de coco",
+        "quantity": {
+          "value": 1,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "riz basmati",
+        "quantity": {
+          "value": 200,
+          "unit": "GRAM"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Séparer le chou-fleur en bouquets, couper les carottes en rondelles."
+      },
+      {
+        "text": "Faire revenir l'oignon et l'ail dans l'huile.",
+        "duration": "PT4M"
+      },
+      {
+        "text": "Ajouter la pâte de curry et mélanger pour libérer les arômes.",
+        "duration": "PT1M"
+      },
+      {
+        "text": "Ajouter le chou-fleur, les carottes et le lait de coco, puis laisser mijoter.",
+        "duration": "PT20M"
+      },
+      {
+        "text": "Pendant ce temps, cuire le riz.",
+        "duration": "PT11M"
+      },
+      {
+        "text": "Ajouter les pois chiches et réchauffer.",
+        "duration": "PT3M"
+      },
+      {
+        "text": "Servir le curry sur le riz."
+      }
+    ]
+  },
+  {
+    "id": "saumon-au-four",
+    "title": "Saumon au four",
+    "type": "MAIN_COURSE",
+    "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+    "servings": 4,
+    "calories": 360,
+    "cookware": "plat à four",
+    "ovenTemperature": 180,
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "pavés de saumon",
+        "quantity": {
+          "value": 4,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "citron",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "courgettes",
+        "quantity": {
+          "value": 2,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "aneth",
+        "quantity": {
+          "value": 4,
+          "unit": "SPRIG"
+        }
+      },
+      {
+        "name": "huile d'olive",
+        "quantity": {
+          "value": 3,
+          "unit": "TABLESPOON"
+        }
+      },
+      {
+        "name": "sel",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Couper les courgettes en fines rondelles et les étaler dans le plat."
+      },
+      {
+        "text": "Arroser de la moitié de l'huile, saler et enfourner les courgettes seules.",
+        "duration": "PT10M"
+      },
+      {
+        "text": "Déposer les pavés de saumon, puis le citron en tranches et l'aneth."
+      },
+      {
+        "text": "Arroser du reste de l'huile et poursuivre la cuisson.",
+        "duration": "PT12M"
+      }
+    ]
+  },
+  {
+    "id": "tarte-aux-poireaux",
+    "title": "Tarte aux poireaux",
+    "type": "MAIN_COURSE",
+    "diets": ["VEGETARIAN"],
+    "servings": 6,
+    "calories": 390,
+    "cookware": "moule à tarte",
+    "ovenTemperature": 180,
+    "image": "/demo/tarte-aux-poireaux.webp",
+    "recommended": false,
+    "ingredients": [
+      {
+        "name": "pâte brisée",
+        "quantity": {
+          "value": 1,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "poireaux",
+        "quantity": {
+          "value": 5,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "œufs",
+        "quantity": {
+          "value": 3,
+          "unit": "PIECE"
+        }
+      },
+      {
+        "name": "crème liquide",
+        "quantity": {
+          "value": 200,
+          "unit": "MILLILITER"
+        }
+      },
+      {
+        "name": "comté",
+        "precision": "râpé",
+        "quantity": {
+          "value": 80,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "beurre",
+        "quantity": {
+          "value": 30,
+          "unit": "GRAM"
+        }
+      },
+      {
+        "name": "noix de muscade",
+        "quantity": {
+          "value": 1,
+          "unit": "PINCH"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "text": "Émincer les poireaux et les laver soigneusement."
+      },
+      {
+        "text": "Les faire fondre dans le beurre à couvert, à feu doux.",
+        "duration": "PT20M"
+      },
+      {
+        "text": "Étaler la pâte dans le moule et la piquer à la fourchette."
+      },
+      {
+        "text": "Fouetter les œufs avec la crème et la muscade."
+      },
+      {
+        "text": "Répartir les poireaux sur la pâte, verser le mélange et couvrir de comté."
+      },
+      {
+        "text": "Enfourner.",
+        "duration": "PT35M"
+      }
+    ]
+  }
+]

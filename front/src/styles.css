@@ -51,6 +51,10 @@
 }
 
 @layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background: var(--color-ground);
     color: var(--color-text);
