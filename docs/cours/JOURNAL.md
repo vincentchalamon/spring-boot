@@ -6,8 +6,8 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.5 (Release GitHub), à rédiger.
-- **Prochaine action** : Claude rédige l'étape 3.5, puis Vincent lit la théorie et crée sa branche.
+- **Étape en cours** : 3.5 (Release GitHub), rédigée.
+- **Prochaine action** : lire la théorie A de [l'étape 3.5](chapitre-03/etape-3.5.md) en exécutant l'exemple dans `sandbox/3.5/shop`, puis la pratique A sur la branche `ch03/05-release-api`.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
