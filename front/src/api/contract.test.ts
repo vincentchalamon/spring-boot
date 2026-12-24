@@ -105,6 +105,10 @@ describe.each(recipes)('$id', (recipe) => {
       expect(text.replace(/\d+ (°C|min|h|s|mm|cm)\b|\d+ °C/g, '')).not.toMatch(/\d/)
   })
 
+  test('températures : "180 °C", seule écriture que l\'application convertit', () => {
+    for (const text of texts(recipe)) expect(text.replace(/(?<![\d.,])\d+ °C/g, '')).not.toContain('°')
+  })
+
   test('température du four écrite dans une étape', () => {
     const temperatures = steps.flatMap(({ text }) =>
       [...text.matchAll(/(\d+) °C/g)].map(([, value]) => Number(value)),
