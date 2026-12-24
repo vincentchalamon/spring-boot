@@ -44,7 +44,7 @@ test('changer les portions garde la position, puis le retour retrouve la liste f
   await page.goto('/?type=DESSERT')
   await page.getByRole('link', { name: 'Riz au lait' }).click()
   const more = page.getByRole('button', { name: 'Une portion de plus' })
-  await more.scrollIntoViewIfNeeded()
+  await more.evaluate((element) => element.scrollIntoView({ block: 'center' }))
   const before = await page.evaluate(() => window.scrollY)
   await more.click()
   await expect(servings(page)).toHaveText('5 portions')

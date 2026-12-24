@@ -4,4 +4,5 @@
     <string name="title_activity_main">Obi-Wan Quinoa</string>
     <string name="package_name">io.github.vincentchalamon.obiwanquinoa</string>
     <string name="custom_url_scheme">io.github.vincentchalamon.obiwanquinoa</string>
+    <string name="timer_channel">Minuteurs</string>
 </resources>

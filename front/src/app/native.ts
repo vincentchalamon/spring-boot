@@ -1,9 +1,14 @@
 import { App } from '@capacitor/app'
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
+import { useEffect } from 'react'
 import { settings } from '../settings/settings'
 
 /** Vrai dans l'APK, faux dans un navigateur. */
 export const isNative = Capacitor.isNativePlatform()
+
+const darkDevice = window.matchMedia('(prefers-color-scheme: dark)')
+let onBack = () => false
+let darkPage = false
 
 export function setUpNative() {
   if (!isNative) return
@@ -11,23 +16,46 @@ export function setUpNative() {
   App.addListener('backButton', ({ canGoBack }) => {
     const dialog = document.querySelector<HTMLDialogElement>('dialog[open]')
     if (dialog) dialog.close()
+    else if (onBack()) return
     else if (canGoBack) window.history.back()
     else App.minimizeApp()
   })
 
-  const darkDevice = window.matchMedia('(prefers-color-scheme: dark)')
   darkDevice.addEventListener('change', styleSystemBars)
   settings.subscribe(styleSystemBars)
   styleSystemBars()
+}
 
-  function styleSystemBars() {
-    const { theme } = settings.get()
-    const dark = theme === 'dark' || (theme === 'system' && darkDevice.matches)
-    // En haut, toujours le bandeau vert. En bas, la navigation suit le thème.
-    SystemBars.setStyle({ style: SystemBarsStyle.Dark, bar: SystemBarType.StatusBar })
-    SystemBars.setStyle({
-      style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
-      bar: SystemBarType.NavigationBar,
-    })
-  }
+/** Bouton retour d'Android. `handler` répond vrai s'il a géré le retour lui-même. */
+export function useBackButton(handler: () => boolean) {
+  useEffect(() => {
+    onBack = handler
+    return () => {
+      onBack = () => false
+    }
+  }, [handler])
+}
+
+/** Page verte jusqu'en bas : la barre système du bas passe en clair sur foncé. */
+export function useDarkPage() {
+  useEffect(() => {
+    darkPage = true
+    styleSystemBars()
+    return () => {
+      darkPage = false
+      styleSystemBars()
+    }
+  }, [])
+}
+
+function styleSystemBars() {
+  if (!isNative) return
+  const { theme } = settings.get()
+  const dark = darkPage || theme === 'dark' || (theme === 'system' && darkDevice.matches)
+  // En haut, toujours le bandeau vert. En bas, la navigation suit le thème.
+  SystemBars.setStyle({ style: SystemBarsStyle.Dark, bar: SystemBarType.StatusBar })
+  SystemBars.setStyle({
+    style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+    bar: SystemBarType.NavigationBar,
+  })
 }
