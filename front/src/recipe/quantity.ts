@@ -44,14 +44,14 @@ export function formatQuantity({ value, unit }: Quantity, system: UnitSystem): s
     case 'MILLILITER':
       return system === 'us' ? formatCups(value) : formatMetric(value, 'ml', 'l')
     case 'TEASPOON':
-      return join(formatFraction(value), 'c. à c.')
+      return join(formatFraction(value).text, 'c. à c.')
     case 'TABLESPOON':
-      return join(formatFraction(value), 'c. à s.')
+      return join(formatFraction(value).text, 'c. à s.')
     default: {
       const whole = WHOLE[unit]
-      const rounded = whole ? Math.max(1, Math.round(value)) : value
+      const { integer, text } = formatFraction(whole ? Math.max(1, Math.round(value)) : value)
       const [singular, plural] = whole ?? COUNTED[unit] ?? ['', '']
-      return join(whole ? formatDecimal(rounded, 0) : formatFraction(value), rounded >= 2 ? plural : singular)
+      return join(text, integer >= 2 ? plural : singular)
     }
   }
 }
@@ -72,7 +72,7 @@ function formatOunces(grams: number): string {
   const ounces = grams / GRAMS_PER_OUNCE
   // Sous un quart d'once, l'arrondi fausserait la recette : mieux vaut des grammes.
   if (ounces < 0.25) return formatMetric(grams, 'g', 'kg')
-  if (Math.round(ounces) < OUNCES_PER_POUND) return join(formatFraction(ounces, QUARTERS), 'oz')
+  if (Math.round(ounces) < OUNCES_PER_POUND) return join(formatFraction(ounces, QUARTERS).text, 'oz')
   const total = Math.round(ounces)
   const rest = total % OUNCES_PER_POUND
   return [join(Math.floor(total / OUNCES_PER_POUND), 'lb'), rest > 0 && join(rest, 'oz')]
@@ -82,22 +82,27 @@ function formatOunces(grams: number): string {
 
 function formatCups(milliliters: number): string {
   const cups = milliliters / MILLILITERS_PER_CUP
-  if (cups >= 0.23) return join(formatFraction(cups), cups >= 1.9 ? 'cups' : 'cup')
+  if (cups >= 0.23) {
+    const { integer, text } = formatFraction(cups)
+    return join(text, integer >= 2 ? 'cups' : 'cup')
+  }
   if (milliliters >= 0.9 * MILLILITERS_PER_TABLESPOON)
-    return join(formatFraction(milliliters / MILLILITERS_PER_TABLESPOON), 'c. à s.')
-  return join(formatFraction(milliliters / MILLILITERS_PER_TEASPOON), 'c. à c.')
+    return join(formatFraction(milliliters / MILLILITERS_PER_TABLESPOON).text, 'c. à s.')
+  return join(formatFraction(milliliters / MILLILITERS_PER_TEASPOON).text, 'c. à c.')
 }
 
-/** "1 ½" : la fraction la plus proche, au moins "⅛" pour ne jamais afficher zéro. */
-function formatFraction(value: number, fractions = QUARTERS_AND_THIRDS): string {
+/**
+ * "1 ½" : la fraction la plus proche, au moins "⅛" pour ne jamais afficher zéro.
+ * `integer` est l'entier affiché : le pluriel en dépend, pas de la valeur exacte.
+ */
+function formatFraction(value: number, fractions = QUARTERS_AND_THIRDS): { integer: number; text: string } {
   const whole = Math.floor(value)
   const rest = value - whole
   const [rounded, symbol] = ([[0, ''], ...fractions, [1, '']] as [number, string][]).reduce(
     (best, candidate) => (Math.abs(candidate[0] - rest) < Math.abs(best[0] - rest) ? candidate : best),
   )
   const integer = rounded === 1 ? whole + 1 : whole
-  if (integer === 0) return symbol || '⅛'
-  return join(formatDecimal(integer, 0), symbol)
+  return { integer, text: integer === 0 ? symbol || '⅛' : join(formatDecimal(integer, 0), symbol) }
 }
 
 function formatDecimal(value: number, digits: number): string {

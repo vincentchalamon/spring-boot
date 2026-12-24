@@ -145,9 +145,10 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
         </ServingsButton>
       </div>
       <ul className="text-lg">
-        {recipe.ingredients.map((ingredient) => (
+        {recipe.ingredients.map((ingredient, index) => (
           <IngredientRow
-            key={`${ingredient.name} ${ingredient.precision}`}
+            // biome-ignore lint/suspicious/noArrayIndexKey: les ingrédients n'ont pas d'identifiant et ne changent pas d'ordre
+            key={index}
             ingredient={ingredient}
             servings={servings}
             recipeServings={recipe.servings}
