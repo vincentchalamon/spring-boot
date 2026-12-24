@@ -105,6 +105,34 @@
   }
 }
 
+/* À l'impression : encre foncée sur papier blanc, quel que soit le thème. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --color-white: #1a2b21;
+    --color-brand: #ffffff;
+    --color-brand-muted: #1a2b21;
+    --color-sun: #1f5138;
+    --color-panel: #ffffff;
+    --color-ground: #ffffff;
+    --color-tint: #ffffff;
+  }
+
+  /* Toutes les tailles sont en `rem` : une recette tient en général sur une page. */
+  html {
+    font-size: 14px;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

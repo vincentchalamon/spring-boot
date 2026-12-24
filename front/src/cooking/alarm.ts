@@ -1,7 +1,7 @@
 import alarmUrl from '../../android/app/src/main/res/raw/alarm.mp3'
 import { clock } from './clock'
 import { secondsLeft } from './cooking'
-import { notifiesTimers } from './notifications'
+import { permission } from './notifications'
 import { cooking } from './state'
 
 const RINGS_FOR = 30_000
@@ -30,7 +30,7 @@ export function setUpAlarm() {
       stopClock = undefined
     }
 
-    const ringing = !notifiesTimers() && active.some((timer) => secondsLeft(timer, now) === 0)
+    const ringing = permission.get() !== 'granted' && active.some((timer) => secondsLeft(timer, now) === 0)
     if (ringing && audio.paused) {
       // Refusé si la page vient d'être rechargée : nouvel essai à chaque tic, jusqu'au premier geste.
       audio.play().catch(() => {})
