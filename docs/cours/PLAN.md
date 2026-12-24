@@ -45,8 +45,8 @@ Syntaxe de référence : [mémo Java pour un développeur PHP](memo-java-pour-ph
 | 1. Java moderne, sans framework | guidée | 2 | terminé |
 | 2. Qualité et CI | guidée | 1,5 | terminé |
 | Bilan 1. Étapes de recette | bilan | 0,5 | terminé |
-| 3. Fondamentaux Spring Boot | semi-guidée | 2,5 | en cours |
-| 4. Persistance | semi-guidée | 2,5 | à faire |
+| 3. Fondamentaux Spring Boot | semi-guidée | 2,5 | terminé |
+| 4. Persistance | semi-guidée | 2,5 | en cours |
 | 5. API REST : lecture | semi-guidée | 2 | à faire |
 | 6. Contrat OpenAPI | semi-guidée | 1 | à faire |
 | Bilan 2. Autocomplétion | bilan | 1 | à faire |
@@ -187,7 +187,7 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
 
 ## Chapitre 4 - Persistance
 
-Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et le service de lecture, testés contre un vrai PostgreSQL.
+Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et le service de lecture, testés contre un vrai PostgreSQL. Détail : [chapitre-04](chapitre-04/README.md).
 
 - [ ] **4.1 Migrations Flyway et premier test d'intégration**
   - Objectif : schéma versionné, jamais généré par Hibernate, vérifié contre un vrai PostgreSQL.
@@ -431,3 +431,4 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-12-24 | Recettes recommandées (choix de Vincent) : champ ajouté en 5.3 par une nouvelle migration, et non dès la 4.1. C'est l'occasion de faire évoluer un schéma existant, ce qu'aucune étape ne montrait. Les favoris restent sur l'appareil : rien côté API. |
 | 2026-12-24 | Étape 3.5 ajoutée (choix de Vincent) : le JAR est attaché à chaque release GitHub, par un workflow séparé de celui de l'APK (un échec de l'un ne bloque pas l'autre). Toujours pas de déploiement ; l'image OCI reste en 10.2. |
 | 2026-12-24 | Étape 3.5 : version par défaut `0.0.0-SNAPSHOT`, la vraie version vient du tag. Deux jobs, comme pour l'APK : celui qui lance Maven (code tiers) n'a que la lecture, l'autre atteste et publie. Le workflow ne s'exécute qu'à la publication d'une release : il est vérifié après le merge, avec la pre-release `v0.2.0`. |
+| 2026-12-24 | Étape 4.1 : types des colonnes recommandés à Vincent, qui tranche : identifiant `uuid` (le choix, prévu en 4.2, se fait dès la migration), enums en `varchar` sans liste de valeurs en base, durée en `interval`. Correspondance vérifiée d'avance avec Hibernate (`ddl-auto=validate` et aller-retour) pour ne pas devoir refaire le schéma en 4.2. |

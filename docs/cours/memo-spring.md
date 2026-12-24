@@ -255,6 +255,23 @@ Détails : [étape 3.4](chapitre-03/etape-3.4.md).
 | `docker compose stop` | arrête la base, garde les données |
 | `docker compose down -v` | supprime la base et ses données |
 
+## Migrations (Flyway)
+
+Détails : [étape 4.1](chapitre-04/etape-4.1.md).
+
+| Doctrine Migrations | Flyway |
+|---|---|
+| `migrations/Version....php` | `src/main/resources/db/migration/V1__create_product.sql` |
+| `doctrine_migration_versions` | `flyway_schema_history` |
+| `doctrine:migrations:migrate` | automatique, au démarrage |
+
+- Dépendances : `spring-boot-starter-flyway` et `flyway-database-postgresql`.
+- Nom : `V`, version, **deux** underscores, description.
+- Avec PostgreSQL, une migration en échec est entièrement annulée.
+- Une migration mergée ne se modifie jamais : son empreinte est vérifiée à chaque démarrage. Ajoutez-en une nouvelle.
+- Migration encore locale à corriger : `docker compose down -v`, puis relancez.
+- **Piège** : `flyway-core` sans le starter ne fait rien, et sans erreur (Spring Boot 4).
+
 ## Actuator
 
 Détails : [étape 3.4](chapitre-03/etape-3.4.md).
