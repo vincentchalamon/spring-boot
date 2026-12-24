@@ -10,7 +10,19 @@ import type { recipeLoader } from '../recipe/RecipePage'
 import { formatServings, useServings } from '../recipe/servings'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { settings } from '../settings/settings'
-import { type Cooking, finish, jump, move, next, type Session, setServings, togglePause } from './cooking'
+import {
+  type Cooking,
+  finish,
+  jump,
+  move,
+  next,
+  removeTimer,
+  restoreTimer,
+  type Session,
+  setServings,
+  type Timer,
+  togglePause,
+} from './cooking'
 import { formatClock } from './formatClock'
 import { matchIngredients } from './matching'
 import { cook, cooking, launchTimer, useStepTimer } from './state'
@@ -261,27 +273,57 @@ function ProgressBar({ recipe, step }: { recipe: Recipe; step: number }) {
   )
 }
 
+const TIMER_BUTTON = 'flex size-14 items-center justify-center rounded-full border-[1.5px] border-brand-line'
+
 function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; servings: number }) {
   const running = useStepTimer(recipe.id, step)
-  const launched = useRef(false)
+  const focusNext = useRef(false)
+  const [stopped, setStopped] = useState<Timer>()
   const duration = recipe.steps[step]?.duration
   if (!duration) return null
+
+  /** Le bouton touché disparaît : celui qui le remplace reprend le focus. */
+  const takeFocus = (button: HTMLButtonElement | null) => {
+    if (!button || !focusNext.current) return
+    focusNext.current = false
+    button.focus({ preventScroll: true })
+  }
 
   if (!running) {
     const label = formatDuration(parseDuration(duration))
     return (
-      <button
-        type="button"
-        aria-label={`Lancer un minuteur de ${label}`}
-        onClick={() => {
-          launched.current = true
-          launchTimer(recipe, step, servings)
-        }}
-        className="flex min-h-17 w-full max-w-120 items-center justify-center gap-3 rounded-full bg-sun font-bold text-2xl text-ink short:min-h-15"
-      >
-        <TimerIcon className="size-7.5" />
-        {label}
-      </button>
+      <div className="flex max-w-120 flex-col gap-2">
+        <button
+          type="button"
+          aria-label={`Lancer un minuteur de ${label}`}
+          onClick={() => {
+            focusNext.current = true
+            setStopped(undefined)
+            launchTimer(recipe, step, servings)
+          }}
+          className="flex min-h-17 w-full items-center justify-center gap-3 rounded-full bg-sun font-bold text-2xl text-ink short:min-h-15"
+        >
+          <TimerIcon className="size-7.5" />
+          {label}
+        </button>
+        {stopped?.step === step && (
+          <p className="flex items-center justify-center gap-2 text-[1.0625rem] text-brand-muted">
+            Minuteur arrêté.
+            <button
+              type="button"
+              ref={takeFocus}
+              onClick={() => {
+                focusNext.current = true
+                setStopped(undefined)
+                cook((state) => restoreTimer(state, stopped))
+              }}
+              className="min-h-11 px-2 font-bold text-white underline"
+            >
+              Annuler<span className="sr-only"> l'arrêt du minuteur</span>
+            </button>
+          </p>
+        )}
+      </div>
     )
   }
 
@@ -295,18 +337,32 @@ function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; s
         >
           {formatClock(left)}
         </span>
-        <button
-          type="button"
-          // Remplace le bouton qui vient de lancer le minuteur : il reprend le focus.
-          ref={(pause) => {
-            if (launched.current) pause?.focus({ preventScroll: true })
-            launched.current = false
-          }}
-          onClick={() => cook((state, now) => togglePause(state, timer.id, now))}
-          className="min-h-14 rounded-full border-[1.5px] border-brand-line px-5.5 font-bold text-lg"
-        >
-          {timer.pausedAt === undefined ? 'Pause' : 'Reprendre'}
-        </button>
+        <div className="flex gap-2.5">
+          <button
+            type="button"
+            ref={takeFocus}
+            aria-label={timer.pausedAt === undefined ? 'Pause' : 'Reprendre'}
+            onClick={() => cook((state, now) => togglePause(state, timer.id, now))}
+            className={TIMER_BUTTON}
+          >
+            <Icon
+              path={timer.pausedAt === undefined ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7z'}
+              className="size-6.5"
+            />
+          </button>
+          <button
+            type="button"
+            aria-label="Arrêter le minuteur"
+            onClick={() => {
+              focusNext.current = true
+              setStopped(timer)
+              cook((state) => removeTimer(state, timer.id))
+            }}
+            className={TIMER_BUTTON}
+          >
+            <Icon path="M6.5 6.5h11v11h-11z" className="size-6.5" />
+          </button>
+        </div>
       </div>
       <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-brand-track">
         <span className="block h-full bg-sun" style={{ width: `${(100 * left) / timer.total}%` }} />

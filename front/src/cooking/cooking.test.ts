@@ -48,6 +48,14 @@ describe('minuteurs', () => {
     expect(c.removeTimer(more, idOf(NOW)).timers).toEqual([])
   })
 
+  test('un arrêt annulé rend le minuteur, temps écoulé compris', () => {
+    const started = c.startTimer(empty, rest, NOW)
+    const [timer] = started.timers
+    const stopped = c.removeTimer(started, idOf(NOW))
+    expect(stopped.timers).toEqual([])
+    expect(timer && left(c.restoreTimer(stopped, timer), NOW + 60_000)).toBe(840)
+  })
+
   test("une pause arrivée après la fin n'a pas d'effet", () => {
     const over = c.startTimer(empty, rest, NOW)
     expect(c.togglePause(over, idOf(NOW), NOW + 900_100)).toEqual(over)

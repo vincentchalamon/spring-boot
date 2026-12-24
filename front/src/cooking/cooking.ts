@@ -70,6 +70,11 @@ export function removeTimer(state: Cooking, id: number): Cooking {
   return { ...state, timers: state.timers.filter((timer) => timer.id !== id) }
 }
 
+/** Annule un arrêt. L'heure de fin n'a pas changé : le minuteur continue comme si de rien n'était. */
+export function restoreTimer(state: Cooking, timer: Timer): Cooking {
+  return { ...state, timers: [...state.timers, timer] }
+}
+
 function updateTimer(state: Cooking, id: number, update: (timer: Timer) => Timer): Cooking {
   return { ...state, timers: state.timers.map((timer) => (timer.id === id ? update(timer) : timer)) }
 }
