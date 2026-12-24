@@ -90,6 +90,22 @@ Dépendance d'un plugin (`<dependencies>` dans `<plugin>`) : sert au plugin seul
 
 Rapports : `target/site/jacoco/index.html` (couverture), `target/pit-reports/index.html` (mutation).
 
+## Version pilotée par le tag
+
+Détails : [étape 3.5](chapitre-03/etape-3.5.md).
+
+```xml
+<version>${revision}</version>
+
+<properties>
+    <revision>0.0.0-SNAPSHOT</revision>    <!-- valeur par défaut, en dev -->
+</properties>
+```
+
+- `./mvnw verify -Drevision=1.4.0` : construit la version 1.4.0, sans modifier de fichier.
+- Noms acceptés dans `<version>` : `revision`, `sha1`, `changelist`. Un autre nom provoque un avertissement.
+- **Piège** : le tag est `v1.4.0`, la version `1.4.0`.
+
 ## Squelette de `pom.xml`
 
 ```xml
