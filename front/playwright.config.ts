@@ -19,7 +19,7 @@ export default defineConfig({
   webServer: {
     // Un build à part, avec les recettes de test.
     command:
-      'vite build --mode e2e --outDir dist-e2e --logLevel warn && vite preview --outDir dist-e2e --strictPort',
+      'npx vite build --mode e2e --outDir dist-e2e --logLevel warn && npx vite preview --outDir dist-e2e --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
   },

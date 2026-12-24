@@ -13,6 +13,8 @@ const IGNORED = new Set(
 const VERBS: Record<string, string> = { saler: 'sel', poivrer: 'poivre' }
 /** Ne désignent pas un ingrédient : "moule beurré", "eau bouillante". */
 const DECOYS = /\b(beurr|farin|huil)ée?s?(?!\p{L})|\beau (très )?(bouillante|chaude|froide|salée)/giu
+/** Départagent deux noms, mais ne suffisent pas : "la sauce" est souvent un mélange fait dans la recette. */
+const VAGUE = new Set(['sauce'])
 const PARTIAL = /\b(moitie|reste|restante?s?|partie|premiere?s?|derniere?s?)\b/
 
 /**
@@ -34,7 +36,7 @@ export function matchIngredients(ingredients: Ingredient[], steps: Step[]): Step
     const cited = ingredients.filter((_, index) =>
       found[index]?.some(
         (word) =>
-          word !== 'sauce' && !found.some((other, i) => other.includes(word) && score(i) > score(index)),
+          !VAGUE.has(word) && !found.some((other, i) => other.includes(word) && score(i) > score(index)),
       ),
     )
     const sameName = (a: Ingredient, b: Ingredient) => words(a.name).join() === words(b.name).join()

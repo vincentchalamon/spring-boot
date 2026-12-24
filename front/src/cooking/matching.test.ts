@@ -35,6 +35,10 @@ test('moule beurré, eau de cuisson, sauce : ce ne sont pas des ingrédients', (
   const texts = ['Verser dans le moule beurré et fariné.', "Blanchir à l'eau bouillante.", 'Verser la sauce.']
   expect(match(names, ...texts)).toEqual([[], [], []])
   expect(match(names, "Mélanger l'eau et la sauce soja.")).toEqual([['eau', 'sauce soja']])
+  expect(match(['sauce tomate'], 'Verser la sauce.', 'Verser la sauce tomate.')).toEqual([
+    [],
+    ['sauce tomate'],
+  ])
 })
 
 test('les petits mots ne comptent pas', () => {
