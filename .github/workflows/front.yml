@@ -57,6 +57,19 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run e2e
 
+      # Même commande que release-front.yml, qui signe ensuite l'APK.
+      - uses: actions/setup-java@v6
+        with:
+          java-version-file: .sdkmanrc
+          cache: gradle
+          cache-dependency-path: |
+            front/android/**/*.gradle
+            front/android/gradle/wrapper/gradle-wrapper.properties
+            front/package-lock.json
+      - run: npx cap sync android
+      - run: ./gradlew assembleRelease --console=plain
+        working-directory: front/android
+
       - uses: actions/upload-artifact@v7
         if: ${{ failure() }}
         with:

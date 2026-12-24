@@ -20,14 +20,14 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="grid grid-cols-3 border-line border-t bg-surface pb-(--safe-bottom) md:hidden"
+      className="grid grid-cols-3 overflow-hidden border-line border-t bg-surface pb-(--safe-bottom) md:hidden"
     >
       {LINKS.map(({ to, label }) => (
         <NavLink
           key={to}
           to={to}
           onClick={onNavigate}
-          className="flex min-h-16 items-center justify-center font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
+          className="flex min-h-16 items-center justify-center text-[min(1rem,7vw)] font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
         >
           {label}
         </NavLink>
