@@ -1,8 +1,7 @@
 import { Link } from 'react-router'
-import type { RecipeSummary, RecipeType } from '../api/types'
+import type { RecipeSummary } from '../api/types'
 import { TYPE_LABELS } from './labels'
-
-const SWEET: RecipeType[] = ['DESSERT', 'BREAKFAST', 'SNACK', 'DRINK']
+import { RecipePhoto } from './RecipePhoto'
 
 type Props = { recipe: RecipeSummary; featured?: boolean }
 
@@ -12,6 +11,7 @@ export function RecipeCard({ recipe, featured = false }: Props) {
   return (
     <Link
       to={`/recipes/${id}`}
+      state={{ fromList: true }}
       className={`group flex h-full flex-col ${featured ? 'gap-3' : 'gap-2'} hover:text-accent`}
     >
       <div
@@ -21,7 +21,7 @@ export function RecipeCard({ recipe, featured = false }: Props) {
             : 'relative aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-[7/6] lg:rounded-[1.125rem]'
         }
       >
-        <Photo recipe={recipe} />
+        <RecipePhoto recipe={recipe} />
       </div>
       <div
         className={
@@ -47,22 +47,5 @@ export function RecipeCard({ recipe, featured = false }: Props) {
         {TYPE_LABELS[type]}, {calories}&nbsp;kcal{featured && ' par portion'}
       </p>
     </Link>
-  )
-}
-
-/** Sans photo : un aplat avec le type de plat. */
-function Photo({ recipe: { image, type } }: { recipe: RecipeSummary }) {
-  if (image) {
-    return <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute inset-0 flex items-end p-3.5 font-extrabold font-title text-2xl leading-none tracking-tight lg:text-[1.625rem] ${
-        SWEET.includes(type) ? 'bg-sun text-ink' : 'bg-brand text-sun'
-      }`}
-    >
-      <span className="min-w-0 hyphens-auto break-words">{TYPE_LABELS[type]}</span>
-    </span>
   )
 }

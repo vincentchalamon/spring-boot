@@ -32,6 +32,13 @@
   --color-control: light-dark(#7d8f84, #6f8a7b);
   --color-accent: light-dark(#1f5138, #8fd0ae);
 
+  /* Panneau des ingrédients : jaune en clair, foncé en sombre */
+  --color-panel: light-dark(#ffd35c, #1d2a22);
+  --color-panel-title: light-dark(#1a2b21, #ffd35c);
+  --color-panel-line: light-dark(#c9971a, #3a4d42);
+  --color-panel-muted: light-dark(#4d4214, #a9b8ae);
+  --color-tint: light-dark(#e3efe6, #1d2a22);
+
   --font-sans: "Figtree Variable", system-ui, sans-serif;
   --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
