@@ -4,7 +4,7 @@ Construire, étape par étape, l'API REST du gestionnaire de recettes décrit da
 
 - **Public** : développeur Symfony / API Platform expert, débutant en Java.
 - **Rythme** : temps plein, avec des interruptions. Les durées sont des estimations d'effort, pas un calendrier : une étape peut s'étaler sur plusieurs sessions et plusieurs jours.
-- **Durée estimée** : environ 22 jours d'effort, plus le bonus. Repère : une journée d'effort vaut environ 7 h, une étape environ une demi-journée.
+- **Durée estimée** : environ 22,5 jours d'effort, plus le bonus. Repère : une journée d'effort vaut environ 7 h, une étape environ une demi-journée.
 - **Où reprendre** : le [journal](JOURNAL.md), entrée la plus récente en haut.
 - **Détail** : un dossier par chapitre (`chapitre-XX/README.md`) et un fichier par étape (`etape-X.Y.md`), rédigés par Claude au démarrage.
 
@@ -45,7 +45,7 @@ Syntaxe de référence : [mémo Java pour un développeur PHP](memo-java-pour-ph
 | 1. Java moderne, sans framework | guidée | 2 | terminé |
 | 2. Qualité et CI | guidée | 1,5 | terminé |
 | Bilan 1. Étapes de recette | bilan | 0,5 | terminé |
-| 3. Fondamentaux Spring Boot | semi-guidée | 2 | en cours |
+| 3. Fondamentaux Spring Boot | semi-guidée | 2,5 | en cours |
 | 4. Persistance | semi-guidée | 2,5 | à faire |
 | 5. API REST : lecture | semi-guidée | 2 | à faire |
 | 6. Contrat OpenAPI | semi-guidée | 1 | à faire |
@@ -179,6 +179,12 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
   - Validation : `curl` sur `health` montre l'état de la base de données. Pas encore de `@SpringBootTest` dans le projet : il lui faudrait une base de test, il arrive en 4.1 avec Testcontainers.
 
+- [ ] **3.5 Release GitHub**
+  - Objectif : à chaque release GitHub, un JAR exécutable à la bonne version.
+  - Notions : version Maven pilotée par le tag (`${revision}`), JAR exécutable (`repackage`, vu en 3.1) et `java -jar`, `build-info` et endpoint `info` d'Actuator, workflow déclenché par une release, droits minimaux (`permissions`), `gh release upload`, attestation de provenance (`actions/attest`, l'équivalent d'une signature, sans clé à gérer). Piège : le support Docker Compose n'est pas dans le JAR, il faut lui fournir une base.
+  - Livrable : `.github/workflows/release-api.yml`.
+  - Validation : le JAR téléchargé depuis une release démarre avec PostgreSQL ; `info` affiche la version du tag ; `gh attestation verify` réussit.
+
 ## Chapitre 4 - Persistance
 
 Apport au projet : le schéma versionné, l'entité `Recipe`, le repository et le service de lecture, testés contre un vrai PostgreSQL.
@@ -219,13 +225,13 @@ Apport au projet : `GET /recipes/{id}` et `GET /recipes` (pagination, filtres, r
 
 - [ ] **5.2 Liste paginée et tri**
   - Objectif : `GET /recipes?page=&size=&sort=`.
-  - Notions : `Pageable`, `Page` vs `Slice`, `PagedModel` (sérialisation stable via la propriété `spring.data.web.pageable.serialization-mode=via-dto`), taille maximale (`spring.data.web.pageable.max-page-size`, propriété de Spring Boot : pas de configuration maison), piège : déclarer soi-même `@EnableSpringDataWebSupport` désactive ces propriétés, tri autorisé (liste blanche) ; comparaison avec la pagination d'API Platform.
+  - Notions : `Pageable`, `Page` vs `Slice` (à trancher en début d'étape : le front a seulement besoin de savoir s'il reste une page), `PagedModel` (sérialisation stable via la propriété `spring.data.web.pageable.serialization-mode=via-dto`), taille maximale (`spring.data.web.pageable.max-page-size`, propriété de Spring Boot : pas de configuration maison), piège : déclarer soi-même `@EnableSpringDataWebSupport` désactive ces propriétés, tri autorisé (liste blanche) et stable (départager par l'identifiant, sinon des doublons apparaissent d'une page à l'autre) ; comparaison avec la pagination d'API Platform.
   - Livrable : endpoint paginé.
   - Validation : tests des bornes (taille max, tri inconnu refusé).
 
 - [ ] **5.3 Filtres**
-  - Objectif : filtrer par type, régime, calories min / max (une recette a plusieurs régimes : sens d'un filtre sur plusieurs régimes à fixer en début d'étape).
-  - Notions : binding des paramètres dans un record de critères, validation, `Specification` JPA (`JpaSpecificationExecutor`) composables ; comparaison avec les filtres d'API Platform.
+  - Objectif : filtrer par type, régime, calories min / max, recettes recommandées (une recette a plusieurs régimes : sens d'un filtre sur plusieurs régimes à fixer en début d'étape).
+  - Notions : évolution d'un schéma existant (nouvelle migration pour la recette recommandée, puis entité et DTO de lecture), binding des paramètres dans un record de critères, validation, `Specification` JPA (`JpaSpecificationExecutor`) composables ; comparaison avec les filtres d'API Platform.
   - Livrable : filtres combinables.
   - Validation : tests d'intégration sur un jeu de données.
 
@@ -266,7 +272,7 @@ Apport au projet : création, modification et suppression des recettes, avec val
 - [ ] **7.1 Création**
   - Objectif : `POST /recipes`.
   - Notions : DTO de requête (record) distinct du DTO de réponse, Bean Validation (`@NotBlank`, `@Positive`, `@Size`, `@Valid` imbriqué), réponse `201 Created` + `Location`, erreurs 400 détaillées par champ en `ProblemDetail` (équivalent des violations du Validator Symfony) ; messages d'erreur traduits selon `Accept-Language` (`MessageSource`, `messages_fr.properties`, équivalent du composant Translation de Symfony).
-  - Livrable : création d'une recette complète.
+  - Livrable : création d'une recette complète (dont le champ "recommandée" de la 5.3, ici et en 7.2).
   - Validation : tests des cas valides et invalides.
 
 - [ ] **7.2 Modification et suppression**
@@ -421,3 +427,6 @@ Apport au projet : logs structurés, métriques, image OCI et CI complète.
 | 2026-12-21 | Choix de Vincent : une recette a zéro, un ou plusieurs régimes (valeurs combinables, `Set<Diet>`), ce qui touche la migration (4.1), l'entité (4.2) et le filtre (5.3) ; l'autocomplétion couvre aussi les contenants déjà utilisés (bilan 2). Cahier des charges mis à jour. |
 | 2026-12-23 | Étape 3.4 : PostgreSQL 18 et non 19, pourtant sortie. Le Flyway de Spring Boot 4.2.1 (12.11.0) n'est vérifié que jusqu'à la 18 (avertissement constaté au démarrage avec la 19) ; à revoir quand Spring Boot fournira un Flyway vérifié avec la 19. Image Debian et non Alpine : le tri par défaut d'Alpine ignore les règles de la langue (accents et casse), ce qui fausserait la liste triée de 5.2. |
 | 2026-12-23 | Étape 3.4 : port libre choisi par Docker (pas de conflit entre projets) et pas de volume nommé (base de dev jetable, schéma recréé par Flyway dès 4.1). `spring-boot-starter-jdbc` suffit pour la `DataSource` ; il sera remplacé par `spring-boot-starter-data-jpa` en 4.2. `health` public : état des indicateurs sans détails (`show-components`), à revoir avec la sécurité (chapitre 8). |
+| 2026-12-24 | Un front (web et Android) est développé par Claude dans `front/`, en lecture seule et d'abord sur des données de démonstration, pour voir l'application finale avant la fin du cours. Le cours reste 100 % Java, et le front s'adapte à l'API : il ne fixe ni noms ni formats. Il remplace la décision "front hors périmètre" du 2026-11-16, sauf pour le cours. |
+| 2026-12-24 | Recettes recommandées (choix de Vincent) : champ ajouté en 5.3 par une nouvelle migration, et non dès la 4.1. C'est l'occasion de faire évoluer un schéma existant, ce qu'aucune étape ne montrait. Les favoris restent sur l'appareil : rien côté API. |
+| 2026-12-24 | Étape 3.5 ajoutée (choix de Vincent) : le JAR est attaché à chaque release GitHub, par un workflow séparé de celui de l'APK (un échec de l'un ne bloque pas l'autre). Toujours pas de déploiement ; l'image OCI reste en 10.2. |

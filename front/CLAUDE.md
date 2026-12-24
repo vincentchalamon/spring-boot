@@ -1,0 +1,45 @@
+# Front - instructions Claude
+
+Front web et Android du gestionnaire de recettes. **Claude écrit ce code** : les règles pédagogiques du `CLAUDE.md` racine ne s'y appliquent pas. Périmètre : section "Front" de `docs/cahier-des-charges.md`.
+
+## Principes
+
+- **L'API fait foi.** Les types de `src/api/` suivent les noms et les codes de `src/main/java/.../recipe/`. En cas d'écart, le front s'adapte. Ne jamais demander un changement de l'API ni toucher au code Java.
+- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil.
+- Un seul code pour le web et l'APK. Le natif se limite à ce que le web ne sait pas faire.
+- Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
+
+## Stack
+
+Vite, React, TypeScript strict, React Router (loaders), Tailwind 4, Biome, Vitest, Playwright. npm, Node 26. Toujours la dernière version stable.
+
+## Commandes
+
+Depuis `front/` :
+
+- `npm run dev` : développement.
+- `npm run lint` : Biome, avec corrections.
+- `npm test` : tests unitaires.
+- `npm run build && npm run e2e` : tests de bout en bout, sur le build.
+- `npm run check` : tout, comme la CI.
+
+## Conventions
+
+- Code, identifiants et commits en anglais ; textes affichés et commentaires en français.
+- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/settings/`.
+- Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
+- Tailles de texte en `rem` : l'application doit rester utilisable à 200 %.
+- Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
+- Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes et le format 360 x 640.
+
+## Git
+
+Branches `front/NN-slug` dans un worktree séparé. Une PR par lot, empilées avec `gh stack`. Traiter les commentaires de la revue Claude avant de demander le merge. Vincent merge. Conventional Commits, titre de moins de 60 caractères.
+
+## Revue de code
+
+Revue classique, pas pédagogique : proposer le correctif, suggestions GitHub autorisées.
+
+- Commentaires classés : **bloquant**, **à améliorer**, **remarque**.
+- Vérifier : bugs, accessibilité, thème sombre, petit écran, hors-ligne, tests pertinents, simplicité.
+- Ne pas signaler ce que Biome ou TypeScript détectent déjà.
