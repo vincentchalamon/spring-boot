@@ -22,6 +22,25 @@ test('le nom le plus complet gagne', () => {
   ])
 })
 
+test("à défaut d'être cité en entier, c'est le nom le plus court", () => {
+  const names = ['carottes', 'carottes en sucre']
+  expect(match(names, 'Ajouter les carottes.', 'Décorer avec les carottes en sucre.')).toEqual([
+    ['carottes'],
+    ['carottes en sucre'],
+  ])
+})
+
+test('moule beurré, eau de cuisson, sauce : ce ne sont pas des ingrédients', () => {
+  const names = ['beurre', 'farine de blé', 'eau', 'sauce soja']
+  const texts = ['Verser dans le moule beurré et fariné.', "Blanchir à l'eau bouillante.", 'Verser la sauce.']
+  expect(match(names, ...texts)).toEqual([[], [], []])
+  expect(match(names, "Mélanger l'eau et la sauce soja.")).toEqual([['eau', 'sauce soja']])
+})
+
+test('les petits mots ne comptent pas', () => {
+  expect(match(['yaourt à la grecque'], 'Préchauffer le four à 180 °C.')).toEqual([[]])
+})
+
 test('même nom : la précision citée départage', () => {
   const ingredients = [
     { name: 'beurre', precision: 'pour la pâte' },

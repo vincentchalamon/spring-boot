@@ -17,7 +17,7 @@ test('le défilement charge toutes les recettes, sans doublon', async ({ page })
   await scrollToEnd(page)
   const titles = await cards(page).allTextContents()
   expect(new Set(titles).size).toBe(titles.length)
-  expect(titles).toHaveLength(readdirSync('recipes').filter((file) => file.endsWith('.json')).length)
+  expect(titles).toHaveLength(readdirSync('e2e/recipes').filter((file) => file.endsWith('.json')).length)
 })
 
 test("la recherche filtre pendant la frappe et se garde dans l'adresse", async ({ page }) => {

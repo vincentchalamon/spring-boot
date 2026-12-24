@@ -23,6 +23,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
+- Les tests n'utilisent pas ces recettes, mais celles de `e2e/recipes/` : modifier une vraie recette ne casse aucun test, sauf si elle ne respecte pas ces règles.
 - Photo : CC0, domaine public, CC BY ou CC BY-SA, créditée dans `photo`. Ni NC, ni ND.
 
 ## Commandes
@@ -32,7 +33,7 @@ Depuis `front/` :
 - `npm run dev` : aperçu dans un navigateur.
 - `npm run lint` : Biome, avec corrections.
 - `npm test` : tests unitaires.
-- `npm run build && npm run e2e` : tests de bout en bout, sur le build.
+- `npm run e2e` : tests de bout en bout, sur un build à part.
 - `npm run check` : tout, comme la CI (sauf l'APK).
 - `npm run android` : installe la version de développement ("Quinoa dev") sur le téléphone branché.
 - `npx cap sync android && (cd android && ./gradlew assembleRelease)` : APK de release, non signé.
