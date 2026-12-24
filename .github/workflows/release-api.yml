@@ -40,7 +40,32 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: apk-unsigned
+          name: jar
           path: target/obi-wan-quinoa-api-${{ steps.version.outputs.version }}.jar
           if-no-files-found: error
           retention-days: 1
+
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      JAR: obi-wan-quinoa-api-${{ needs.build.outputs.version }}.jar
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: jar
+
+      - uses: actions/attest@v4
+        with:
+          subject-path: "$JAR"
+
+      - name: Ajouter à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --clobber
