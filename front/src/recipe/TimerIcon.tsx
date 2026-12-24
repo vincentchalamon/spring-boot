@@ -1,4 +1,4 @@
-export function TimerIcon() {
+export function TimerIcon({ className = 'size-5.5' }) {
   return (
     <svg
       aria-hidden="true"
@@ -8,7 +8,7 @@ export function TimerIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-5.5 shrink-0"
+      className={`shrink-0 ${className}`}
     >
       <circle cx="12" cy="14" r="7.5" />
       <path d="M12 14V10M9.5 2.8h5M12 2.8v3.7" />

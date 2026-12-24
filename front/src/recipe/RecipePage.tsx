@@ -5,16 +5,20 @@ import {
   type ShouldRevalidateFunctionArgs,
   useLoaderData,
   useLocation,
-  useNavigate,
   useSearchParams,
 } from 'react-router'
 import { getRecipe } from '../api/recipes'
 import type { Ingredient, Recipe, Step } from '../api/types'
+import { BackLink } from '../app/BackLink'
+import { PageTitle } from '../app/PageTitle'
+import { formatClock } from '../cooking/formatClock'
+import { cooking, launchTimer, useStepTimer } from '../cooking/state'
 import { settings } from '../settings/settings'
 import { formatDuration, parseDuration } from './duration'
 import { describeDiets, TYPE_LABELS } from './labels'
 import { formatQuantity, formatTemperature, scale } from './quantity'
 import { RecipePhoto } from './RecipePhoto'
+import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
 
 export async function recipeLoader({ params }: LoaderFunctionArgs) {
@@ -28,8 +32,6 @@ export function recipeShouldRevalidate({ currentUrl, nextUrl }: ShouldRevalidate
   return currentUrl.pathname !== nextUrl.pathname
 }
 
-const MAX_SERVINGS = 50
-
 export function RecipePage() {
   const recipe = useLoaderData<typeof recipeLoader>()
   const { units } = settings.use()
@@ -37,14 +39,14 @@ export function RecipePage() {
 
   return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
-      <title>{`${title} - Obi-Wan Quinoa`}</title>
+      <PageTitle>{title}</PageTitle>
       <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150">
         <RecipePhoto recipe={recipe} />
         {/* Dans l'APK, la photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
         <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60" />
       </div>
       <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10">
-        <BackLink />
+        <BackLink to="/">Toutes les recettes</BackLink>
         <div className="flex flex-col gap-4.5">
           <p className="font-semibold text-lg text-sun">
             {[TYPE_LABELS[type], ...describeDiets(diets)].join(', ')}
@@ -65,6 +67,7 @@ export function RecipePage() {
               .join('. ')}
             .
           </p>
+          <CookLink recipe={recipe} />
         </div>
       </header>
       <Ingredients recipe={recipe} />
@@ -75,7 +78,7 @@ export function RecipePage() {
         <ol className="flex flex-col gap-6 text-lg">
           {steps.map((step, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: les étapes n'ont pas d'identifiant et ne changent pas d'ordre
-            <StepRow key={index} step={step} number={index + 1} />
+            <StepRow key={index} recipe={recipe} step={step} index={index} />
           ))}
         </ol>
       </section>
@@ -83,33 +86,28 @@ export function RecipePage() {
   )
 }
 
-/** Depuis la liste, revenir en arrière : filtres et position sont retrouvés. */
-function BackLink() {
-  const { state } = useLocation()
-  const navigate = useNavigate()
+function CookLink({ recipe }: { recipe: Recipe }) {
+  const { search } = useLocation()
+  const session = cooking.use().sessions[recipe.id]
 
   return (
     <Link
-      to="/"
-      onClick={(event) => {
-        if (!state?.fromList) return
-        event.preventDefault()
-        navigate(-1)
-      }}
-      className="flex min-h-11 items-center self-start font-semibold hover:underline"
+      to={{ pathname: `/recipes/${recipe.id}/cook`, search }}
+      state={{ fromParent: true }}
+      className="flex min-h-13 items-center self-start rounded-full bg-sun px-6.5 py-2 font-bold text-[1.0625rem] text-ink"
     >
-      <span aria-hidden="true">←&nbsp;</span>Toutes les recettes
+      {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
     </Link>
   )
 }
 
 function Ingredients({ recipe }: { recipe: Recipe }) {
   const { state } = useLocation()
-  const [params, setParams] = useSearchParams()
-  const servings = parseServings(params.get('servings')) ?? recipe.servings
+  const [, setParams] = useSearchParams()
+  const { servings, initial } = useServings(recipe)
 
   function change(next: number) {
-    setParams(next === recipe.servings ? {} : { servings: String(next) }, {
+    setParams(next === initial ? {} : { servings: String(next) }, {
       replace: true,
       preventScrollReset: true,
       state,
@@ -135,9 +133,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
         >
           −
         </ServingsButton>
-        <output className="font-bold text-lg">
-          {servings} {servings > 1 ? 'portions' : 'portion'}
-        </output>
+        <output className="font-bold text-lg">{formatServings(servings)}</output>
         <ServingsButton
           label="Une portion de plus"
           disabled={servings >= MAX_SERVINGS}
@@ -159,17 +155,11 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
       </ul>
       {servings !== recipe.servings && (
         <p className="text-[0.9375rem]">
-          Recette prévue pour {recipe.servings} {recipe.servings > 1 ? 'portions' : 'portion'} : les durées et
-          le contenant ne changent pas.
+          Recette prévue pour {formatServings(recipe.servings)} : les durées et le contenant ne changent pas.
         </p>
       )}
     </section>
   )
-}
-
-function parseServings(value: string | null): number | undefined {
-  const servings = Number(value)
-  return Number.isInteger(servings) && servings >= 1 && servings <= MAX_SERVINGS ? servings : undefined
 }
 
 type ServingsButtonProps = { label: string; disabled: boolean; onClick: () => void; children: string }
@@ -210,19 +200,38 @@ function IngredientRow({
   )
 }
 
-function StepRow({ step: { text, duration }, number }: { step: Step; number: number }) {
+type StepRowProps = { recipe: Recipe; step: Step; index: number }
+
+function StepRow({ recipe, step: { text, duration }, index }: StepRowProps) {
   return (
     <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
       <span aria-hidden="true" className="font-extrabold font-title text-3xl text-accent leading-7">
-        {number}
+        {index + 1}
       </span>
       <p>{text}</p>
       {duration && (
-        <span className="col-start-2 flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full bg-tint pr-4 pl-3.5 font-bold text-accent text-base md:col-start-3 md:-my-2">
-          <TimerIcon />
-          {formatDuration(parseDuration(duration))}
-        </span>
+        <StepTimer recipe={recipe} step={index} duration={formatDuration(parseDuration(duration))} />
       )}
     </li>
+  )
+}
+
+type StepTimerProps = { recipe: Recipe; step: number; duration: string }
+
+function StepTimer({ recipe, step, duration }: StepTimerProps) {
+  const running = useStepTimer(recipe.id, step)
+  const { servings } = useServings(recipe)
+
+  return (
+    <button
+      type="button"
+      aria-label={running ? undefined : `Lancer un minuteur de ${duration}`}
+      aria-disabled={!!running}
+      onClick={running ? undefined : () => launchTimer(recipe, step, servings)}
+      className="col-start-2 flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full bg-tint pr-4 pl-3.5 font-bold text-accent text-base tabular-nums md:col-start-3 md:-my-2"
+    >
+      <TimerIcon />
+      {running ? formatClock(running.left) : duration}
+    </button>
   )
 }

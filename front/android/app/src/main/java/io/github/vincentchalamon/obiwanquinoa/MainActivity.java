@@ -8,7 +8,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(TimersPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        TimerReceiver.createChannel(this);
     }
 }
