@@ -6,12 +6,21 @@ Claude complète ce journal en fin de session. L'entrée la plus récente est en
 
 ## Reprise
 
-- **Étape en cours** : 3.4 (Docker Compose et Actuator), rédigée. Retour dans le projet : une branche et une PR.
-- **Prochaine action** : lire la théorie A de [l'étape 3.4](chapitre-03/etape-3.4.md) en exécutant l'exemple dans `sandbox/3.4/shop`, puis la pratique A sur la branche `ch03/04-docker-compose`.
+- **Étape en cours** : 3.5 (Release GitHub), à rédiger.
+- **Prochaine action** : Claude rédige l'étape 3.5, puis Vincent lit la théorie et crée sa branche.
 - **À faire** : recaler les durées des chapitres suivants (reporté depuis la fin du chapitre 2).
 - **Questions en attente** : traduction du contenu des recettes (plusieurs langues par recette), à décider en fin de projet.
 
 ---
+
+## 2026-12-24 - Étape 3.4 validée
+
+- **Fait** : théorie A et B, pratique A et B. `compose.yaml` (PostgreSQL 18, port libre, sans volume) ; `spring-boot-starter-jdbc`, `spring-boot-docker-compose` et driver PostgreSQL ; premier `application.yaml` (nom, `show-components`, exposition de `health` et `info`) ; goal `build-info` sans date ; section "Démarrer en local" du `README.md`. PR #62. Vérifié en local : 74 tests verts, `health` à `UP` avec `db`, `env`, `beans` et `metrics` en 404. Sessions du 2026-12-23 et du 2026-12-24.
+- **Initiatives** : question sur le lien entre `spring-boot-docker-compose` et la `DataSource`, avec reformulation presque juste ; essai de `<goal time="off">` (date du jour observée par Vincent, non reproduite : 1980 en ligne de commande ; hypothèse non vérifiée : VSCode).
+- **Corrigé en revue** : `POSTGRES_ROOT_PASSWORD`, qui n'existe pas dans l'image (reprise de MariaDB) ; `spring-boot-starter-jdbc-test` inutilisé ; titre de PR trop long ; lien du JDK vers OpenJDK au lieu de SDKMAN ; "Pourquoi" sans la base de données, puis PostgreSQL 18 et 19 inversés.
+- **Appris** : `JdbcConnectionDetails` (informations de connexion) et `DataSource` (connexions) sont deux beans ; il vient du conteneur avec Compose, sinon de `spring.datasource.*` (`@ConditionalOnMissingBean`) ; le pool s'ouvre à la première utilisation ; Spring Boot n'arrête que les conteneurs qu'il a démarrés ; `503` pour la supervision ; `liveness` ne doit pas dépendre de la base.
+- **Flou** : pourquoi le build passe sans base (aucun test ne démarre Spring : à redemander en 4.1) ; `java -jar` sans Compose : raison donnée, mécanisme oublié (module exclu du JAR) ; indicateur de `health` et endpoint d'Actuator confondus. Rappel : moment de l'erreur en Symfony (compilation du conteneur) et rôle de `spring-boot-dependencies` (versions seulement), toujours flous.
+- **À consolider** : "Pourquoi" d'une PR avec les choix non évidents (déjà noté aux étapes 2.3, 2.4 et 3.1).
 
 ## 2026-12-23 - Étape 3.3 validée
 

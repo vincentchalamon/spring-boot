@@ -11,17 +11,17 @@
 
 Avancement :
 
-- [ ] Théorie A : exemple 1
-- [ ] A1. Créer la branche
-- [ ] A2. Décrire la base
-- [ ] A3. Brancher l'application
-- [ ] A4. Démarrer sans Compose
-- [ ] Théorie B : exemple 2
-- [ ] B1. L'état de la base dans `health`
-- [ ] B2. Couper la base
-- [ ] B3. La version de l'API dans `info`
-- [ ] B4. Ouvrir la PR
-- [ ] Validation en session
+- [x] Théorie A : exemple 1
+- [x] A1. Créer la branche
+- [x] A2. Décrire la base
+- [x] A3. Brancher l'application
+- [x] A4. Démarrer sans Compose
+- [x] Théorie B : exemple 2
+- [x] B1. L'état de la base dans `health`
+- [x] B2. Couper la base
+- [x] B3. La version de l'API dans `info`
+- [x] B4. Ouvrir la PR
+- [x] Validation en session
 
 Phase semi-guidée : l'exemple porte sur `shop` avec MariaDB ; la pratique porte sur le projet avec PostgreSQL. Aucune classe Java à écrire : uniquement du `pom.xml` et du YAML.
 
@@ -600,11 +600,11 @@ gh pr create
 
 ## Validation
 
-- [ ] Sans conteneur démarré, `./mvnw -ntp spring-boot:run` démarre PostgreSQL et l'API ; Ctrl+C arrête les deux.
-- [ ] `curl` sur `health` montre l'état de la base, sans aucun détail (ni type de base, ni chemin).
-- [ ] `info` donne la version de l'API, sans date fausse ; aucun autre endpoint n'est exposé.
-- [ ] `application.yaml` ne contient aucune propriété `spring.datasource.*`.
-- [ ] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
+- [x] Sans conteneur démarré, `./mvnw -ntp spring-boot:run` démarre PostgreSQL et l'API ; Ctrl+C arrête les deux.
+- [x] `curl` sur `health` montre l'état de la base, sans aucun détail (ni type de base, ni chemin).
+- [x] `info` donne la version de l'API, sans date fausse ; aucun autre endpoint n'est exposé.
+- [x] `application.yaml` ne contient aucune propriété `spring.datasource.*`.
+- [x] `./mvnw -ntp clean verify` passe en local et en CI, seuils inchangés.
 
 Questions "expliquez" :
 
