@@ -6,6 +6,7 @@ test.use({ serviceWorkers: 'allow' })
 const RECIPE = '/recipes/pancakes-aux-noix'
 const add = (page: Page) => page.getByRole('button', { name: 'Ajouter Pancakes aux noix aux favoris' })
 const remove = (page: Page) => page.getByRole('button', { name: 'Retirer Pancakes aux noix des favoris' })
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const isLoaded = (image: Element) => (image as HTMLImageElement).naturalWidth > 0
 
 /** Titre et présence de la photo de chaque favori réellement écrit : l'étoile, elle, s'allume avant. */
@@ -86,6 +87,31 @@ test('la liste demande une connexion, et se recharge à son retour', async ({ pa
   await expect(page.getByRole('link', { name: 'Voir les favoris' })).toBeVisible()
   await page.context().setOffline(false)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('On cuisine quoi ?')
+})
+
+test('une requête échoue sans que le navigateur se dise hors-ligne', async ({ page }) => {
+  const title = page.getByRole('heading', { level: 1 })
+  await page.goto('/settings')
+  await page.route('**/demo/recipes.json', (route) => route.abort())
+  await page.goto('/')
+  await expect(title).toHaveText('Oups')
+  await button(page, 'Réessayer').click()
+  await expect(title).toHaveText('Oups')
+  await page.unroute('**/demo/recipes.json')
+  await button(page, 'Réessayer').click()
+  await expect(title).toHaveText('On cuisine quoi ?')
+})
+
+test('après une erreur, la page se recharge au retour du réseau', async ({ page }) => {
+  const title = page.getByRole('heading', { level: 1 })
+  await page.route('**/demo/recipes.json', (route) => route.abort())
+  await page.goto('/')
+  await expect(title).toHaveText('Oups')
+  await page.context().setOffline(true)
+  await expect(title).toHaveText('Hors-ligne')
+  await page.unroute('**/demo/recipes.json')
+  await page.context().setOffline(false)
+  await expect(title).toHaveText('On cuisine quoi ?')
 })
 
 test('la copie suit les changements de la recette', async ({ page }) => {
