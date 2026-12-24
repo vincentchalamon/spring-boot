@@ -31,6 +31,7 @@ Depuis `front/` :
 - Tout ce qui est propre à l'APK passe par `src/app/native.ts` et `src/cooking/notifications.ts`.
 - Dans l'APK, la sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
+- Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
 - L'APK d'usage vient toujours des releases GitHub (`release-front.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris.
 - Claude ne manipule jamais la clé ni son mot de passe : ils sont dans l'environnement GitHub `release`.
 

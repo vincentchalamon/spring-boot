@@ -42,13 +42,11 @@ export async function setUpNotifications(openStep: (recipeId: string, step: numb
   cooking.subscribe(() => {
     const { timers } = cooking.get()
     const obsolete = previous.filter((timer) => !timers.some((other) => isSame(timer, other)))
-    const started = timers.filter(
-      (timer) => timer.pausedAt === undefined && !previous.some((other) => isSame(timer, other)),
-    )
+    const started = timers.filter((timer) => !previous.some((other) => isSame(timer, other)))
     previous = timers
     queue = queue.then(async () => {
       for (const { id } of obsolete) await Timers.cancel({ id })
-      if (started.length > 0) await schedule(started)
+      await schedule(started)
     })
   })
 
@@ -56,6 +54,8 @@ export async function setUpNotifications(openStep: (recipeId: string, step: numb
 
   const { notifications } = await Timers.checkPermissions()
   if (notifications !== 'prompt') setPermission(notifications === 'granted' ? 'granted' : 'denied')
+  // Android oublie les alarmes quand le téléphone redémarre : on les reprogramme à l'ouverture.
+  if (notifications === 'granted') queue = queue.then(() => schedule(cooking.get().timers))
 }
 
 function isSame(a: Timer, b: Timer): boolean {
@@ -69,10 +69,12 @@ function setPermission(value: typeof permission) {
 
 /** L'autorisation est demandée au premier minuteur, pas à l'ouverture. */
 async function schedule(timers: Timer[]) {
+  const running = timers.filter(({ endsAt, pausedAt }) => pausedAt === undefined && endsAt > Date.now())
+  if (running.length === 0) return
   const { notifications } = await Timers.requestPermissions()
   setPermission(notifications === 'granted' ? 'granted' : 'denied')
   if (notifications !== 'granted') return
-  for (const { id, recipeId, recipeTitle, step, text, endsAt } of timers) {
+  for (const { id, recipeId, recipeTitle, step, text, endsAt } of running) {
     await Timers.schedule({
       id,
       at: endsAt,
