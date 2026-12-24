@@ -35,6 +35,11 @@ Depuis `front/` :
 - L'APK d'usage vient toujours des releases GitHub (`release-front.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris.
 - Claude ne manipule jamais la clé ni son mot de passe : ils sont dans l'environnement GitHub `release`.
 
+## Hors-ligne
+
+- Favoris : recette et photo dans IndexedDB (`src/favorites/favorites.ts`). Ils s'ouvrent sans connexion, dans le navigateur et dans l'APK.
+- Navigateur : `src/sw.js` garde l'application, pas les données. Une nouvelle version attend la fermeture des onglets, pour ne jamais recharger la page au milieu d'une recette. Pas de `vite-plugin-pwa` : 270 dépendances pour 40 lignes.
+
 ## Conventions
 
 - Code, identifiants et commits en anglais ; textes affichés et commentaires en français.

@@ -1,6 +1,6 @@
 import { type PermissionState, type PluginListenerHandle, registerPlugin } from '@capacitor/core'
-import { useSyncExternalStore } from 'react'
 import { isNative } from '../app/native'
+import { createValue } from '../app/store'
 import type { Timer } from './cooking'
 import { cooking } from './state'
 
@@ -16,21 +16,7 @@ const Timers = registerPlugin<{
   addListener(event: 'open', listener: (step: Step) => void): Promise<PluginListenerHandle>
 }>('Timers')
 
-let permission: 'unknown' | 'granted' | 'denied' = 'unknown'
-const listeners = new Set<() => void>()
-
-/** Vrai si Android sonne à la place de la page. */
-export const notifiesTimers = () => permission === 'granted'
-
-export function useNotificationsDenied(): boolean {
-  return useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
-    () => permission === 'denied',
-  )
-}
+export const permission = createValue<'unknown' | 'granted' | 'denied'>('unknown')
 
 /** Programme une notification par minuteur. Elle suit ses changements : pause, +1 min, arrêt. */
 export function setUpNotifications(openStep: (recipeId: string, step: number) => void) {
@@ -72,8 +58,8 @@ async function checkPermission() {
  * Vrai aussi à l'ouverture : Android oublie les alarmes quand le téléphone redémarre.
  */
 async function followPermission(notifications: PermissionState) {
-  const isNew = notifications === 'granted' && permission !== 'granted'
-  setPermission(notifications === 'granted' ? 'granted' : 'denied')
+  const isNew = notifications === 'granted' && permission.get() !== 'granted'
+  permission.set(notifications === 'granted' ? 'granted' : 'denied')
   if (isNew) await program(cooking.get().timers)
 }
 
@@ -83,11 +69,6 @@ function isSame(a: Timer, b: Timer): boolean {
 
 function isRunning({ endsAt, pausedAt }: Timer): boolean {
   return pausedAt === undefined && endsAt > Date.now()
-}
-
-function setPermission(value: typeof permission) {
-  permission = value
-  for (const listener of listeners) listener()
 }
 
 /** L'autorisation est demandée au premier minuteur, pas à l'ouverture. */

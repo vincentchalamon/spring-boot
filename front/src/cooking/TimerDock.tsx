@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { addMinute, type Cooking, isEnding, removeTimer, secondsLeft, type Timer } from './cooking'
 import { formatClock } from './formatClock'
-import { useNotificationsDenied } from './notifications'
+import { permission } from './notifications'
 import { openStep } from './openStep'
 import { cook, useTimers } from './state'
 
@@ -16,7 +16,7 @@ type Props = {
 /** Minuteurs terminés, puis en cours, le plus proche de la fin en premier. */
 export function TimerDock({ recipeId, step }: Props) {
   const { timers, now } = useTimers()
-  const denied = useNotificationsDenied()
+  const denied = permission.use() === 'denied'
   const navigate = useNavigate()
   const location = useLocation()
   const open = (timer: Timer) => openStep(navigate, location, timer.recipeId, timer.step)

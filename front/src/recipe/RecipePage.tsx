@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   data,
   Link,
@@ -10,9 +11,21 @@ import {
 import { getRecipe } from '../api/recipes'
 import type { Ingredient, Recipe, Step } from '../api/types'
 import { BackLink } from '../app/BackLink'
+import { IconButton } from '../app/IconButton'
+import { isNative } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { formatClock } from '../cooking/formatClock'
 import { cooking, launchTimer, useStepTimer } from '../cooking/state'
+import { FavoriteButton } from '../favorites/FavoriteButton'
+import {
+  favoritesReady,
+  findFavorite,
+  putFavorite,
+  refreshFavorite,
+  removeFavorite,
+  saveFavorite,
+  toRecipe,
+} from '../favorites/favorites'
 import { settings } from '../settings/settings'
 import { formatDuration, parseDuration } from './duration'
 import { describeDiets, TYPE_LABELS } from './labels'
@@ -21,10 +34,20 @@ import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
 
-export async function recipeLoader({ params }: LoaderFunctionArgs) {
-  const recipe = await getRecipe(params.id ?? '')
-  if (!recipe) throw data(null, { status: 404 })
-  return recipe
+/** Un favori s'ouvre sans connexion, et même si la recette n'existe plus. */
+export async function recipeLoader({ params: { id = '' } }: LoaderFunctionArgs): Promise<Recipe> {
+  await favoritesReady
+  const favorite = findFavorite(id)
+  const recipe = await getRecipe(id).catch((error) => {
+    if (!favorite) throw error
+  })
+  if (recipe) {
+    // Sans conséquence si la copie n'est pas mise à jour : elle le sera à la prochaine visite.
+    refreshFavorite(recipe).catch(() => {})
+    return recipe
+  }
+  if (favorite) return toRecipe(favorite)
+  throw data(null, { status: 404 })
 }
 
 /** Changer le nombre de portions ne recharge pas la recette. */
@@ -34,19 +57,26 @@ export function recipeShouldRevalidate({ currentUrl, nextUrl }: ShouldRevalidate
 
 export function RecipePage() {
   const recipe = useLoaderData<typeof recipeLoader>()
+  const { state } = useLocation()
   const { units } = settings.use()
   const { title, type, diets, calories, cookware, ovenTemperature, steps } = recipe
 
   return (
-    <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
+    <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)] print:grid print:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:gap-x-8">
       <PageTitle>{title}</PageTitle>
-      <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150">
+      <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150 print:h-auto print:min-h-60">
         <RecipePhoto recipe={recipe} />
         {/* Dans l'APK, la photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
         <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60" />
       </div>
-      <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10">
-        <BackLink to="/">Toutes les recettes</BackLink>
+      <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10 print:px-0">
+        <div className="print:hidden">
+          {state?.fromFavorites ? (
+            <BackLink to="/favorites">Favoris</BackLink>
+          ) : (
+            <BackLink to="/">Toutes les recettes</BackLink>
+          )}
+        </div>
         <div className="flex flex-col gap-4.5">
           <p className="font-semibold text-lg text-sun">
             {[TYPE_LABELS[type], ...describeDiets(diets)].join(', ')}
@@ -67,11 +97,22 @@ export function RecipePage() {
               .join('. ')}
             .
           </p>
-          <CookLink recipe={recipe} />
+          <div className="flex flex-wrap items-center gap-3 print:hidden">
+            <CookLink recipe={recipe} />
+            <RecipeFavorite key={recipe.id} recipe={recipe} />
+            {/* La WebView d'Android ne sait pas imprimer. */}
+            {!isNative && (
+              <IconButton
+                label="Imprimer"
+                path="M7.5 9V3.5h9V9M7.5 17H4.5V9h15v8h-3M7.5 14h9v6.5h-9z"
+                onClick={() => window.print()}
+              />
+            )}
+          </div>
         </div>
       </header>
       <Ingredients recipe={recipe} />
-      <section aria-labelledby="steps" className="flex flex-col gap-6 px-4 py-9 md:px-16 lg:py-11">
+      <section aria-labelledby="steps" className="flex flex-col gap-6 px-4 py-9 md:px-16 lg:py-11 print:px-0">
         <h2 id="steps" className="font-extrabold font-title text-[2.125rem] leading-none">
           Préparation
         </h2>
@@ -83,6 +124,21 @@ export function RecipePage() {
         </ol>
       </section>
     </main>
+  )
+}
+
+function RecipeFavorite({ recipe }: { recipe: Recipe }) {
+  const { id, title } = recipe
+  // Copie déjà enregistrée à l'ouverture de la page : retirée par erreur, elle est remise telle quelle.
+  const [saved] = useState(() => findFavorite(id))
+
+  return (
+    <FavoriteButton
+      id={id}
+      title={title}
+      onAdd={() => (saved ? putFavorite(saved) : saveFavorite(recipe))}
+      onRemove={() => removeFavorite(id)}
+    />
   )
 }
 
@@ -117,7 +173,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
   return (
     <section
       aria-labelledby="ingredients"
-      className="flex flex-col gap-5 bg-panel px-4 py-9 md:px-16 lg:px-12 lg:py-11"
+      className="flex flex-col gap-5 bg-panel px-4 py-9 md:px-16 lg:px-12 lg:py-11 print:px-0"
     >
       <h2
         id="ingredients"
@@ -171,7 +227,7 @@ function ServingsButton({ label, disabled, onClick, children }: ServingsButtonPr
       aria-label={label}
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className="flex size-11 items-center justify-center rounded-full bg-panel-title font-semibold text-[1.375rem] text-panel leading-none aria-disabled:opacity-40"
+      className="flex size-11 items-center justify-center rounded-full bg-panel-title font-semibold text-[1.375rem] text-panel leading-none aria-disabled:opacity-40 print:hidden"
     >
       {children}
     </button>

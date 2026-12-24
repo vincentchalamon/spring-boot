@@ -1,9 +1,28 @@
 import { useSyncExternalStore } from 'react'
 
-/** Valeur gardée sur l'appareil (`localStorage`), partagée entre les écrans et les onglets. */
-export function createStore<T extends object>(key: string, initial: T) {
+/** Valeur partagée entre les écrans. */
+export function createValue<T>(initial: T) {
   const listeners = new Set<() => void>()
-  let value = read()
+  let value = initial
+
+  const get = () => value
+
+  function set(next: T) {
+    value = next
+    for (const listener of listeners) listener()
+  }
+
+  function subscribe(listener: () => void) {
+    listeners.add(listener)
+    return () => listeners.delete(listener)
+  }
+
+  return { get, set, subscribe, use: () => useSyncExternalStore(subscribe, get) }
+}
+
+/** Valeur gardée sur l'appareil (`localStorage`), partagée aussi entre les onglets. */
+export function createStore<T extends object>(key: string, initial: T) {
+  const value = createValue(read())
   let saved = true
 
   function read(): T {
@@ -14,26 +33,17 @@ export function createStore<T extends object>(key: string, initial: T) {
     }
   }
 
-  function subscribe(listener: () => void) {
-    listeners.add(listener)
-    return () => listeners.delete(listener)
-  }
-
-  function get() {
-    return value
-  }
-
   /** Part de la valeur enregistrée : un autre onglet a pu la changer pendant que cette page dormait. */
   function update(change: (current: T) => T) {
-    value = change(saved ? read() : value)
+    const next = change(saved ? read() : value.get())
     try {
-      localStorage.setItem(key, JSON.stringify(value))
+      localStorage.setItem(key, JSON.stringify(next))
       saved = true
     } catch {
       // Stockage plein ou interdit : la valeur reste valable jusqu'à la fermeture.
       saved = false
     }
-    for (const listener of listeners) listener()
+    value.set(next)
   }
 
   function set(changes: Partial<T>) {
@@ -41,10 +51,8 @@ export function createStore<T extends object>(key: string, initial: T) {
   }
 
   window.addEventListener('storage', (event) => {
-    if (event.key !== key && event.key !== null) return
-    value = read()
-    for (const listener of listeners) listener()
+    if (event.key === key || event.key === null) value.set(read())
   })
 
-  return { get, set, update, subscribe, use: () => useSyncExternalStore(subscribe, get) }
+  return { ...value, set, update }
 }
