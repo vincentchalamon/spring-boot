@@ -129,7 +129,8 @@ function Cook({ recipe }: { recipe: Recipe }) {
               <span className="sr-only">Étape {step + 1} : </span>
               {steps[step]?.text}
             </h1>
-            <StepTimer recipe={recipe} step={step} servings={servings} />
+            {/* Une autre étape oublie le minuteur arrêté. */}
+            <StepTimer key={step} recipe={recipe} step={step} servings={servings} />
             <Quantities
               label="Quantités de cette étape"
               ingredients={(stepIngredients[step] ?? []).filter(({ ingredient }) => ingredient.quantity)}
@@ -306,8 +307,11 @@ function StepTimer({ recipe, step, servings }: { recipe: Recipe; step: number; s
           <TimerIcon className="size-7.5" />
           {label}
         </button>
-        {stopped?.step === step && (
-          <p className="flex items-center justify-center gap-2 text-[1.0625rem] text-brand-muted">
+        {stopped && (
+          <p
+            role="status"
+            className="flex items-center justify-center gap-2 text-[1.0625rem] text-brand-muted"
+          >
             Minuteur arrêté.
             <button
               type="button"

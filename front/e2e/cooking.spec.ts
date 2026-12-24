@@ -119,7 +119,9 @@ test("arrêter un minuteur, puis annuler l'arrêt", async ({ page }) => {
 
   await button(page, 'Arrêter le minuteur').click()
   await button(page, 'Suivante').click()
-  await expect(button(page, 'Annuler')).toBeHidden()
+  await button(page, 'Précédente').click()
+  await expect(button(page, 'Lancer un minuteur de 15 min')).toBeVisible()
+  await expect(button(page, "Annuler l'arrêt du minuteur")).toBeHidden()
   await page.clock.fastForward('15:00')
   await expect(page.getByRole('alert')).toBeHidden()
 })
