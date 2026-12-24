@@ -11,17 +11,17 @@
 
 Avancement :
 
-- [ ] Théorie A : exemple 1
-- [ ] A1. Créer la branche
-- [ ] A2. Rendre la version pilotable
-- [ ] A3. Lancer le JAR versionné
-- [ ] Théorie B : exemple 2 et lecture de `release-front.yml`
-- [ ] B1. Construire le JAR
-- [ ] B2. Attester et publier
-- [ ] B3. Ouvrir la PR
-- [ ] B4. Publier une release
-- [ ] B5. Vérifier comme un utilisateur
-- [ ] Validation en session
+- [x] Théorie A : exemple 1
+- [x] A1. Créer la branche
+- [x] A2. Rendre la version pilotable
+- [x] A3. Lancer le JAR versionné
+- [x] Théorie B : exemple 2 et lecture de `release-front.yml`
+- [x] B1. Construire le JAR
+- [x] B2. Attester et publier
+- [x] B3. Ouvrir la PR
+- [x] B4. Publier une release
+- [x] B5. Vérifier comme un utilisateur
+- [x] Validation en session
 
 Phase semi-guidée : aucune classe Java à écrire, uniquement du `pom.xml` et du YAML.
 
@@ -399,11 +399,11 @@ Lancez ensuite ce JAR avec PostgreSQL, comme en A3, et appelez `info`.
 
 ## Validation
 
-- [ ] Sans option, le build produit `0.0.0-SNAPSHOT` ; avec `-Drevision=X.Y.Z`, la version demandée.
-- [ ] La release `v0.2.0` contient le JAR, ajouté par `release-api.yml`.
-- [ ] Le JAR téléchargé démarre avec PostgreSQL, et `info` affiche la version du tag.
-- [ ] `gh attestation verify` réussit sur le JAR téléchargé.
-- [ ] Le job qui lance Maven n'a que `contents: read`.
+- [x] Sans option, le build produit `0.0.0-SNAPSHOT` ; avec `-Drevision=X.Y.Z`, la version demandée.
+- [x] La release `v0.2.0` contient le JAR, ajouté par `release-api.yml`.
+- [x] Le JAR téléchargé démarre avec PostgreSQL, et `info` affiche la version du tag.
+- [x] `gh attestation verify` réussit sur le JAR téléchargé.
+- [x] Le job qui lance Maven n'a que `contents: read`.
 
 Questions "expliquez" :
 

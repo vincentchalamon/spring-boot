@@ -179,7 +179,7 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
   - Validation : `curl` sur `health` montre l'état de la base de données. Pas encore de `@SpringBootTest` dans le projet : il lui faudrait une base de test, il arrive en 4.1 avec Testcontainers.
 
-- [ ] **3.5 Release GitHub**
+- [x] **3.5 Release GitHub**
   - Objectif : à chaque release GitHub, un JAR exécutable à la bonne version.
   - Notions : version Maven pilotée par le tag (`${revision}`), JAR exécutable (`repackage`, vu en 3.1) et `java -jar`, `build-info` et endpoint `info` d'Actuator, workflow déclenché par une release, droits minimaux (`permissions`), `gh release upload`, attestation de provenance (`actions/attest`, l'équivalent d'une signature, sans clé à gérer). Piège : le support Docker Compose n'est pas dans le JAR, il faut lui fournir une base.
   - Livrable : `.github/workflows/release-api.yml`.
