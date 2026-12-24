@@ -23,6 +23,16 @@ Lancer la commande suivante pour démarrer l'application en local :
 
 > Notes : l'application va automatiquement démarrer un conteneur Docker PostgreSQL.
 
+### Installer le jar
+
+Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un jar vérifié, `obi-wan-quinoa-api-X.Y.Z.jar`. Le télécharger et le téléverser sur le serveur d'API, et le démarrer comme suit :
+
+```shell
+java -jar target/obi-wan-quinoa-api-X.Y.Z.jar --spring.datasource.url=jdbc:postgresql://<host>:<port>/<name> --spring.datasource.username=<username> --spring.datasource.password=<password>
+```
+
+> Notes : il faut adapter les variables avec les accès à la base de données.
+
 ## Front
 
 Dans `front/`, avec Node 26. Il utilise pour l'instant des recettes de démonstration : il sera branché sur l'API quand elle exposera les recettes.
