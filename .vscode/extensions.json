@@ -8,6 +8,7 @@
     "editorconfig.editorconfig",
     "eamodio.gitlens",
     "redhat.vscode-xml",
-    "redhat.vscode-yaml"
+    "redhat.vscode-yaml",
+    "biomejs.biome"
   ]
 }

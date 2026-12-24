@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/figtree/index.css";
+
+/*
+ * Couleurs : light-dark(clair, sombre). Le thème se choisit par `color-scheme` sur <html>.
+ * Aucune couleur en dur dans un composant.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Identiques dans les deux thèmes : bandeaux, mode cuisine, minuteurs */
+  --color-brand: #1f5138;
+  --color-brand-deep: #163d29;
+  --color-brand-raised: #2b6a4a;
+  --color-brand-line: #8fb39f;
+  --color-brand-track: #47765d;
+  --color-brand-muted: #dfeae2;
+  --color-sun: #ffd35c;
+  --color-sun-soft: #ffecae;
+  --color-ink: #1a2b21;
+
+  --color-ground: light-dark(#fcfdfa, #121b16);
+  --color-surface: light-dark(#ffffff, #1d2a22);
+  --color-field: light-dark(#ffffff, #121b16);
+  --color-text: light-dark(#1a2b21, #eef4ef);
+  --color-muted: light-dark(#4a5a50, #a9b8ae);
+  --color-line: light-dark(#d5ddd6, #3a4d42);
+  --color-control: light-dark(#7d8f84, #6f8a7b);
+  --color-accent: light-dark(#1f5138, #8fd0ae);
+
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background: var(--color-ground);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  [role="button"],
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

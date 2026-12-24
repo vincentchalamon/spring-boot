@@ -6,5 +6,16 @@
   "java.configuration.updateBuildConfiguration": "automatic",
   "files.insertFinalNewline": true,
   "java.format.comments.enabled": false,
-  "java.compile.nullAnalysis.mode": "automatic"
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.metadata/**",
+    "**/archetype-resources/**",
+    "**/META-INF/maven/**",
+    "**/front/**"
+  ],
+  "biome.lsp.bin": "front/node_modules/.bin/biome",
+  "[typescript][typescriptreact][css]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  }
 }
