@@ -7,13 +7,27 @@ Gestionnaire de recettes : une API REST en Java / Spring Boot, développée dans
 
 ## API
 
-`./mvnw spring-boot:run`
+### Démarrer en local
+
+Prérequis :
+
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [JDK `25.0.5.0+8-tem`](https://jdk.java.net/25/)
+
+Lancer la commande suivante pour démarrer l'application en local :
+
+```shell
+./mvnw spring-boot:run
+```
+
+> Notes : l'application va automatiquement démarrer un conteneur Docker PostgreSQL.
 
 ## Front
 
 Dans `front/`, avec Node 26. Il utilise pour l'instant des recettes de démonstration : il sera branché sur l'API quand elle exposera les recettes.
 
-```
+```shell
 cd front
 npm ci
 npm run dev
@@ -25,7 +39,7 @@ Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contie
 
 Version de développement, téléphone branché en USB (débogage USB activé), avec le SDK Android et Java 25 :
 
-```
+```shell
 npm run android
 ```
 
