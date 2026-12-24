@@ -15,6 +15,16 @@ Application Android du gestionnaire de recettes. **Claude écrit ce code** : les
 
 Vite, React, TypeScript strict, React Router (loaders), Tailwind 4, Biome, Vitest, Playwright. npm, Node 26. Toujours la dernière version stable.
 
+## Recettes
+
+Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<identifiant>.webp`. `src/api/contract.test.ts` refuse ce qui suit mal ces règles.
+
+- Une action par étape, avec sa durée si elle en a une. "30 à 35 min" : `PT30M`, et le reste dans le texte.
+- Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
+- Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
+- Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
+- Photo : CC0, domaine public, CC BY ou CC BY-SA, créditée dans `photo`. Ni NC, ni ND.
+
 ## Commandes
 
 Depuis `front/` :

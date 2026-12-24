@@ -73,5 +73,10 @@
       "text": "Retourner la crêpe et finir la cuisson.",
       "duration": "PT1M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "Syced",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cr%C3%AApes_%C3%A0_Lannion.jpg"
+  }
 }

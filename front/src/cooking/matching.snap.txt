@@ -17,7 +17,7 @@
    bananes (au total), sucre roux, œufs, beurre
 3. Incorporer la farine, la levure et le sel, sans trop travailler la pâte.
    farine de blé, levure chimique, sel
-4. Verser dans le moule et enfourner.
+4. Verser dans le moule et enfourner à 180 °C.
 5. Laisser tiédir avant de démouler.
 
 # Cake choco banane
@@ -27,7 +27,7 @@
    farine de blé, levure chimique
 3. Ajouter les pépites de chocolat, en garder quelques-unes pour le dessus.
    pépites de chocolat (au total)
-4. Verser dans le moule, parsemer des dernières pépites et enfourner.
+4. Verser dans le moule, parsemer des dernières pépites et enfourner à 180 °C.
    pépites de chocolat (au total)
 5. Laisser refroidir avant de couper.
 
@@ -52,7 +52,7 @@
    pépites de chocolat
 4. Laisser durcir la pâte au frais.
 5. Former des boules et les espacer sur la plaque.
-6. Enfourner : le centre doit rester mou.
+6. Enfourner à 180 °C : le centre doit rester mou.
 7. Laisser refroidir sur la plaque avant de les déplacer.
 
 # Crêpes
@@ -99,7 +99,7 @@
    flocons d'avoine, amandes (au total), graines de courge, cannelle
 3. Ajouter le sirop et l'huile, bien enrober.
    sirop d'érable, huile de coco
-4. Étaler sur la plaque et enfourner, en remuant à mi-cuisson.
+4. Étaler sur la plaque et enfourner à 150 °C, en remuant à mi-cuisson.
 5. Laisser refroidir complètement : le granola devient croustillant.
 6. Ajouter les raisins et conserver dans un bocal.
    raisins secs
@@ -169,7 +169,7 @@
    poulet fermier (au total), citrons (au total), ail (au total), thym (au total)
 4. Masser le poulet avec l'huile et le sel, disposer les pommes de terre et le reste de l'ail autour.
    poulet fermier (au total), pommes de terre (au total), ail (au total), huile d'olive (au total), sel (au total)
-5. Enfourner, et arroser régulièrement avec le jus de cuisson.
+5. Enfourner à 200 °C, et arroser régulièrement avec le jus de cuisson.
 6. Couvrir et laisser reposer avant de découper.
 
 # Ratatouille
@@ -234,8 +234,8 @@
 # Saumon au four
 1. Couper les courgettes en fines rondelles et les étaler dans le plat.
    courgettes (au total)
-2. Arroser de la moitié de l'huile, saler et enfourner les courgettes seules.
-   courgettes (au total), huile d'olive (au total)
+2. Arroser de la moitié de l'huile, saler et enfourner les courgettes seules à 180 °C.
+   courgettes (au total), huile d'olive (au total), sel (au total)
 3. Déposer les pavés de saumon, puis le citron en tranches et l'aneth.
    pavés de saumon, citron, aneth
 4. Arroser du reste de l'huile et poursuivre la cuisson.
@@ -281,7 +281,7 @@
    œufs, crème liquide, noix de muscade
 5. Répartir les poireaux sur la pâte, verser le mélange et couvrir de comté.
    pâte brisée (au total), poireaux (au total), comté
-6. Enfourner.
+6. Enfourner à 180 °C.
 
 # Tarte aux pommes
 1. Étaler la pâte dans le moule et la piquer à la fourchette.
@@ -290,7 +290,7 @@
    pommes (au total)
 3. Disposer les pommes en rosace, puis parsemer de sucre, de cannelle et de noisettes de beurre.
    pommes (au total), sucre, beurre, cannelle
-4. Enfourner jusqu'à ce que les bords soient dorés.
+4. Enfourner à 190 °C, jusqu'à ce que les bords soient dorés.
 5. Faire tiédir la confiture et en badigeonner la tarte.
    confiture d'abricot
 

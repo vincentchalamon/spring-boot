@@ -5,7 +5,7 @@ import { BackLink } from '../app/BackLink'
 import { useBackButton, useDarkPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { formatDuration, parseDuration } from '../recipe/duration'
-import { formatQuantity, scale } from '../recipe/quantity'
+import { formatQuantity, formatText, scale } from '../recipe/quantity'
 import type { recipeLoader } from '../recipe/RecipePage'
 import { formatServings, useServings } from '../recipe/servings'
 import { TimerIcon } from '../recipe/TimerIcon'
@@ -39,6 +39,7 @@ export function CookPage() {
 function Cook({ recipe }: { recipe: Recipe }) {
   const { id, title, steps, ingredients } = recipe
   const { sessions } = cooking.use()
+  const { units } = settings.use()
   // Progression effacée par "Terminer" : la dernière étape reste affichée jusqu'à l'arrivée sur la fiche.
   const [finished, setFinished] = useState<Session>()
   const session = finished ?? sessions[id]
@@ -127,7 +128,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
               className="font-bold font-title text-[2rem] leading-[1.18] tracking-tight outline-none short:text-[1.625rem] split:text-[clamp(1.75rem,6vw-1.3rem,3.5rem)]"
             >
               <span className="sr-only">Étape {step + 1} : </span>
-              {steps[step]?.text}
+              {formatText(steps[step]?.text ?? '', units)}
             </h1>
             {/* Une autre étape oublie le minuteur arrêté. */}
             <StepTimer key={step} recipe={recipe} step={step} servings={servings} />
@@ -138,7 +139,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
             />
             {following && (
               <p className="mt-auto text-[1.0625rem] text-brand-muted leading-snug">
-                <strong className="text-white">Ensuite :</strong> {following.text}
+                <strong className="text-white">Ensuite :</strong> {formatText(following.text, units)}
               </p>
             )}
           </div>
@@ -408,6 +409,7 @@ function Quantities({ label, ingredients, ratio }: QuantitiesProps) {
 type StepListProps = { recipe: Recipe; step: number; onSelect: (step: number) => void }
 
 function StepList({ recipe, step, onSelect }: StepListProps) {
+  const { units } = settings.use()
   const status = useStepStatus(recipe)
 
   return (
@@ -438,7 +440,7 @@ function StepList({ recipe, step, onSelect }: StepListProps) {
               </span>
               <span className="min-w-0 grow">
                 {done && <span className="sr-only">Faite : </span>}
-                {text}
+                {formatText(text, units)}
               </span>
               {duration && <StepListTime recipeId={recipe.id} step={index} duration={duration} />}
             </button>

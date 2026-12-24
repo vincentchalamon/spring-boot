@@ -70,12 +70,17 @@
       "text": "Ajouter les pépites de chocolat, en garder quelques-unes pour le dessus."
     },
     {
-      "text": "Verser dans le moule, parsemer des dernières pépites et enfourner.",
+      "text": "Verser dans le moule, parsemer des dernières pépites et enfourner à 180 °C.",
       "duration": "PT55M"
     },
     {
       "text": "Laisser refroidir avant de couper.",
       "duration": "PT30M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "Ajwren",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Banana_Bread.jpg"
+  }
 }

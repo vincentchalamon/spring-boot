@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Unit } from '../api/types'
-import { formatQuantity, formatTemperature, scale, type UnitSystem } from './quantity'
+import { formatQuantity, formatTemperature, formatText, scale, type UnitSystem } from './quantity'
 
 /** Espaces insécables remplacés, pour des attendus lisibles. */
 const format = (value: number, unit: Unit, system: UnitSystem = 'metric') =>
@@ -65,6 +65,12 @@ describe('US', () => {
   ] as const)('%d %s : %s', (value, unit, expected) => {
     expect(format(value, unit, 'us')).toBe(expected)
   })
+})
+
+test("températures dans le texte d'une étape", () => {
+  const text = 'Cuire à 200 °C, puis baisser à 160 °C.'
+  expect(formatText(text, 'metric')).toBe('Cuire à 200\u00a0°C, puis baisser à 160\u00a0°C.')
+  expect(formatText(text, 'us')).toBe('Cuire à 400\u00a0°F, puis baisser à 325\u00a0°F.')
 })
 
 test('température du four', () => {

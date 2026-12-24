@@ -1,6 +1,8 @@
 import type { Recipe } from '../api/types'
 import { createStore } from '../app/store'
 import { parseDuration } from '../recipe/duration'
+import { formatText } from '../recipe/quantity'
+import { settings } from '../settings/settings'
 import { useNow } from './clock'
 import { type Cooking, findTimer, jump, secondsLeft, setServings, startTimer } from './cooking'
 
@@ -16,7 +18,13 @@ export function launchTimer({ id, title, steps }: Recipe, step: number, servings
   const { text = '', duration = '' } = steps[step] ?? {}
   cook((state, now) => {
     const started = state.sessions[id] ? state : jump(state, id, step, now)
-    const timer = { recipeId: id, recipeTitle: title, step, text, total: parseDuration(duration) }
+    const timer = {
+      recipeId: id,
+      recipeTitle: title,
+      step,
+      text: formatText(text, settings.get().units),
+      total: parseDuration(duration),
+    }
     return startTimer(setServings(started, id, servings, now), timer, now)
   })
 }

@@ -26,11 +26,14 @@ Gestionnaire de recettes sur Android, à terme adossé à une API. L'ajout et la
 | Contenant de cuisson | ex. moule à cake, cocotte |
 | Température du four | optionnelle, en °C |
 | Ingrédients | liste ordonnée ; nom + précision optionnelle ("bien mûres", "pour le décor") + quantité optionnelle ("sel, poivre"). Quantité = valeur numérique + unité (liste fermée ci-dessous) |
-| Étapes | liste ordonnée ; une étape peut avoir une durée (minuteur côté front). Le texte ne contient ni quantité ni température (voir ci-dessous) |
-| Image | une image par recette |
+| Étapes | liste ordonnée ; une étape peut avoir une durée (minuteur côté front). Le texte ne contient pas de quantité (voir ci-dessous) |
+| Conseils | optionnels, texte libre : conservation, variantes, préparation à l'avance |
+| Image | une image par recette, avec son crédit (auteur, licence, source) quand elle vient d'ailleurs |
 | Recommandée | choisie par l'administrateur ; mise en avant dans la liste |
 
-Pourquoi pas de quantité ni de température dans le texte d'une étape : le texte est libre, elles ne seraient ni adaptées aux portions, ni converties en unités US. Le front affiche les quantités à côté du texte.
+Pourquoi pas de quantité dans le texte d'une étape : le texte est libre, elle ne suivrait pas les portions. Le front affiche les quantités à côté du texte.
+
+Une température est permise dans une étape (certaines recettes en ont deux). Elle s'écrit "180 °C" : le front la reconnaît et la convertit en °F.
 
 ### Unités
 

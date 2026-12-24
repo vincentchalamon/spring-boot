@@ -38,7 +38,7 @@
     },
     {
       "name": "comté",
-      "precision": "râpé",
+      "precision": "végétarien, râpé",
       "quantity": {
         "value": 80,
         "unit": "GRAM"
@@ -77,8 +77,13 @@
       "text": "Répartir les poireaux sur la pâte, verser le mélange et couvrir de comté."
     },
     {
-      "text": "Enfourner.",
+      "text": "Enfourner à 180 °C.",
       "duration": "PT35M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "Andy Li",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quiche_-_Lily%27s_Cafe,_Brighton_2024-02-03.jpg"
+  }
 }

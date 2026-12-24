@@ -13,6 +13,21 @@ test('la fiche affiche toute la recette', async ({ page }) => {
   await expect(ingredient(page, 'Enfourner')).toContainText('1 h 15')
 })
 
+test('conseils et crédit de la photo', async ({ page }) => {
+  await page.goto('/recipes/cake-a-la-banane')
+  await expect(page.getByRole('heading', { name: 'Conseils' })).toBeVisible()
+  await expect(page.getByText('Se garde trois jours')).toBeVisible()
+  await expect(page.getByText('Photo : Billatq at English Wikipedia, recadrée, Domaine public')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Domaine public' })).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/publicdomain/mark/1.0/deed.fr',
+  )
+  await page.goto('/recipes/pesto')
+  await expect(page.getByRole('heading', { name: 'Préparation' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Conseils' })).toBeHidden()
+  await expect(page.getByRole('link', { name: 'Photo' })).toBeHidden()
+})
+
 test('les quantités suivent le nombre de portions', async ({ page }) => {
   await page.goto('/recipes/pancakes-aux-noix')
   await expect(servings(page)).toHaveText('4 portions')

@@ -63,6 +63,11 @@ export function formatTemperature(celsius: number, system: UnitSystem): string {
     : join(celsius, '°C')
 }
 
+/** Convertit les températures écrites dans un texte : "Baisser le four à 160 °C." */
+export function formatText(text: string, system: UnitSystem): string {
+  return text.replace(/(\d+) °C/g, (_, celsius) => formatTemperature(Number(celsius), system))
+}
+
 function formatMetric(value: number, unit: string, thousands: string): string {
   if (Math.round(value) >= 1000) return join(formatDecimal(value / 1000, 2), thousands)
   return join(formatDecimal(value, value < 10 ? 1 : 0), unit)
