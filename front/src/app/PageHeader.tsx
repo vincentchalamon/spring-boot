@@ -16,7 +16,10 @@ export function PageHeader({ title, documentTitle = title, children }: Props) {
           </Link>
           <TopNav />
         </div>
-        <h1 className="font-extrabold font-title text-[2.625rem] leading-none tracking-tight md:text-[clamp(3rem,6.2vw,5rem)]">
+        <h1
+          tabIndex={-1}
+          className="outline-none font-extrabold font-title text-[2.625rem] leading-none tracking-tight md:text-[clamp(3rem,6.2vw,5rem)]"
+        >
           {title}
         </h1>
         {children}

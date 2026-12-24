@@ -1,10 +1,19 @@
+import type { MouseEvent } from 'react'
 import { NavLink } from 'react-router'
+import { scrollToTop } from './BackToTop'
 
 const LINKS = [
   { to: '/', label: 'Recettes' },
   { to: '/favorites', label: 'Favoris' },
   { to: '/settings', label: 'Réglages' },
 ]
+
+/** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
+function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.currentTarget.pathname !== '/' || window.location.pathname !== '/') return
+  event.preventDefault()
+  scrollToTop()
+}
 
 /** Navigation du bas, sur téléphone. */
 export function BottomNav() {
@@ -17,6 +26,7 @@ export function BottomNav() {
         <NavLink
           key={to}
           to={to}
+          onClick={onNavigate}
           className="flex min-h-16 items-center justify-center font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
         >
           {label}
@@ -34,6 +44,7 @@ export function TopNav() {
         <NavLink
           key={to}
           to={to}
+          onClick={onNavigate}
           className="flex min-h-13 items-center decoration-3 decoration-sun underline-offset-8 hover:underline aria-[current=page]:underline"
         >
           {label}
