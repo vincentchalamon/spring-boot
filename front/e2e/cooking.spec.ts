@@ -23,11 +23,14 @@ test.beforeEach(async ({ page }) => {
     Object.assign(window, {
       ringing: 0,
       Audio: class {
+        paused = true
         play() {
+          this.paused = false
           Object.assign(window, { ringing: 1 })
           return Promise.resolve()
         }
         pause() {
+          this.paused = true
           Object.assign(window, { ringing: 0 })
         }
       },

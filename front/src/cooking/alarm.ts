@@ -11,7 +11,9 @@ const RINGS_FOR = 30_000
  * la page ne sonne que si les notifications sont refusées.
  */
 export function setUpAlarm() {
-  let audio: HTMLAudioElement | undefined
+  const audio = new Audio()
+  audio.loop = true
+  audio.preload = 'auto'
   let stopClock: (() => void) | undefined
 
   function update() {
@@ -19,21 +21,22 @@ export function setUpAlarm() {
     const { timers } = cooking.get()
     const active = timers.filter(({ pausedAt, endsAt }) => pausedAt === undefined && endsAt + RINGS_FOR > now)
 
-    if (active.length > 0) stopClock ??= clock.subscribe(update)
-    else {
+    if (active.length > 0) {
+      stopClock ??= clock.subscribe(update)
+      // Chargé dès maintenant : un navigateur ne charge pas de son dans un onglet masqué.
+      if (!audio.src) audio.src = alarmUrl
+    } else {
       stopClock?.()
       stopClock = undefined
     }
 
     const ringing = !notifiesTimers() && active.some((timer) => secondsLeft(timer, now) === 0)
-    if (ringing && !audio) {
-      audio = new Audio(alarmUrl)
-      audio.loop = true
-      // Refusé si la page vient d'être rechargée sans aucun geste : le bandeau reste visible.
+    if (ringing && audio.paused) {
+      // Refusé si la page vient d'être rechargée : nouvel essai à chaque tic, jusqu'au premier geste.
       audio.play().catch(() => {})
-    } else if (!ringing && audio) {
+    } else if (!ringing && !audio.paused) {
       audio.pause()
-      audio = undefined
+      audio.currentTime = 0
     }
   }
 
