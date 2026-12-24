@@ -25,10 +25,16 @@ Lancer la commande suivante pour démarrer l'application en local :
 
 ### Installer le jar
 
-Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un jar vérifié, `obi-wan-quinoa-api-X.Y.Z.jar`. Le télécharger et le téléverser sur le serveur d'API, et le démarrer comme suit :
+Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un jar vérifié, `obi-wan-quinoa-api-X.Y.Z.jar`. Le télécharger depuis GitHub et vérifier son attestation :
 
 ```shell
-java -jar target/obi-wan-quinoa-api-X.Y.Z.jar --spring.datasource.url=jdbc:postgresql://<host>:<port>/<name> --spring.datasource.username=<username> --spring.datasource.password=<password>
+gh attestation verify obi-wan-quinoa-api-X.Y.Z.jar -R vincentchalamon/spring-boot
+```
+
+Le téléverser sur le serveur d'API, et le démarrer comme suit :
+
+```shell
+SPRING_DATASOURCE_URL=jdbc:postgresql://<host>:<port>/<name> SPRING_DATASOURCE_USERNAME=<username> SPRING_DATASOURCE_PASSWORD=<password> java -jar obi-wan-quinoa-api-X.Y.Z.jar
 ```
 
 > Notes : il faut adapter les variables avec les accès à la base de données.
