@@ -1278,6 +1278,7 @@
     "servings": 6,
     "calories": 170,
     "cookware": "cocotte",
+    "image": "/demo/ratatouille.webp",
     "recommended": false,
     "ingredients": [
       {
@@ -1457,6 +1458,7 @@
     "calories": 320,
     "cookware": "plaque de cuisson",
     "ovenTemperature": 150,
+    "image": "/demo/granola.webp",
     "recommended": false,
     "ingredients": [
       {
@@ -1980,6 +1982,7 @@
     "servings": 4,
     "calories": 420,
     "cookware": "sauteuse",
+    "image": "/demo/curry-de-legumes.webp",
     "recommended": false,
     "ingredients": [
       {
@@ -2156,6 +2159,7 @@
     "calories": 390,
     "cookware": "moule à tarte",
     "ovenTemperature": 180,
+    "image": "/demo/tarte-aux-poireaux.webp",
     "recommended": false,
     "ingredients": [
       {

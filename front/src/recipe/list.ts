@@ -26,20 +26,21 @@ export async function listLoader({ request }: LoaderFunctionArgs): Promise<Loade
 export function useRecipeList() {
   const list = useLoaderData<typeof listLoader>()
   const { revalidate } = useRevalidator()
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
+  const [attempt, setAttempt] = useState<{ list: LoadedList; status: 'loading' | 'error' }>()
+  // Lié à la liste affichée : une erreur ne survit pas à un changement de filtres.
+  const status = attempt?.list === list ? attempt.status : 'idle'
 
   async function loadMore() {
     if (status === 'loading') return
-    setStatus('loading')
+    setAttempt({ list, status: 'loading' })
     try {
       const { items, hasNext } = await listRecipes(list.query, list.pages)
       if (current?.list === list) {
         current.list = { ...list, recipes: [...list.recipes, ...items], pages: list.pages + 1, hasNext }
         await revalidate()
       }
-      setStatus('idle')
     } catch {
-      setStatus('error')
+      setAttempt({ list, status: 'error' })
     }
   }
 

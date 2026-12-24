@@ -16,6 +16,10 @@ Photos sous licence CC0 ou dans le domaine public, recadrées et converties en W
 - Risotto aux champignons : [rawpixel](https://www.rawpixel.com/image/5945697/free-public-domain-cc0-photo), auteur non précisé, CC0
 - Guacamole : [Flickr](https://www.flickr.com/photos/35034347371@N01/232228756), roland, CC0
 - Poulet rôti au citron : [Flickr](https://www.flickr.com/photos/35034347371@N01/515651), roland, CC0
-- Crêpes : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Biscoff_spread_%26_biscuits_-_Oui_Cr%C3%AAperie_2024-03-18.jpg), Andy Li, CC0
+- Ratatouille : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ratatouille_mit_H%C3%BCttenk%C3%A4se.jpg), Ordercrazy, CC0
+- Crêpes : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cr%C3%AApes_%C3%A0_Lannion.jpg), Syced, CC0
+- Granola maison : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hamburg,_Germany_(Unsplash_mmsQUgMLqUo).jpg), Jannis Brandt _jannis, CC0
 - Sauce tomate : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg), Dennis Klein klein2, CC0
 - Cookies aux pépites de chocolat : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cookie_stack.jpg), Lisa Fotios, CC0
+- Curry de légumes : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mixed_Vegetable_Curry.JPG), Miansari66, CC0
+- Tarte aux poireaux : [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Quiche_-_Lily%27s_Cafe,_Brighton_2024-02-03.jpg), Andy Li, CC0
