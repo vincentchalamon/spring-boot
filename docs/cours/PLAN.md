@@ -173,7 +173,7 @@ Apport au projet : l'application Spring Boot et PostgreSQL en local via Compose.
   - Livrable : dans le sandbox de la 3.2, une configuration typée et validée (ex. durée maximale d'un minuteur) utilisée par le service. Dans le projet : `application.yaml` en 3.4, profils en 8.4 et 10.1, configuration typée en 8.3 (clé et durée de vie du JWT) et 9.1 (répertoire des images).
   - Validation : test qui vérifie le chargement et le rejet d'une valeur invalide.
 
-- [ ] **3.4 Docker Compose et Actuator**
+- [x] **3.4 Docker Compose et Actuator**
   - Objectif : environnement local reproductible en une commande.
   - Notions : `compose.yaml` (PostgreSQL), `spring-boot-docker-compose` (démarrage automatique en dev), pilote PostgreSQL, `DataSource` auto-configurée et pool de connexions (HikariCP), `application.yaml` du projet (vu en 3.3), configuration d'Actuator (`health` enrichi par la base, `info`, exposition des endpoints ; la 3.1 n'utilise que le endpoint par défaut).
   - Livrable : `./mvnw spring-boot:run` démarre PostgreSQL et l'API.
