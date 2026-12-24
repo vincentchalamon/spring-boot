@@ -13,9 +13,6 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
-    defaults:
-      run:
-        working-directory: front
     steps:
       - id: version
         working-directory: .
@@ -62,7 +59,7 @@ jobs:
 
       - uses: actions/attest@v4
         with:
-          subject-path: "$JAR"
+          subject-path: "${{ env.JAR }}"
 
       - name: Ajouter à la release
         env:
