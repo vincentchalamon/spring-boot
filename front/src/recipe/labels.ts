@@ -18,3 +18,9 @@ export const DIET_LABELS: Record<Diet, string> = {
   LACTOSE_FREE: 'Sans lactose',
   LOW_FAT: 'Pauvre en graisses',
 }
+
+/** Un plat vegan est forcément végétarien et sans lactose : inutile de le répéter. */
+export function describeDiets(diets: Diet[]): string[] {
+  const implied: Diet[] = diets.includes('VEGAN') ? ['VEGETARIAN', 'LACTOSE_FREE'] : []
+  return diets.filter((diet) => !implied.includes(diet)).map((diet) => DIET_LABELS[diet].toLowerCase())
+}

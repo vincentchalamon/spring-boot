@@ -1,7 +1,8 @@
 import { createBrowserRouter } from 'react-router'
 import { listLoader } from '../recipe/list'
 import { RecipeListPage } from '../recipe/RecipeListPage'
-import { RecipePage, recipeLoader } from '../recipe/RecipePage'
+import { RecipePage, recipeLoader, recipeShouldRevalidate } from '../recipe/RecipePage'
+import { SettingsPage } from '../settings/SettingsPage'
 import { ErrorPage } from './ErrorPage'
 import { Layout } from './Layout'
 import { PageHeader } from './PageHeader'
@@ -17,7 +18,12 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
           { path: '/', loader: listLoader, element: <RecipeListPage /> },
-          { path: '/recipes/:id', loader: recipeLoader, element: <RecipePage /> },
+          {
+            path: '/recipes/:id',
+            loader: recipeLoader,
+            shouldRevalidate: recipeShouldRevalidate,
+            element: <RecipePage />,
+          },
           {
             path: '/favorites',
             element: (
@@ -27,15 +33,7 @@ export const router = createBrowserRouter([
               </>
             ),
           },
-          {
-            path: '/settings',
-            element: (
-              <>
-                <PageHeader title="Réglages" />
-                {soon}
-              </>
-            ),
-          },
+          { path: '/settings', element: <SettingsPage /> },
           { path: '*', element: <ErrorPage /> },
         ],
       },
