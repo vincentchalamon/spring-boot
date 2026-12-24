@@ -8,6 +8,29 @@ const add = (page: Page) => page.getByRole('button', { name: 'Ajouter Pancakes a
 const remove = (page: Page) => page.getByRole('button', { name: 'Retirer Pancakes aux noix des favoris' })
 const isLoaded = (image: Element) => (image as HTMLImageElement).naturalWidth > 0
 
+/** Titre et présence de la photo de chaque favori réellement écrit : l'étoile, elle, s'allume avant. */
+const saved = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open('obi-wan-quinoa')
+        open.onsuccess = () => {
+          const all = open.result.transaction('favorites').objectStore('favorites').getAll()
+          all.onsuccess = () => {
+            open.result.close()
+            resolve(all.result.map(({ recipe, photo }) => [recipe.title, !!photo]))
+          }
+        }
+      }),
+  )
+
+async function save(page: Page) {
+  await page.goto(RECIPE)
+  await add(page).click()
+  await expect(remove(page)).toBeVisible()
+  await expect.poll(() => saved(page)).toEqual([['Pancakes aux noix', true]])
+}
+
 /** Attend que l'application soit gardée sur l'appareil, puis coupe le réseau. */
 async function goOffline(page: Page) {
   await page.evaluate(() => navigator.serviceWorker.ready)
@@ -18,9 +41,7 @@ test('un favori se lit et se cuisine sans connexion', async ({ page }) => {
   await page.goto('/favorites')
   await expect(page.getByText("Aucun favori pour l'instant.")).toBeVisible()
 
-  await page.goto(RECIPE)
-  await add(page).click()
-  await expect(remove(page)).toBeVisible()
+  await save(page)
   await page.goto('/favorites')
   await expect(page.locator('main img')).toHaveCount(1)
 
@@ -40,19 +61,19 @@ test('un favori se lit et se cuisine sans connexion', async ({ page }) => {
 })
 
 test('retirer un favori, puis se raviser, même hors-ligne', async ({ page }) => {
-  await page.goto(RECIPE)
-  await add(page).click()
-  await expect(remove(page)).toBeVisible()
+  await save(page)
   await page.goto('/favorites')
   await goOffline(page)
   await remove(page).click()
   await add(page).click()
   await expect(remove(page)).toBeVisible()
+  await expect.poll(() => saved(page)).toEqual([['Pancakes aux noix', true]])
   await page.reload()
   await expect.poll(() => page.locator('main img').evaluate(isLoaded)).toBe(true)
 
   await remove(page).click()
   await expect(add(page)).toBeVisible()
+  await expect.poll(() => saved(page)).toEqual([])
   await page.reload()
   await expect(page.getByText("Aucun favori pour l'instant.")).toBeVisible()
 })
@@ -68,9 +89,7 @@ test('la liste demande une connexion, et se recharge à son retour', async ({ pa
 })
 
 test('la copie suit les changements de la recette', async ({ page }) => {
-  await page.goto(RECIPE)
-  await add(page).click()
-  await expect(remove(page)).toBeVisible()
+  await save(page)
   await page.route('**/demo/recipes.json', async (route) => {
     const response = await route.fetch()
     await route.fulfill({
@@ -80,6 +99,7 @@ test('la copie suit les changements de la recette', async ({ page }) => {
   })
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pancakes')
+  await expect.poll(() => saved(page)).toEqual([['Pancakes', true]])
   await page.goto('/favorites')
   await expect(page.getByRole('main')).toContainText('Pancakes')
   await expect(page.getByRole('main')).not.toContainText('noix')
@@ -88,9 +108,7 @@ test('la copie suit les changements de la recette', async ({ page }) => {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`favoris accessibles, thème ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
-    await page.goto(RECIPE)
-    await add(page).click()
-    await expect(remove(page)).toBeVisible()
+    await save(page)
     await page.goto('/favorites')
     await goOffline(page)
     await expect(page.getByText('Vous êtes hors-ligne.')).toBeVisible()

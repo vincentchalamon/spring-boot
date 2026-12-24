@@ -80,7 +80,9 @@ export async function refreshFavorite(recipe: Recipe) {
   if (!favorite) return
   const complete = favorite.photo || !recipe.image
   if (complete && JSON.stringify(favorite.recipe) === JSON.stringify(recipe)) return
-  await saveFavorite(recipe, favorite.savedAt)
+  // Même photo : elle est gardée, sans nouveau téléchargement qui pourrait échouer.
+  if (favorite.photo && favorite.recipe.image === recipe.image) await putFavorite({ ...favorite, recipe })
+  else await saveFavorite(recipe, favorite.savedAt)
 }
 
 const urls = new WeakMap<Blob, string>()

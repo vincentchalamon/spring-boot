@@ -5,10 +5,20 @@ import { useOnline } from '../app/useOnline'
 import { TYPE_LABELS } from '../recipe/labels'
 import { RecipePhoto } from '../recipe/RecipePhoto'
 import { FavoriteButton } from './FavoriteButton'
-import { type Favorite, favorites, favoritesReady, putFavorite, removeFavorite, toRecipe } from './favorites'
+import {
+  type Favorite,
+  favorites,
+  favoritesReady,
+  putFavorite,
+  refreshFavorite,
+  removeFavorite,
+  toRecipe,
+} from './favorites'
 
 export async function favoritesLoader() {
   await favoritesReady
+  // Une photo n'a pas pu être téléchargée : nouvel essai.
+  for (const { recipe } of favorites.get()) refreshFavorite(recipe).catch(() => {})
   return null
 }
 
