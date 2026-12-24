@@ -4,7 +4,7 @@ Source : [document Google](https://docs.google.com/document/d/1irAff33tif4fMpIen
 
 ## Vision
 
-Gestionnaire de recettes accessible sur desktop (web) et mobile (PWA), adossé à une API, administré via un back-office sécurisé.
+Gestionnaire de recettes consultable sur le web (ordinateur et téléphone) et sur Android, adossé à une API. L'ajout et la modification des recettes passent par l'API, réservés aux administrateurs authentifiés.
 
 **Périmètre du cours : l'API REST uniquement.** Le front (web et Android) est développé à part par Claude, dans `front/`. Il consomme l'API en lecture seule et s'adapte à elle, jamais l'inverse.
 
