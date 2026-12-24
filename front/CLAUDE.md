@@ -25,6 +25,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
 - Les tests n'utilisent pas ces recettes, mais celles de `e2e/recipes/` : modifier une vraie recette ne casse aucun test, sauf si elle ne respecte pas ces règles.
 - Photo : CC0, domaine public, CC BY ou CC BY-SA, créditée dans `photo`. Ni NC, ni ND.
+- La photo montre les ingrédients principaux, et rien qui contredise la recette ou son régime (pas de jambon sur un plat végétarien).
 
 ## Commandes
 

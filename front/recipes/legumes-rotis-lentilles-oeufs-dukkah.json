@@ -2,8 +2,8 @@
   "title": "Légumes rôtis, lentilles, œufs et dukkah",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
-  "servings": 6,
-  "calories": 550,
+  "servings": 3,
+  "calories": 1100,
   "cookware": "grande plaque de cuisson",
   "ovenTemperature": 210,
   "recommended": true,
@@ -95,8 +95,8 @@
   ],
   "tips": "Œufs : 6 min 30 pour un jaune coulant, 7 min 30 pour un jaune fondant mais pris.\nLes pickles, le dukkah et la sauce se préparent la veille.\nLe dukkah en trop se garde deux semaines dans un bocal.",
   "photo": {
-    "author": "Ella Olsson",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kabocha_Lentil_Salad_(45603480082).jpg"
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salade_de_lentilles,_potimarron_r%C3%B4ti_et_Feta.jpg"
   }
 }

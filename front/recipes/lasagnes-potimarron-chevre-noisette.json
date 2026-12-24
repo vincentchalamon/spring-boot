@@ -3,20 +3,20 @@
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
   "servings": 4,
-  "calories": 640,
+  "calories": 690,
   "cookware": "plat à gratin",
   "ovenTemperature": 200,
   "recommended": true,
   "ingredients": [
     { "name": "lasagnes sèches", "quantity": { "value": 8, "unit": "LEAF" } },
     { "name": "potimarron", "quantity": { "value": 800, "unit": "GRAM" } },
-    { "name": "oignons", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "oignons", "quantity": { "value": 2, "unit": "PIECE" } },
     { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
     { "name": "bûche de chèvre", "quantity": { "value": 120, "unit": "GRAM" } },
     { "name": "noisettes", "precision": "grillées", "quantity": { "value": 100, "unit": "GRAM" } },
-    { "name": "beurre", "quantity": { "value": 30, "unit": "GRAM" } },
-    { "name": "farine de blé", "quantity": { "value": 30, "unit": "GRAM" } },
-    { "name": "lait", "quantity": { "value": 280, "unit": "MILLILITER" } },
+    { "name": "beurre", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 500, "unit": "MILLILITER" } },
     { "name": "huile d'olive" },
     { "name": "thym" },
     { "name": "sel" },
@@ -41,11 +41,11 @@
       "text": "Alterner les lasagnes, le potimarron, le chèvre et les noisettes, en gardant de la béchamel et des noisettes pour le dessus."
     },
     { "text": "Finir par la béchamel et parsemer des dernières noisettes." },
-    { "text": "Enfourner à 200 °C.", "duration": "PT20M" }
+    { "text": "Enfourner à 200 °C.", "duration": "PT30M" }
   ],
   "photo": {
-    "author": "Wheeler Cowperthwaite",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:11-29-2024_Eggplant_lasagna_1_(4_of_7).jpg"
+    "author": "Anna.Massini",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_lasagna.jpg"
   }
 }

@@ -3,13 +3,13 @@
   "type": "MAIN_COURSE",
   "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
   "servings": 6,
-  "calories": 540,
+  "calories": 420,
   "cookware": "grande sauteuse",
   "recommended": true,
   "ingredients": [
     { "name": "poivrons", "quantity": { "value": 6, "unit": "PIECE" } },
     { "name": "bœuf haché", "quantity": { "value": 400, "unit": "GRAM" } },
-    { "name": "riz", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "riz", "quantity": { "value": 200, "unit": "GRAM" } },
     { "name": "tomates", "quantity": { "value": 1000, "unit": "GRAM" } },
     { "name": "oignons jaunes", "quantity": { "value": 2, "unit": "PIECE" } },
     { "name": "oignon rouge", "quantity": { "value": 1, "unit": "PIECE" } },
@@ -42,8 +42,8 @@
     }
   ],
   "photo": {
-    "author": "MOs810",
+    "author": "Alice Wiegand",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Peppers_stuffed_with_minced_meat_with_tomato_sauce_in_Poznan.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Gef%C3%BCllte_Paprika_Nahansicht_2026.jpg"
   }
 }
