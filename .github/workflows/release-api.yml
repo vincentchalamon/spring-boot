@@ -1,0 +1,68 @@
+name: Release api
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)$ ]]; then
+            echo "::error::Tag $TAG refusé, forme attendue : vX.Y.Z"
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version-file: .sdkmanrc
+
+      - run: ./mvnw -B -ntp clean verify -Drevision="$VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jar
+          path: target/obi-wan-quinoa-api-${{ steps.version.outputs.version }}.jar
+          if-no-files-found: error
+          retention-days: 1
+
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      JAR: obi-wan-quinoa-api-${{ needs.build.outputs.version }}.jar
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: jar
+
+      - uses: actions/attest@v4
+        with:
+          subject-path: "${{ env.JAR }}"
+
+      - name: Ajouter à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$JAR" --repo "$GITHUB_REPOSITORY" --clobber
