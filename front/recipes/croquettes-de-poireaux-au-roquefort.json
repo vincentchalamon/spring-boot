@@ -1,0 +1,38 @@
+{
+  "title": "Croquettes de poireaux au roquefort",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN"],
+  "servings": 4,
+  "calories": 430,
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "poireaux", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "chapelure", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "roquefort", "precision": "végétarien", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Laver les poireaux et les couper en fines rondelles." },
+    { "text": "Cuire les rondelles à la vapeur, jusqu'à ce qu'elles soient tendres.", "duration": "PT8M" },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Bien presser les poireaux, puis les écraser à la fourchette ou au mixeur." },
+    { "text": "Ajouter les œufs, la farine, la chapelure et le roquefort, puis mélanger." },
+    { "text": "Poivrer et saler à peine : le roquefort l'est déjà." },
+    { "text": "Former des croquettes et les déposer sur la plaque huilée." },
+    {
+      "text": "Les arroser d'un filet d'huile et enfourner à 180 °C pendant 15 à 20 min, jusqu'à ce qu'elles soient dorées.",
+      "duration": "PT15M"
+    }
+  ],
+  "photo": {
+    "author": "Carlos Gracia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croquettes_(7590328994).jpg"
+  }
+}
