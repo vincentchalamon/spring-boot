@@ -1,12 +1,14 @@
 # Front - instructions Claude
 
-Front web et Android du gestionnaire de recettes. **Claude écrit ce code** : les règles pédagogiques du `CLAUDE.md` racine ne s'y appliquent pas. Périmètre : section "Front" de `docs/cahier-des-charges.md`.
+Application Android du gestionnaire de recettes. **Claude écrit ce code** : les règles pédagogiques du `CLAUDE.md` racine ne s'y appliquent pas. Périmètre : section "Front" de `docs/cahier-des-charges.md`.
 
 ## Principes
 
 - **L'API fait foi.** Les types de `src/api/` suivent les noms et les codes de `src/main/java/.../recipe/`. En cas d'écart, le front s'adapte. Ne jamais demander un changement de l'API ni toucher au code Java.
-- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil.
-- Un seul code pour le web et l'APK. Le natif se limite à ce que le web ne sait pas faire.
+- **Android seulement.** Le code est du web emballé par Capacitor ; le navigateur ne sert qu'à développer et à tester. Le natif se limite à ce que la WebView ne sait pas faire.
+- Autonome : les recettes et les photos sont embarquées (`recipes/`, un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
+- Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
+- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil, dans `localStorage`.
 - Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
 
 ## Stack
@@ -17,7 +19,7 @@ Vite, React, TypeScript strict, React Router (loaders), Tailwind 4, Biome, Vites
 
 Depuis `front/` :
 
-- `npm run dev` : développement.
+- `npm run dev` : aperçu dans un navigateur.
 - `npm run lint` : Biome, avec corrections.
 - `npm test` : tests unitaires.
 - `npm run build && npm run e2e` : tests de bout en bout, sur le build.
@@ -28,17 +30,12 @@ Depuis `front/` :
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Tout ce qui est propre à l'APK passe par `src/app/native.ts` et `src/cooking/notifications.ts`.
-- Dans l'APK, la sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
+- Le code qui appelle Android passe par `src/app/native.ts` et `src/cooking/notifications.ts`.
+- La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
 - L'APK d'usage vient toujours des releases GitHub (`release-front.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris.
 - Claude ne manipule jamais la clé ni son mot de passe : ils sont dans l'environnement GitHub `release`.
-
-## Hors-ligne
-
-- Favoris : recette et photo dans IndexedDB (`src/favorites/favorites.ts`). Ils s'ouvrent sans connexion, dans le navigateur et dans l'APK.
-- Navigateur : `src/sw.js` garde l'application, pas les données. Une nouvelle version attend la fermeture des onglets, pour ne jamais recharger la page au milieu d'une recette. Pas de `vite-plugin-pwa` : 270 dépendances pour 40 lignes.
 
 ## Conventions
 
@@ -47,7 +44,7 @@ Depuis `front/` :
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
-- Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes et le format 360 x 640.
+- Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes, sur téléphone, petit téléphone (360 x 640) et tablette.
 
 ## Git
 
@@ -58,5 +55,5 @@ Branches `front/NN-slug` dans un worktree séparé. Une PR par lot, empilées av
 Revue classique, pas pédagogique : proposer le correctif, suggestions GitHub autorisées.
 
 - Commentaires classés : **bloquant**, **à améliorer**, **remarque**.
-- Vérifier : bugs, accessibilité, thème sombre, petit écran, hors-ligne, tests pertinents, simplicité.
+- Vérifier : bugs, accessibilité, thème sombre, petit écran, tests pertinents, simplicité.
 - Ne pas signaler ce que Biome ou TypeScript détectent déjà.

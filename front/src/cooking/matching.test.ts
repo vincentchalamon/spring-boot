@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest'
-import demo from '../../public/demo/recipes.json'
-import type { Recipe } from '../api/types'
+import { recipes } from '../api/recipes'
 import { matchIngredients } from './matching'
 
 const match = (names: string[], ...texts: string[]) =>
@@ -35,8 +34,8 @@ test("non reconnu : rien, plutôt qu'une erreur", () => {
   expect(match(['œufs'], 'Monter les blancs en neige.')).toEqual([[]])
 })
 
-test('toutes les recettes de démonstration', async () => {
-  const lines = (demo as Recipe[]).flatMap(({ title, ingredients, steps }) => [
+test('toutes les recettes', async () => {
+  const lines = recipes.flatMap(({ title, ingredients, steps }) => [
     `# ${title}`,
     ...matchIngredients(ingredients, steps).map((found, index) =>
       `${index + 1}. ${steps[index]?.text}\n   ${found

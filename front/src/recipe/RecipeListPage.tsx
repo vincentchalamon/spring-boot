@@ -11,7 +11,7 @@ import { RecipeCard } from './RecipeCard'
 import { SearchField } from './SearchField'
 
 export function RecipeListPage() {
-  const { query, recipes, hasNext, status, loadMore } = useRecipeList()
+  const { query, recipes, hasNext, loadMore } = useRecipeList()
   const [filtering, setFiltering] = useState(false)
   const navigate = useNavigate()
 
@@ -68,12 +68,10 @@ export function RecipeListPage() {
             </button>
           </div>
         )}
-        <p role="status" className={status === 'idle' ? 'sr-only' : 'text-center text-muted'}>
-          {status === 'idle' && `${recipes.length} recettes affichées`}
-          {status === 'loading' && 'Chargement des recettes suivantes…'}
-          {status === 'error' && 'Impossible de charger la suite.'}
+        <p role="status" className="sr-only">
+          {recipes.length} recettes affichées
         </p>
-        {hasNext && <LoadMore count={recipes.length} paused={status !== 'idle'} onLoad={loadMore} />}
+        {hasNext && <LoadMore count={recipes.length} onLoad={loadMore} />}
       </main>
     </>
   )
@@ -107,22 +105,22 @@ function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
   )
 }
 
-type LoadMoreProps = { count: number; paused: boolean; onLoad: () => void }
+type LoadMoreProps = { count: number; onLoad: () => void }
 
-/** Charge la suite un peu avant d'arriver en bas. Le bouton sert de repli, et après une erreur. */
-function LoadMore({ count, paused, onLoad }: LoadMoreProps) {
+/** Charge la suite un peu avant d'arriver en bas. Le bouton sert de repli. */
+function LoadMore({ count, onLoad }: LoadMoreProps) {
   const button = useRef<HTMLButtonElement>(null)
   const load = useEffectEvent(onLoad)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: après chaque page, vérifier si le bas est encore visible
   useEffect(() => {
-    if (paused || !button.current) return
+    if (!button.current) return
     const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && load(), {
       rootMargin: '600px',
     })
     observer.observe(button.current)
     return () => observer.disconnect()
-  }, [count, paused])
+  }, [count])
 
   return (
     <button

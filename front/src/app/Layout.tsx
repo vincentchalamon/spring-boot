@@ -11,7 +11,7 @@ export function Layout() {
       <div className="grow">
         <Outlet />
       </div>
-      <div className="sticky bottom-0 z-10 print:hidden">
+      <div className="sticky bottom-0 z-10">
         {onList && <BackToTop />}
         <TimerDock />
         <BottomNav />

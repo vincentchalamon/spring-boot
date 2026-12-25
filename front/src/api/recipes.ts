@@ -1,27 +1,24 @@
 import type { Recipe, RecipePage, RecipeQuery } from './types'
 
 /*
- * Données de démonstration, filtrées en mémoire. Seul fichier à réécrire quand l'API existera :
- * `listRecipes` et `getRecipe` garderont la même signature.
+ * Les recettes sont des fichiers de `recipes/`, embarqués dans l'application : un JSON et une photo par
+ * recette, dont le nom est l'identifiant. Seul fichier à réécrire quand l'API existera : `listRecipes` et
+ * `getRecipe` garderont la même signature.
  */
 
 export const PAGE_SIZE = 10
 
-let recipes: Promise<Recipe[]> | undefined
+const files = import.meta.glob<Omit<Recipe, 'id' | 'image'>>('../../recipes/*.json', {
+  eager: true,
+  import: 'default',
+})
+const photos = import.meta.glob<string>('../../recipes/*.webp', { eager: true, import: 'default' })
 
-async function fetchRecipes(): Promise<Recipe[]> {
-  const response = await fetch('/demo/recipes.json')
-  if (!response.ok) throw new Error(`Recettes indisponibles (${response.status})`)
-  return response.json()
-}
-
-function allRecipes(): Promise<Recipe[]> {
-  recipes ??= fetchRecipes().catch((error) => {
-    recipes = undefined
-    throw error
-  })
-  return recipes
-}
+export const recipes: Recipe[] = Object.entries(files).map(([path, recipe]) => ({
+  ...recipe,
+  id: path.slice(path.lastIndexOf('/') + 1, -'.json'.length),
+  image: photos[path.replace('.json', '.webp')],
+}))
 
 /** Sans accents ni majuscules, pour que "oeuf" trouve "Œuf". */
 export function normalize(text: string): string {
@@ -46,11 +43,11 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
 }
 
 export async function listRecipes(query: RecipeQuery, page: number): Promise<RecipePage> {
-  const found = (await allRecipes()).filter((recipe) => matches(recipe, query))
+  const found = recipes.filter((recipe) => matches(recipe, query))
   const end = (page + 1) * PAGE_SIZE
   return { items: found.slice(end - PAGE_SIZE, end), hasNext: found.length > end }
 }
 
 export async function getRecipe(id: string): Promise<Recipe | undefined> {
-  return (await allRecipes()).find((recipe) => recipe.id === id)
+  return recipes.find((recipe) => recipe.id === id)
 }

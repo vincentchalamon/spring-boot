@@ -1,0 +1,82 @@
+{
+  "title": "Cake à la banane",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "servings": 8,
+  "calories": 270,
+  "cookware": "moule à cake",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "bananes",
+      "precision": "bien mûres",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre roux",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "fondu",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 1,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Écraser les bananes à la fourchette."
+    },
+    {
+      "text": "Fouetter les œufs avec le sucre, puis ajouter le beurre et les bananes écrasées."
+    },
+    {
+      "text": "Incorporer la farine, la levure et le sel, sans trop travailler la pâte."
+    },
+    {
+      "text": "Verser dans le moule et enfourner.",
+      "duration": "PT50M"
+    },
+    {
+      "text": "Laisser tiédir avant de démouler.",
+      "duration": "PT15M"
+    }
+  ]
+}

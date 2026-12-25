@@ -24,8 +24,8 @@ test.beforeEach(async ({ page }) => {
       ringing: 0,
       Audio: class {
         paused = true
-        src = ''
         loop = false
+        constructor(public src?: string) {}
         play() {
           if (!this.src || !this.loop)
             return Promise.reject(new Error('Sonnerie sans fichier ou sans boucle'))
@@ -149,13 +149,11 @@ test('un minuteur se termine sur un autre écran', async ({ page }) => {
   await expect(timers(page)).toContainText('Pancakes aux noix')
   await page.getByRole('link', { name: 'Toutes les recettes' }).click()
   await page.getByRole('link', { name: 'Réglages' }).click()
-  await expect(page).toHaveTitle(/^0\d:\d\d - Réglages/)
   expect(await ringing(page)).toBe(0)
 
   await page.clock.fastForward('02:00')
   const alert = page.getByRole('alert')
   await expect(alert).toContainText('Étape 5 terminée')
-  await expect(page).toHaveTitle(/^Étape 5 terminée/)
   await expect.poll(() => ringing(page)).toBe(1)
 
   await alert.getByRole('button', { name: '+1 min' }).click()
@@ -195,23 +193,6 @@ test('toucher un minuteur garde les portions choisies', async ({ page }) => {
   await page.getByRole('link', { name: 'Pancakes aux noix' }).click()
   await timers(page).getByRole('button', { name: 'Étape 4' }).click()
   await expect(page).toHaveURL(`${RECIPE}/cook?servings=6`)
-})
-
-test("une page restée en arrière-plan n'efface pas un minuteur lancé ailleurs", async ({ page }) => {
-  await cookUntil(page, 4)
-  await button(page, 'Lancer un minuteur de 15 min').click()
-  const written = await page.evaluate(() => localStorage.getItem('cooking') ?? '')
-  await button(page, 'Suivante').click()
-  await expect(timers(page)).toBeVisible()
-  // Écrit par un autre onglet, sans que cette page ait reçu l'événement `storage`.
-  const other = JSON.parse(written)
-  other.timers.push({ ...other.timers[0], id: 1, step: 4, endsAt: other.timers[0].endsAt + 60_000 })
-  other.sessions['pancakes-aux-noix'].step = 5
-  await page.evaluate((value) => {
-    localStorage.setItem('cooking', value)
-    document.dispatchEvent(new Event('visibilitychange'))
-  }, JSON.stringify(other))
-  await expect(timers(page).getByRole('listitem')).toHaveCount(2)
 })
 
 test('pire cas : rien ne recouvre le minuteur ni les boutons', async ({ page }) => {

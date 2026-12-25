@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-/** Garde l'écran allumé. Le navigateur annule la demande dès que la page est masquée : on la renouvelle. */
+/** Garde l'écran allumé. La WebView annule la demande dès que la page est masquée : on la renouvelle. */
 export function useWakeLock() {
   useEffect(() => {
     let lock: WakeLockSentinel | undefined

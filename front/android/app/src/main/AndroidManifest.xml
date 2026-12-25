@@ -42,8 +42,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Sans elle, `navigator.onLine` vaut toujours vrai dans la WebView. -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Un minuteur sonne à l'heure exacte. Accordée d'office aux applications d'alarme (Android 13 et plus). -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />

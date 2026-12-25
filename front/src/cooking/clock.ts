@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 let now = Date.now()
-let worker: Worker | undefined
+let interval: number | undefined
 const listeners = new Set<() => void>()
 
 /** L'heure, rafraîchie quatre fois par seconde tant que quelqu'un l'écoute. */
@@ -11,18 +11,15 @@ export const clock = {
   subscribe(listener: () => void) {
     listeners.add(listener)
     now = Date.now()
-    if (!worker) {
-      worker = new Worker(new URL('./clock.worker.ts', import.meta.url), { type: 'module' })
-      worker.onmessage = () => {
-        now = Date.now()
-        for (const notify of listeners) notify()
-      }
-    }
+    interval ??= window.setInterval(() => {
+      now = Date.now()
+      for (const notify of listeners) notify()
+    }, 250)
     return () => {
       listeners.delete(listener)
       if (listeners.size > 0) return
-      worker?.terminate()
-      worker = undefined
+      window.clearInterval(interval)
+      interval = undefined
     }
   },
 }

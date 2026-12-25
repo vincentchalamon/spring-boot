@@ -1,52 +1,35 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLoaderData } from 'react-router'
+import { getRecipe } from '../api/recipes'
+import type { Recipe } from '../api/types'
 import { PageHeader } from '../app/PageHeader'
-import { useOnline } from '../app/useOnline'
 import { TYPE_LABELS } from '../recipe/labels'
 import { RecipePhoto } from '../recipe/RecipePhoto'
 import { FavoriteButton } from './FavoriteButton'
-import {
-  type Favorite,
-  favorites,
-  favoritesReady,
-  putFavorite,
-  refreshFavorite,
-  removeFavorite,
-  toRecipe,
-} from './favorites'
+import { favorites } from './favorites'
 
-export async function favoritesLoader() {
-  await favoritesReady
-  // Une photo n'a pas pu être téléchargée : nouvel essai.
-  for (const { recipe } of favorites.get()) refreshFavorite(recipe).catch(() => {})
-  return null
+/** Une recette supprimée depuis est ignorée. */
+export async function favoritesLoader(): Promise<Recipe[]> {
+  const found = await Promise.all(favorites.get().recipes.map(getRecipe))
+  return found.filter((recipe) => recipe !== undefined)
 }
 
 export function FavoritesPage() {
-  const online = useOnline()
   // Liste figée à l'ouverture : une recette retirée par erreur reste là, son étoile permet de la remettre.
-  const [shown] = useState(favorites.get)
+  const recipes = useLoaderData<typeof favoritesLoader>()
 
   return (
     <>
       <PageHeader title="Favoris" />
-      {!online && (
-        <p role="status" className="bg-sun px-4 py-4 font-semibold text-[1.0625rem] text-ink md:px-16">
-          Vous êtes hors-ligne. Vos favoris restent disponibles.
-        </p>
-      )}
       <main className="mx-auto max-w-7xl px-4 py-6 md:px-16 lg:py-10">
-        {shown.length > 0 ? (
+        {recipes.length > 0 ? (
           <ul className="grid gap-5 lg:grid-cols-2 lg:gap-x-12">
-            {shown.map((favorite) => (
-              <FavoriteRow key={favorite.recipe.id} favorite={favorite} />
+            {recipes.map((recipe) => (
+              <FavoriteRow key={recipe.id} recipe={recipe} />
             ))}
           </ul>
         ) : (
           <div className="flex flex-col items-start gap-5 text-lg">
-            <p>
-              Aucun favori pour l'instant. Touchez l'étoile d'une recette pour la garder ici, même hors-ligne.
-            </p>
+            <p>Aucun favori pour l'instant. Touchez l'étoile d'une recette pour la garder ici.</p>
             <Link to="/" className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink">
               Voir les recettes
             </Link>
@@ -57,8 +40,8 @@ export function FavoritesPage() {
   )
 }
 
-function FavoriteRow({ favorite }: { favorite: Favorite }) {
-  const { id, title, type, calories } = favorite.recipe
+function FavoriteRow({ recipe }: { recipe: Recipe }) {
+  const { id, title, type, calories } = recipe
 
   return (
     <li className="flex flex-wrap items-center gap-3.5">
@@ -68,7 +51,7 @@ function FavoriteRow({ favorite }: { favorite: Favorite }) {
         className="group flex min-w-0 flex-1 items-center gap-3.5"
       >
         <span className="relative size-24 shrink-0 overflow-hidden rounded-2xl">
-          <RecipePhoto recipe={toRecipe(favorite)} small />
+          <RecipePhoto recipe={recipe} small />
         </span>
         <span className="min-w-0">
           <span className="block font-bold text-[1.1875rem] leading-tight group-hover:underline">
@@ -79,12 +62,7 @@ function FavoriteRow({ favorite }: { favorite: Favorite }) {
           </span>
         </span>
       </Link>
-      <FavoriteButton
-        id={id}
-        title={title}
-        onAdd={() => putFavorite(favorite)}
-        onRemove={() => removeFavorite(id)}
-      />
+      <FavoriteButton recipe={recipe} />
     </li>
   )
 }
