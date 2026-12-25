@@ -1,0 +1,42 @@
+{
+  "title": "Sauce tomate aux poivrons fondants",
+  "type": "SAUCE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "servings": 3,
+  "calories": 190,
+  "cookware": "casserole",
+  "recommended": false,
+  "ingredients": [
+    { "name": "tomates", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "poivrons", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "sel", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Plonger les tomates 30 s dans l'eau bouillante, puis les rafraîchir à l'eau froide." },
+    { "text": "Peler, épépiner et concasser les tomates." },
+    { "text": "Émincer l'oignon, hacher l'ail et couper les poivrons en fines lanières." },
+    {
+      "text": "Faire suer l'oignon et l'ail dans la moitié de l'huile, sans les colorer.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Ajouter les tomates et le sel, puis laisser mijoter à découvert 35 à 45 min, jusqu'à ce que la sauce nappe la cuillère.",
+      "duration": "PT35M"
+    },
+    {
+      "text": "Pendant ce temps, faire revenir les poivrons à couvert dans le reste de l'huile, jusqu'à ce qu'ils soient fondants.",
+      "duration": "PT12M"
+    },
+    { "text": "Ajouter les poivrons à la sauce et poursuivre la cuisson.", "duration": "PT10M" },
+    { "text": "Mixer jusqu'à obtenir une texture lisse, puis poivrer." }
+  ],
+  "photo": {
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sauce_tomate_01.jpg"
+  }
+}

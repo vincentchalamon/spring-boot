@@ -1,0 +1,50 @@
+{
+  "title": "Pâtes aux œufs frais",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "servings": 4,
+  "calories": 400,
+  "cookware": "laminoir",
+  "recommended": false,
+  "ingredients": [
+    { "name": "farine de blé", "quantity": { "value": 300, "unit": "GRAM" } },
+    { "name": "œuf entier", "precision": "extra-frais", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "jaunes d'œufs", "precision": "extra-frais", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "eau" }
+  ],
+  "steps": [
+    {
+      "text": "Verser la farine dans un grand bol, creuser un puits, puis y mettre l'œuf entier, les jaunes d'œufs et l'huile."
+    },
+    { "text": "Commencer à pétrir, à la main ou à la machine." },
+    { "text": "Ajouter l'eau en filet, par petites quantités, tant qu'il reste de la farine sèche." },
+    {
+      "text": "Pétrir à la main : rouler la pâte en boudin, la plier en trois, l'écraser avec la paume, la tourner d'un quart de tour et recommencer, jusqu'à ce qu'elle soit très douce.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Former une boule, la fariner, la filmer et la réserver au réfrigérateur.",
+      "duration": "PT1H"
+    },
+    { "text": "Fariner le plan de travail, couper la pâte en quatre et aplatir chaque morceau." },
+    {
+      "text": "Passer chaque morceau au premier cran du laminoir, le plier en trois, le tourner d'un quart de tour et le repasser."
+    },
+    { "text": "Passer ensuite chaque bande deux ou trois fois à chaque cran, jusqu'à l'épaisseur voulue." },
+    {
+      "text": "Faire sécher les bandes de 15 min à une heure et demie, selon l'humidité de la pièce : elles doivent rester souples.",
+      "duration": "PT15M"
+    },
+    { "text": "Les couper en tagliatelles ou en linguines." },
+    {
+      "text": "Laisser sécher les pâtes, puis les cuire dans une grande quantité d'eau bouillante salée, en les goûtant souvent."
+    }
+  ],
+  "tips": "Fraîches, les pâtes cuisent en quelques minutes. Plus elles sèchent, plus la cuisson est longue.\nCouper en deux les bandes trop longues dès le deuxième cran.\nPour des lasagnes, garder les bandes entières.\nBien farinées, elles se gardent au frais dans une boîte hermétique.",
+  "photo": {
+    "author": "Markus Reinhardt",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Home_made_Tagliatelle_(11054662715).jpg"
+  }
+}
