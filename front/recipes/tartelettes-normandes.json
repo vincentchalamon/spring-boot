@@ -1,0 +1,44 @@
+{
+  "title": "Tartelettes normandes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "servings": 8,
+  "calories": 530,
+  "cookware": "moules à tartelettes de 10 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "beurre doux", "precision": "mou", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour la pâte", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "œuf", "precision": "pour la pâte", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "pommes", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "œufs", "precision": "pour la garniture", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "sucre", "precision": "en poudre", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "crème liquide", "precision": "entière", "quantity": { "value": 200, "unit": "MILLILITER" } }
+  ],
+  "steps": [
+    { "text": "Mélanger le beurre mou, le sucre glace et la poudre d'amandes pour la pâte." },
+    { "text": "Ajouter l'œuf pour la pâte, puis la farine, sans trop travailler." },
+    { "text": "Réserver la pâte au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Étaler la pâte, y découper des disques de 12 cm et en foncer les moules beurrés." },
+    { "text": "Piquer les fonds et les précuire à 180 °C.", "duration": "PT10M" },
+    { "text": "Fouetter les œufs pour la garniture avec le sucre, puis ajouter la crème." },
+    { "text": "Peler les pommes, les couper en dés et les répartir sur les fonds." },
+    { "text": "Verser la crème sur les pommes." },
+    {
+      "text": "Enfourner à 180 °C pendant 25 à 30 min, jusqu'à ce que la crème soit prise et colorée.",
+      "duration": "PT25M"
+    },
+    { "text": "Laisser refroidir, puis démouler sur une grille." },
+    { "text": "Au moment de servir, saupoudrer de sucre glace pour le décor." }
+  ],
+  "photo": {
+    "author": "Renhour48",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tartelettes_aux_pommes_6.jpg"
+  }
+}

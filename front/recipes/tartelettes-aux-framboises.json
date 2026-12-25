@@ -1,0 +1,45 @@
+{
+  "title": "Tartelettes aux framboises",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "servings": 4,
+  "calories": 440,
+  "cookware": "moules à tartelettes",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pâte sablée", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 250, "unit": "MILLILITER" } },
+    { "name": "gousse de vanille", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "jaunes d'œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sucre en poudre", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "framboises", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 1, "unit": "TEASPOON" } }
+  ],
+  "steps": [
+    { "text": "Fendre la gousse de vanille et la porter à ébullition avec le lait." },
+    { "text": "Fouetter les jaunes d'œufs avec le sucre en poudre jusqu'à ce que le mélange blanchisse." },
+    { "text": "Ajouter la fécule et bien mélanger." },
+    {
+      "text": "Retirer la vanille, puis verser le lait bouillant petit à petit sur le mélange, en fouettant."
+    },
+    {
+      "text": "Remettre dans la casserole et faire épaissir à feu moyen, sans cesser de remuer.",
+      "duration": "PT10M"
+    },
+    { "text": "Filmer la crème au contact et la laisser refroidir complètement." },
+    { "text": "Étaler la pâte sablée et y découper un disque par moule, à l'aide d'un bol." },
+    { "text": "Foncer les moules beurrés et piquer le fond à la fourchette." },
+    { "text": "Réserver les fonds au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Pendant ce temps, préchauffer le four à 180 °C." },
+    { "text": "Enfourner les fonds à 180 °C.", "duration": "PT20M" },
+    { "text": "Laisser refroidir, puis garnir généreusement de crème." },
+    { "text": "Disposer les framboises dessus et saupoudrer de sucre glace." }
+  ],
+  "photo": {
+    "author": "Ruth Hartnup",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_tarts_(6994028151).jpg"
+  }
+}

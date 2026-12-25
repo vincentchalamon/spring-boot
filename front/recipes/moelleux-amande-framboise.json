@@ -1,0 +1,55 @@
+{
+  "title": "Moelleux amande et framboise",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "servings": 6,
+  "calories": 350,
+  "cookware": "moule à muffins",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "poudre d'amandes", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "œufs", "precision": "moyens", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "beurre doux", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "sucre de canne", "precision": "blond", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "levure chimique", "precision": "sans gluten", "quantity": { "value": 6, "unit": "GRAM" } },
+    { "name": "sel fin", "quantity": { "value": 1, "unit": "PINCH" } },
+    {
+      "name": "citron",
+      "precision": "non traité, pour le zeste, facultatif",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "framboises", "precision": "surgelées", "quantity": { "value": 250, "unit": "GRAM" } }
+  ],
+  "steps": [
+    {
+      "text": "Faire fondre le beurre à feu moyen jusqu'à ce qu'il soit blond et sente la noisette, puis le retirer aussitôt du feu et laisser tiédir."
+    },
+    { "text": "Préchauffer le four à 180 °C en chaleur tournante." },
+    {
+      "text": "Beurrer généreusement les empreintes, ou les garnir de caissettes en papier : la pâte est fragile au démoulage."
+    },
+    {
+      "text": "Fouetter les œufs avec le sucre, juste pour les faire mousser légèrement.",
+      "duration": "PT1M"
+    },
+    { "text": "Ajouter la poudre d'amandes, la levure, le sel et le zeste de citron." },
+    { "text": "Incorporer le beurre tiède et fouetter jusqu'à obtenir une pâte lisse et coulante." },
+    { "text": "Répartir la pâte dans les empreintes, aux trois quarts de leur hauteur." },
+    {
+      "text": "Sortir les framboises du congélateur au dernier moment et les enfoncer dans la pâte, encore glacées."
+    },
+    {
+      "text": "Enfourner à 180 °C pendant 22 à 25 min, jusqu'à ce que le dessus soit doré et reprenne sa forme sous le doigt.",
+      "duration": "PT22M"
+    },
+    { "text": "Laisser tiédir dans le moule : à chaud, les moelleux se cassent.", "duration": "PT10M" },
+    { "text": "Démouler et laisser refroidir sur une grille." }
+  ],
+  "tips": "Le sucre peut être remplacé par un peu moins de miel.",
+  "photo": {
+    "author": "Megan Chromik",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_of_raspberry_tarlets,_June_2009.jpg"
+  }
+}

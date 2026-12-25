@@ -1,0 +1,45 @@
+{
+  "title": "Gâteau aux poires et aux amandes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "servings": 16,
+  "calories": 230,
+  "cookware": "moule rond",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "poires", "quantity": { "value": 8, "unit": "PIECE" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 180, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 150, "unit": "MILLILITER" } },
+    { "name": "beurre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "amandes effilées", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sucre vanillé", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1.5, "unit": "SACHET" } },
+    { "name": "extrait d'amande amère", "precision": "quelques gouttes" },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Séparer les blancs des jaunes d'œufs, puis monter les blancs en neige." },
+    {
+      "text": "Fouetter les jaunes avec le sucre en poudre et le sucre vanillé, jusqu'à ce que le mélange blanchisse."
+    },
+    { "text": "Ajouter la farine, la levure, la poudre d'amandes, l'extrait d'amande amère et le sel." },
+    { "text": "Faire fondre le beurre, puis l'incorporer peu à peu avec le lait." },
+    { "text": "Incorporer délicatement les blancs en neige." },
+    { "text": "Peler les poires, les couper en fines lamelles et les ajouter à la pâte." },
+    { "text": "Verser dans le moule beurré et fariné, puis parsemer d'amandes effilées." },
+    {
+      "text": "Enfourner à 180 °C pendant 30 à 40 min, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT30M"
+    }
+  ],
+  "photo": {
+    "author": "Isabelle Palatin",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Round_pear_pound_cake.jpg"
+  }
+}
