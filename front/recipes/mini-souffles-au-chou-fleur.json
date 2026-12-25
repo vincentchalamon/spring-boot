@@ -1,0 +1,45 @@
+{
+  "title": "Mini-soufflés au chou-fleur",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "servings": 4,
+  "calories": 240,
+  "cookware": "ramequins",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "chou-fleur", "quantity": { "value": 400, "unit": "GRAM" } },
+    {
+      "name": "fromage râpé",
+      "precision": "végétarien, allégé",
+      "quantity": { "value": 60, "unit": "GRAM" }
+    },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "beurre", "precision": "allégé, mou", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "lait", "precision": "écrémé", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Détacher les fleurettes du chou-fleur et les cuire à la vapeur, jusqu'à ce qu'elles soient fondantes.",
+      "duration": "PT15M"
+    },
+    { "text": "Écraser le chou-fleur en purée." },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Séparer les blancs des jaunes d'œufs." },
+    {
+      "text": "Mélanger la purée avec les jaunes, le beurre mou, le fromage râpé, le lait, la muscade, le sel et le poivre."
+    },
+    { "text": "Monter les blancs en neige ferme et les incorporer délicatement." },
+    { "text": "Répartir dans les ramequins beurrés." },
+    { "text": "Enfourner à 180 °C, sans ouvrir la porte.", "duration": "PT25M" },
+    { "text": "Servir aussitôt : les soufflés retombent vite." }
+  ],
+  "photo": {
+    "author": "Pierre-alain dorange",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9.JPG"
+  }
+}
