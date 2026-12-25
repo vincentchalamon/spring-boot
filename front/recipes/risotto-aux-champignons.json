@@ -45,7 +45,7 @@
     },
     {
       "name": "parmesan",
-      "precision": "râpé",
+      "precision": "végétarien, râpé",
       "quantity": {
         "value": 60,
         "unit": "GRAM"
@@ -93,5 +93,9 @@
       "text": "Couvrir et laisser reposer avant de servir.",
       "duration": "PT2M"
     }
-  ]
+  ],
+  "photo": {
+    "license": "CC0",
+    "source": "https://www.rawpixel.com/image/5945697/free-public-domain-cc0-photo"
+  }
 }

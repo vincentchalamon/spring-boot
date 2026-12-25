@@ -17,7 +17,8 @@ import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
 import { formatDuration, parseDuration } from './duration'
 import { describeDiets, TYPE_LABELS } from './labels'
-import { formatQuantity, formatTemperature, scale } from './quantity'
+import { PhotoCredit } from './PhotoCredit'
+import { formatQuantity, formatTemperature, formatText, scale } from './quantity'
 import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
@@ -37,7 +38,7 @@ export function RecipePage() {
   const recipe = useLoaderData<typeof recipeLoader>()
   const { state } = useLocation()
   const { units } = settings.use()
-  const { title, type, diets, calories, cookware, ovenTemperature, steps } = recipe
+  const { title, type, diets, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
 
   return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
@@ -92,6 +93,13 @@ export function RecipePage() {
             <StepRow key={index} recipe={recipe} step={step} index={index} />
           ))}
         </ol>
+        {tips && (
+          <>
+            <h2 className="mt-3 font-extrabold font-title text-[2.125rem] leading-none">Conseils</h2>
+            <p className="whitespace-pre-line text-lg">{formatText(tips, units)}</p>
+          </>
+        )}
+        {photo && <PhotoCredit photo={photo} />}
       </section>
     </main>
   )
@@ -214,12 +222,14 @@ function IngredientRow({
 type StepRowProps = { recipe: Recipe; step: Step; index: number }
 
 function StepRow({ recipe, step: { text, duration }, index }: StepRowProps) {
+  const { units } = settings.use()
+
   return (
     <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
       <span aria-hidden="true" className="font-extrabold font-title text-3xl text-accent leading-7">
         {index + 1}
       </span>
-      <p>{text}</p>
+      <p>{formatText(text, units)}</p>
       {duration && (
         <StepTimer recipe={recipe} step={index} duration={formatDuration(parseDuration(duration))} />
       )}

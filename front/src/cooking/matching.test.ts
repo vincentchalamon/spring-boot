@@ -22,6 +22,25 @@ test('le nom le plus complet gagne', () => {
   ])
 })
 
+test('même nom : la précision citée départage', () => {
+  const ingredients = [
+    { name: 'beurre', precision: 'pour la pâte' },
+    { name: 'beurre', precision: 'pour le caramel' },
+  ]
+  const steps = ['Sabler la pâte avec le beurre.', 'Verser le beurre dans le caramel.', 'Couper le beurre.']
+  const found = matchIngredients(
+    ingredients,
+    steps.map((text) => ({ text })),
+  ).map((matches) =>
+    matches.map(({ ingredient }) => ingredients.indexOf(ingredient as (typeof ingredients)[0])),
+  )
+  expect(found).toEqual([[0], [1], [0, 1]])
+})
+
+test('"saler et poivrer" cite le sel et le poivre', () => {
+  expect(match(['sel', 'poivre noir'], 'Saler et poivrer.')).toEqual([['sel', 'poivre noir']])
+})
+
 test('au total : ingrédient cité deux fois, ou seulement en partie', () => {
   expect(match(['beurre', 'sel'], 'Fondre le beurre.', 'Ajouter le beurre et le sel.')).toEqual([
     ['beurre (au total)'],

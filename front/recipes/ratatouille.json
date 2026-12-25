@@ -94,5 +94,10 @@
       "text": "Couvrir et laisser mijoter à feu doux.",
       "duration": "PT45M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "Ordercrazy",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_mit_H%C3%BCttenk%C3%A4se.jpg"
+  }
 }

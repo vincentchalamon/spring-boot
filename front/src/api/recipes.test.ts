@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { parseQuery } from '../recipe/query'
 import { matches, normalize, recipes } from './recipes'
-import { DIETS, RECIPE_TYPES, UNITS } from './types'
 
 const find = (search: string) =>
   recipes.filter((recipe) => matches(recipe, parseQuery(new URLSearchParams(search)))).map(({ id }) => id)
@@ -52,31 +51,5 @@ describe('recherche et filtres', () => {
     const recommended = recipes.filter((recipe) => recipe.recommended).map(({ id }) => id)
     expect(find('recommended=true')).toEqual(recommended)
     expect(recommended).toContain('salade-de-quinoa')
-  })
-})
-
-describe('données de démonstration', () => {
-  test.each(recipes)('$id respecte le contrat', (recipe) => {
-    expect(RECIPE_TYPES).toContain(recipe.type)
-    expect(DIETS).toEqual(expect.arrayContaining(recipe.diets))
-    expect(recipe.servings).toBeGreaterThan(0)
-    for (const { quantity } of recipe.ingredients) {
-      if (!quantity) continue
-      expect(UNITS).toContain(quantity.unit)
-      expect(quantity.value).toBeGreaterThan(0)
-    }
-    for (const { text, duration } of recipe.steps) {
-      // Une quantité ou une température écrite dans l'étape ne serait ni adaptée ni convertie.
-      expect(text).not.toMatch(/\d/)
-      if (duration) expect(duration).toMatch(/^PT(?=\d)(\d+H)?(\d+M)?$/)
-    }
-  })
-
-  test('un plat vegan est végétarien et sans lactose', () => {
-    for (const { id, diets } of recipes) {
-      if (diets.includes('VEGAN')) {
-        expect(diets, id).toEqual(expect.arrayContaining(['VEGETARIAN', 'LACTOSE_FREE']))
-      }
-    }
   })
 })

@@ -74,12 +74,17 @@
       "text": "Masser le poulet avec l'huile et le sel, disposer les pommes de terre et le reste de l'ail autour."
     },
     {
-      "text": "Enfourner, et arroser régulièrement avec le jus de cuisson.",
+      "text": "Enfourner à 200 °C, et arroser régulièrement avec le jus de cuisson.",
       "duration": "PT1H15M"
     },
     {
       "text": "Couvrir et laisser reposer avant de découper.",
       "duration": "PT10M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "roland",
+    "license": "CC0",
+    "source": "https://www.flickr.com/photos/35034347371@N01/515651"
+  }
 }

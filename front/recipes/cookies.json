@@ -84,12 +84,17 @@
       "text": "Former des boules et les espacer sur la plaque."
     },
     {
-      "text": "Enfourner : le centre doit rester mou.",
+      "text": "Enfourner à 180 °C : le centre doit rester mou.",
       "duration": "PT11M"
     },
     {
       "text": "Laisser refroidir sur la plaque avant de les déplacer.",
       "duration": "PT10M"
     }
-  ]
+  ],
+  "photo": {
+    "author": "Lisa Fotios",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cookie_stack.jpg"
+  }
 }

@@ -39,8 +39,14 @@ export type Unit = (typeof UNITS)[number]
 export type Quantity = { value: number; unit: Unit }
 export type Ingredient = { name: string; precision?: string; quantity?: Quantity }
 
-/** `duration` : durée ISO-8601, comme Jackson sérialise `java.time.Duration` ("PT15M"). */
+/**
+ * `text` : sans quantité, elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'affichage
+ * la convertit. `duration` : durée ISO-8601, comme Jackson sérialise `java.time.Duration` ("PT15M").
+ */
 export type Step = { text: string; duration?: string }
+
+/** `source` : page d'origine. `license` : "CC0", "Domaine public", "CC BY 4.0", "CC BY-SA 4.0"... */
+export type PhotoCredit = { author?: string; license: string; source: string }
 
 export type Recipe = {
   id: string
@@ -55,7 +61,9 @@ export type Recipe = {
   ovenTemperature?: number
   ingredients: Ingredient[]
   steps: Step[]
+  tips?: string
   image?: string
+  photo?: PhotoCredit
   recommended: boolean
 }
 
