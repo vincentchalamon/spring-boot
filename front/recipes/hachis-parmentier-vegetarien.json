@@ -1,0 +1,47 @@
+{
+  "title": "Hachis parmentier végétarien",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "servings": 4,
+  "calories": 470,
+  "cookware": "plat à gratin",
+  "ovenTemperature": 220,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pommes de terre", "quantity": { "value": 8, "unit": "PIECE" } },
+    { "name": "champignons de Paris", "quantity": { "value": 8, "unit": "PIECE" } },
+    { "name": "carottes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "céleri", "precision": "en branches", "quantity": { "value": 160, "unit": "GRAM" } },
+    { "name": "poireau", "precision": "le blanc", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignons", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "crème liquide", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Peler les pommes de terre et les couper en petits morceaux." },
+    {
+      "text": "Les cuire à l'eau ou à la vapeur, jusqu'à ce qu'elles soient fondantes.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Nettoyer les champignons, les carottes, le céleri, le poireau, les oignons et l'ail, puis les couper en morceaux."
+    },
+    { "text": "Mixer brièvement ces légumes, en gardant de petits morceaux." },
+    { "text": "Les cuire dans l'huile, dans une sauteuse.", "duration": "PT15M" },
+    { "text": "Ajouter la crème, saler et poivrer." },
+    { "text": "Préchauffer le four à 220 °C." },
+    { "text": "Écraser les pommes de terre en purée épaisse, avec la muscade, le sel et le poivre." },
+    { "text": "Étaler les légumes dans le plat et les couvrir de purée." },
+    { "text": "Enfourner à 220 °C pendant 30 à 35 min.", "duration": "PT30M" }
+  ],
+  "tips": "À servir avec une salade verte.",
+  "photo": {
+    "author": "Bycro",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hachis_parmentier_01.jpg"
+  }
+}
