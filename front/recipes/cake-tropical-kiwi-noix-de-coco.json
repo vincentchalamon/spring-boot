@@ -1,0 +1,79 @@
+{
+  "title": "Cake tropical kiwi et noix de coco",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "servings": 11,
+  "calories": 230,
+  "cookware": "moule à cake",
+  "ovenTemperature": 160,
+  "recommended": false,
+  "ingredients": [
+    { "name": "farine de blé", "precision": "T55", "quantity": { "value": 180, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "fleur de sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    {
+      "name": "noix de coco râpée",
+      "precision": "pour la pâte",
+      "quantity": { "value": 60, "unit": "GRAM" }
+    },
+    {
+      "name": "noix de coco râpée",
+      "precision": "pour le décor",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "sucre muscovado", "quantity": { "value": 75, "unit": "GRAM" } },
+    {
+      "name": "citron vert",
+      "precision": "non traité, pour la pâte",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    {
+      "name": "citron vert",
+      "precision": "non traité, pour le décor",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    {
+      "name": "yaourt à la grecque",
+      "precision": "ou yaourt de soja",
+      "quantity": { "value": 120, "unit": "GRAM" }
+    },
+    { "name": "beurre doux", "quantity": { "value": 55, "unit": "GRAM" } },
+    { "name": "kiwis", "quantity": { "value": 5, "unit": "PIECE" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 160 °C." },
+    {
+      "text": "Torréfier à sec, dans une poêle, la noix de coco râpée pour la pâte, jusqu'à ce qu'elle blondisse.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Faire fondre le beurre à feu moyen jusqu'à ce qu'il sente la noisette, puis le laisser tiédir."
+    },
+    { "text": "Peler les kiwis, en écraser la moitié en purée et couper l'autre moitié en dés." },
+    {
+      "text": "Fouetter à vitesse maximale les œufs, le sucre muscovado et le zeste de citron vert pour la pâte, pendant 6 à 8 min, jusqu'à obtenir un ruban.",
+      "duration": "PT6M"
+    },
+    { "text": "Verser en filet le beurre tiède et le yaourt sur les parois du bol, en fouettant lentement." },
+    { "text": "Ajouter la purée de kiwis." },
+    { "text": "Mélanger à part la farine, la fécule, la levure et la fleur de sel." },
+    { "text": "Réserver une cuillerée de ce mélange pour les dés de kiwis." },
+    {
+      "text": "Incorporer le reste du mélange et la noix de coco torréfiée pour la pâte en quelques tours seulement : elle ne doit pas être lisse."
+    },
+    {
+      "text": "Rouler les dés de kiwis dans le mélange réservé, puis les incorporer lentement à la maryse, en allant chercher le fond du bol."
+    },
+    { "text": "Verser dans un moule à cake beurré et enfourner à 160 °C.", "duration": "PT55M" },
+    {
+      "text": "Dès la sortie du four, parsemer le cake brûlant de noix de coco râpée et de zeste de citron vert pour le décor."
+    }
+  ],
+  "photo": {
+    "author": "Katrin Gilger",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coconut-Cake_(4492957588).jpg"
+  }
+}

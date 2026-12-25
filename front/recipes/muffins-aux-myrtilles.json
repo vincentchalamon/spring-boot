@@ -1,0 +1,51 @@
+{
+  "title": "Muffins aux myrtilles",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "servings": 12,
+  "calories": 230,
+  "cookware": "moules à muffins",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    {
+      "name": "myrtilles",
+      "precision": "fraîches ou surgelées",
+      "quantity": { "value": 150, "unit": "GRAM" }
+    },
+    { "name": "sucre en poudre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "sucre vanillé", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "beurre", "quantity": { "value": 75, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 2, "unit": "TEASPOON" } },
+    { "name": "lait", "precision": "entier", "quantity": { "value": 250, "unit": "MILLILITER" } },
+    { "name": "farine de blé", "quantity": { "value": 350, "unit": "GRAM" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    {
+      "text": "Tamiser la farine et la mélanger avec le sucre en poudre, le sucre vanillé, la levure et le sel."
+    },
+    { "text": "Faire fondre le beurre." },
+    {
+      "text": "Dans un autre bol, fouetter le beurre fondu, le lait et les œufs jusqu'à ce que le mélange soit lisse."
+    },
+    {
+      "text": "Y ajouter peu à peu le mélange sec, en remuant grossièrement : la pâte doit rester grumeleuse."
+    },
+    { "text": "Ajouter les myrtilles avec précaution, pour ne pas les écraser." },
+    { "text": "Répartir la pâte dans les moules beurrés." },
+    {
+      "text": "Enfourner à 180 °C pendant 25 à 30 min, jusqu'à ce que les muffins soient gonflés et dorés.",
+      "duration": "PT25M"
+    },
+    { "text": "Laisser refroidir sur une grille." }
+  ],
+  "tips": "Avec des myrtilles surgelées, ne pas les décongeler : elles coloreraient la pâte.",
+  "photo": {
+    "author": "N i c o l a",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins_-_ND0_3639_(8694455448).jpg"
+  }
+}

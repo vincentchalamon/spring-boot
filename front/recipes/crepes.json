@@ -1,0 +1,41 @@
+{
+  "title": "Crêpes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "servings": 10,
+  "calories": 210,
+  "cookware": "poêle de 20 cm",
+  "recommended": false,
+  "ingredients": [
+    { "name": "farine de blé", "precision": "T55 à T80", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 450, "unit": "MILLILITER" } },
+    {
+      "name": "rhum ambré",
+      "precision": "ou eau de fleur d'oranger",
+      "quantity": { "value": 2, "unit": "TABLESPOON" }
+    },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sucre en poudre", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "beurre", "precision": "pour la pâte", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "beurre", "precision": "pour la poêle", "quantity": { "value": 10, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Faire fondre le beurre pour la pâte et tiédir à peine le lait." },
+    { "text": "Tamiser la farine dans un grand bol, puis ajouter le sucre et le sel." },
+    { "text": "Ajouter les œufs et le beurre fondu pour la pâte." },
+    { "text": "Verser le lait peu à peu, en fouettant pour éviter les grumeaux." },
+    { "text": "Ajouter le rhum et la vanille." },
+    { "text": "Laisser reposer la pâte.", "duration": "PT30M" },
+    { "text": "Faire chauffer un peu de beurre pour la poêle et y verser une louche de préparation." },
+    { "text": "Cuire chaque crêpe des deux côtés, jusqu'à ce qu'elle soit bien dorée." },
+    { "text": "Réserver au fur et à mesure sur une assiette, sous une feuille d'aluminium." }
+  ],
+  "tips": "Donne 15 à 20 crêpes.\nUn demi-verre de bière blonde peut remplacer le rhum.\nPour des crêpes plus légères, remplacer un cinquième de la farine par de la fécule de maïs.",
+  "photo": {
+    "author": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
+  }
+}
