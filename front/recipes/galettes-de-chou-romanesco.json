@@ -12,7 +12,7 @@
     { "name": "œuf", "quantity": { "value": 1, "unit": "PIECE" } },
     { "name": "lait", "quantity": { "value": 4, "unit": "TABLESPOON" } },
     { "name": "crème liquide", "quantity": { "value": 2, "unit": "TABLESPOON" } },
-    { "name": "fromage râpé", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "fromage râpé", "precision": "végétarien", "quantity": { "value": 50, "unit": "GRAM" } },
     { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
     { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
     { "name": "sel" },

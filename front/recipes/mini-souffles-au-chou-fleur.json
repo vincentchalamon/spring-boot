@@ -9,7 +9,11 @@
   "recommended": false,
   "ingredients": [
     { "name": "chou-fleur", "quantity": { "value": 400, "unit": "GRAM" } },
-    { "name": "fromage râpé", "precision": "allégé", "quantity": { "value": 60, "unit": "GRAM" } },
+    {
+      "name": "fromage râpé",
+      "precision": "végétarien, allégé",
+      "quantity": { "value": 60, "unit": "GRAM" }
+    },
     { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
     { "name": "beurre", "precision": "allégé, mou", "quantity": { "value": 40, "unit": "GRAM" } },
     { "name": "lait", "precision": "écrémé", "quantity": { "value": 100, "unit": "MILLILITER" } },
