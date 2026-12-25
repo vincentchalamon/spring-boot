@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { matchIngredients } from '../cooking/matching'
-import { normalize, recipes } from './recipes'
+import { normalize, type RecipeFile, toRecipes } from './recipes'
 import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, UNITS } from './types'
 
 /*
@@ -8,12 +8,21 @@ import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, UNITS } from './type
  * l'application afficherait mal, et les erreurs faciles à commettre.
  */
 
+const recipes = toRecipes(
+  import.meta.glob<RecipeFile>('../../recipes/*.json', { eager: true, import: 'default' }),
+  import.meta.glob<string>('../../recipes/*.webp', { eager: true, import: 'default' }),
+)
+const testRecipes = toRecipes(
+  import.meta.glob<RecipeFile>('../../e2e/recipes/*.json', { eager: true, import: 'default' }),
+  import.meta.glob<string>('../../e2e/recipes/*.webp', { eager: true, import: 'default' }),
+)
+
 const LICENSE = /^(CC0|Domaine public|CC BY(-SA)? \d\.\d)$/
 
 /** Aliments d'origine animale, laitiers ou contenant du gluten, sauf les exceptions retirées avant. */
 const NOT = {
   VEGETARIAN:
-    /\b(poulet|dinde|canard|boeuf|veau|porc|agneau|jambon|lardons?|bacon|saucisses?|chorizo|poisson|saumon|thon|cabillaud|anchois|crevettes?|gelatine)\b/,
+    /\b(viande|poulet|dinde|canard|boeuf|veau|porc|agneau|jambon|lardons?|bacon|saucisses?|chorizo|poisson|saumon|thon|cabillaud|anchois|crevettes?|gelatine)\b/,
   VEGAN: /\b(oeufs?|miel)\b/,
   LACTOSE_FREE:
     /\b(lait|beurre|creme|yaourts?|skyr|fromages?|mascarpone|ricotta|mozzarella|parmesan|feta|chevre|gruyere|emmental|comte|cheddar|roquefort|reblochon|petits?-suisses?|chocolat (blanc|au lait))\b/,
@@ -44,7 +53,11 @@ function expectKeys(value: object, required: string[], optional: string[] = []) 
 const texts = ({ steps, tips = '' }: Recipe) =>
   [...steps.map(({ text }) => text), ...tips.split('\n')].filter(Boolean)
 
-describe.each(recipes)('$id', (recipe) => {
+test.each(recipes)('$id a une photo', ({ image }) => {
+  expect(image).toBeTruthy()
+})
+
+describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
   const { id, title, type, diets, servings, calories, cookware, ovenTemperature, ingredients, steps, photo } =
     recipe
 
@@ -102,19 +115,18 @@ describe.each(recipes)('$id', (recipe) => {
 
   test('aucune quantité dans le texte des étapes : elle ne suivrait pas les portions', () => {
     for (const { text } of steps)
-      expect(text.replace(/\d+ (°C|min|h|s|mm|cm)\b|\d+ °C/g, '')).not.toMatch(/\d/)
+      expect(text.replace(/\d+( à \d+)? (min|h|s|mm|cm)\b|\d+ °C/g, '')).not.toMatch(/\d/)
   })
 
   test('températures : "180 °C", seule écriture que l\'application convertit', () => {
     for (const text of texts(recipe)) expect(text.replace(/(?<![\d.,])\d+ °C/g, '')).not.toContain('°')
   })
 
-  test('température du four écrite dans une étape', () => {
+  test('la température annoncée est la première des étapes', () => {
     const temperatures = steps.flatMap(({ text }) =>
       [...text.matchAll(/(\d+) °C/g)].map(([, value]) => Number(value)),
     )
-    if (ovenTemperature) expect(temperatures).toContain(ovenTemperature)
-    else expect(temperatures).toEqual([])
+    expect(temperatures[0]).toBe(ovenTemperature)
   })
 
   test('ingrédients : ni doublon, ni oubli dans les étapes', () => {

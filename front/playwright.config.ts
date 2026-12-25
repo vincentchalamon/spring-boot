@@ -17,7 +17,9 @@ export default defineConfig({
     { name: 'small-phone', use: { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true } },
   ],
   webServer: {
-    command: 'npm run preview -- --strictPort',
+    // Un build à part, avec les recettes de test.
+    command:
+      'npx vite build --mode e2e --outDir dist-e2e --logLevel warn && npx vite preview --outDir dist-e2e --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
   },

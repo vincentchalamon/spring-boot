@@ -2,23 +2,27 @@ import type { Recipe, RecipePage, RecipeQuery } from './types'
 
 /*
  * Les recettes sont des fichiers de `recipes/`, embarqués dans l'application : un JSON et une photo par
- * recette, dont le nom est l'identifiant. Seul fichier à réécrire quand l'API existera : `listRecipes` et
+ * recette, dont le nom est l'identifiant. Les tests lisent celles de `e2e/recipes/` (voir vite.config.ts), pour
+ * ne pas dépendre du contenu. Seul fichier à réécrire quand l'API existera : `listRecipes` et
  * `getRecipe` garderont la même signature.
  */
 
 export const PAGE_SIZE = 10
 
-const files = import.meta.glob<Omit<Recipe, 'id' | 'image'>>('../../recipes/*.json', {
-  eager: true,
-  import: 'default',
-})
-const photos = import.meta.glob<string>('../../recipes/*.webp', { eager: true, import: 'default' })
+export type RecipeFile = Omit<Recipe, 'id' | 'image'>
 
-export const recipes: Recipe[] = Object.entries(files).map(([path, recipe]) => ({
-  ...recipe,
-  id: path.slice(path.lastIndexOf('/') + 1, -'.json'.length),
-  image: photos[path.replace('.json', '.webp')],
-}))
+export function toRecipes(files: Record<string, RecipeFile>, photos: Record<string, string>): Recipe[] {
+  return Object.entries(files).map(([path, recipe]) => ({
+    ...recipe,
+    id: path.slice(path.lastIndexOf('/') + 1, -'.json'.length),
+    image: photos[path.replace('.json', '.webp')],
+  }))
+}
+
+export const recipes = toRecipes(
+  import.meta.glob<RecipeFile>('#recipes/*.json', { eager: true, import: 'default' }),
+  import.meta.glob<string>('#recipes/*.webp', { eager: true, import: 'default' }),
+)
 
 /** Sans accents ni majuscules, pour que "oeuf" trouve "Œuf". */
 export function normalize(text: string): string {

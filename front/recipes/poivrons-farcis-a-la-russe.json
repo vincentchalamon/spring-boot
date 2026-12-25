@@ -1,0 +1,49 @@
+{
+  "title": "Poivrons farcis à la russe",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "servings": 6,
+  "calories": 420,
+  "cookware": "grande sauteuse",
+  "recommended": true,
+  "ingredients": [
+    { "name": "poivrons", "quantity": { "value": 6, "unit": "PIECE" } },
+    { "name": "bœuf haché", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "riz", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "tomates", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "oignons jaunes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "oignon rouge", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "carottes", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "céleri", "quantity": { "value": 2, "unit": "BRANCH" } },
+    { "name": "huile végétale" },
+    { "name": "herbes aromatiques" },
+    { "name": "épices" },
+    { "name": "sel" }
+  ],
+  "steps": [
+    { "text": "Couper le chapeau des poivrons et les vider." },
+    { "text": "Cuire le riz à moitié dans l'eau bouillante, puis l'égoutter.", "duration": "PT8M" },
+    { "text": "Hacher les oignons jaunes, l'oignon rouge, les carottes et le céleri." },
+    { "text": "Hacher les tomates en gardant leur jus." },
+    {
+      "text": "Pour la sauce, réserver un tiers des carottes, la moitié du céleri et un peu d'oignon rouge."
+    },
+    {
+      "text": "Mélanger le bœuf, le riz et les autres légumes hachés, puis ajouter le sel, les herbes et les épices."
+    },
+    { "text": "Farcir les poivrons." },
+    { "text": "Dans la sauteuse, faire revenir les légumes réservés dans l'huile." },
+    {
+      "text": "Ajouter les poivrons, les tomates avec leur jus et une louche d'eau : les poivrons doivent être à moitié couverts."
+    },
+    {
+      "text": "Couvrir et cuire à feu moyen 30 à 40 min, jusqu'à ce que la farce soit cuite à cœur.",
+      "duration": "PT30M"
+    }
+  ],
+  "photo": {
+    "author": "Alice Wiegand",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gef%C3%BCllte_Paprika_Nahansicht_2026.jpg"
+  }
+}

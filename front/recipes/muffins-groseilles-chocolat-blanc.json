@@ -1,0 +1,35 @@
+{
+  "title": "Muffins groseilles et chocolat blanc",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "servings": 10,
+  "calories": 330,
+  "cookware": "moules à muffins",
+  "ovenTemperature": 180,
+  "recommended": true,
+  "ingredients": [
+    { "name": "groseilles", "precision": "égrappées", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "chocolat blanc", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "huile végétale", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Tamiser la farine dans un saladier, puis ajouter la levure, le sucre et le sel." },
+    { "text": "Creuser un puits, y verser les œufs, le lait et l'huile, puis mélanger." },
+    { "text": "Couper chaque carré de chocolat blanc en quatre et incorporer les morceaux." },
+    { "text": "Ajouter délicatement les groseilles." },
+    { "text": "Répartir la pâte dans les moules." },
+    { "text": "Enfourner à 180 °C, 20 à 30 min selon la taille des moules.", "duration": "PT20M" }
+  ],
+  "photo": {
+    "author": "Thriving Vegetarian",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cranberry_Corn_Muffins.jpg"
+  }
+}
