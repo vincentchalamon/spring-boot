@@ -103,6 +103,29 @@ test('deux minuteurs, un détour, puis le retour', async ({ page }) => {
   await expect(button(page, 'Précédente')).toHaveText('Précédente')
 })
 
+test("arrêter un minuteur, puis annuler l'arrêt", async ({ page }) => {
+  await cookUntil(page, 4)
+  await button(page, 'Lancer un minuteur de 15 min').click()
+  await page.clock.fastForward('05:00')
+  await button(page, 'Arrêter le minuteur').click()
+  await expect(page.getByRole('timer')).toBeHidden()
+  await expect(button(page, 'Lancer un minuteur de 15 min')).toBeVisible()
+  await expect(button(page, "Annuler l'arrêt du minuteur")).toBeFocused()
+
+  await page.clock.fastForward('01:00')
+  await button(page, "Annuler l'arrêt du minuteur").click()
+  await expect(page.getByRole('timer')).toHaveText(/0?[89]:\d\d/)
+  await expect(button(page, 'Pause')).toBeFocused()
+
+  await button(page, 'Arrêter le minuteur').click()
+  await button(page, 'Suivante').click()
+  await button(page, 'Précédente').click()
+  await expect(button(page, 'Lancer un minuteur de 15 min')).toBeVisible()
+  await expect(button(page, "Annuler l'arrêt du minuteur")).toBeHidden()
+  await page.clock.fastForward('15:00')
+  await expect(page.getByRole('alert')).toBeHidden()
+})
+
 test('seul "Suivante" marque une étape comme faite', async ({ page }) => {
   await cookUntil(page, 3)
   await button(page, 'Étape 3 sur 7').click()
