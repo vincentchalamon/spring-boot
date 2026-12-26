@@ -20,6 +20,18 @@ test('le défilement charge toutes les recettes, sans doublon', async ({ page })
   expect(titles).toHaveLength(readdirSync('e2e/recipes').filter((file) => file.endsWith('.json')).length)
 })
 
+test('deux recettes par ligne, même sur un téléphone de 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  const tops = await page
+    .getByRole('main')
+    .getByRole('listitem')
+    .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top))
+  // La grande recette d'abord, puis deux par ligne.
+  expect(tops.length).toBeGreaterThan(2)
+  expect(tops[2]).toBe(tops[1])
+})
+
 test("la recherche filtre pendant la frappe et se garde dans l'adresse", async ({ page }) => {
   await page.goto('/')
   await search(page).pressSequentially('framboise')

@@ -76,7 +76,7 @@ export function RecipeListPage() {
 function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
   return (
     <ul
-      className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(9rem,40%)),1fr))] gap-x-4 gap-y-6.5 lg:gap-x-6 lg:gap-y-8 ${
+      className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(8rem,40%)),1fr))] gap-x-4 gap-y-6.5 lg:gap-x-6 lg:gap-y-8 ${
         before.length > 0 ? 'lg:grid-cols-[1fr_1fr_2fr]' : 'lg:grid-cols-[2fr_1fr_1fr]'
       }`}
     >
