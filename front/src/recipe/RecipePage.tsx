@@ -10,6 +10,8 @@ import {
 import { getRecipe } from '../api/recipes'
 import type { Ingredient, Recipe, Step } from '../api/types'
 import { BackLink } from '../app/BackLink'
+import { IconButton } from '../app/IconButton'
+import { printPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { formatClock } from '../cooking/formatClock'
 import { cooking, launchTimer, useStepTimer } from '../cooking/state'
@@ -18,7 +20,7 @@ import { settings } from '../settings/settings'
 import { describeDuration, formatDuration, parseDuration } from './duration'
 import { describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
-import { formatQuantity, formatTemperature, formatText, scale } from './quantity'
+import { formatQuantity, formatTemperature, formatText, scale, splitDurations } from './quantity'
 import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
@@ -38,52 +40,63 @@ export function RecipePage() {
   const recipe = useLoaderData<typeof recipeLoader>()
   const { state } = useLocation()
   const { units } = settings.use()
+  const { servings } = useServings(recipe)
   const { title, type, diets, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
 
   return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
       <PageTitle>{title}</PageTitle>
-      <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150">
+      <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150 print:float-right print:mb-5 print:ml-6 print:h-[4.5cm] print:min-h-0 print:w-[6cm] print:overflow-hidden print:rounded-lg">
         <RecipePhoto recipe={recipe} />
         {/* La photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
-        <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60" />
+        <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60 print:hidden" />
       </div>
-      <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10">
-        <div>
+      <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10 print:bg-transparent print:p-0 print:text-text">
+        <div className="print:hidden">
           {state?.fromFavorites ? (
             <BackLink to="/favorites">Favoris</BackLink>
           ) : (
             <BackLink to="/">Toutes les recettes</BackLink>
           )}
         </div>
-        <div className="flex flex-col gap-4.5">
-          <p className="font-semibold text-lg text-sun">
+        <div className="flex flex-col gap-4.5 print:gap-3">
+          <p className="font-semibold text-lg text-sun print:text-accent">
             {[TYPE_LABELS[type], ...describeDiets(diets)].join(', ')}
           </p>
           <h1
             tabIndex={-1}
-            className="text-balance break-words font-extrabold font-title text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.95] tracking-tight outline-none"
+            className="text-balance break-words font-extrabold font-title text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.95] tracking-tight outline-none print:order-first print:text-[2.25rem]"
           >
             {title}
           </h1>
-          <ul className="text-brand-muted text-lg leading-snug">
+          <ul className="text-brand-muted text-lg leading-snug print:text-text">
+            {/* À l'écran, les portions sont au-dessus des ingrédients. */}
+            <li className="hidden print:list-item">{formatServings(servings)}</li>
             <li>Durée : {describeDuration(recipe)}</li>
             <li>{calories} kcal par portion</li>
             {cookware && <li>Contenant : {cookware}</li>}
             {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
           </ul>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 print:hidden">
             <CookLink recipe={recipe} />
             <FavoriteButton recipe={recipe} />
+            <IconButton
+              label="Enregistrer en PDF"
+              path="M12 4v11m-5-5 5 5 5-5M5 20h14"
+              onClick={() => printPage(title)}
+            />
           </div>
         </div>
       </header>
       <Ingredients recipe={recipe} />
-      <section aria-labelledby="steps" className="flex flex-col gap-6 px-4 py-9 md:px-16 lg:py-11">
+      <section
+        aria-labelledby="steps"
+        className="flex flex-col gap-6 px-4 py-9 md:px-16 lg:py-11 print:gap-3 print:p-0 print:pt-5"
+      >
         <h2 id="steps" className="font-extrabold font-title text-[2.125rem] leading-none">
           Préparation
         </h2>
-        <ol className="flex flex-col gap-6 text-lg">
+        <ol className="flex flex-col gap-6 text-lg print:gap-2">
           {steps.map((step, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: les étapes n'ont pas d'identifiant et ne changent pas d'ordre
             <StepRow key={index} recipe={recipe} step={step} index={index} />
@@ -91,11 +104,16 @@ export function RecipePage() {
         </ol>
         {tips && (
           <>
-            <h2 className="mt-3 font-extrabold font-title text-[2.125rem] leading-none">Conseils</h2>
-            <p className="whitespace-pre-line text-lg">{formatText(tips, units)}</p>
+            <h2 className="mt-3 print:mt-1 font-extrabold font-title text-[2.125rem] leading-none">
+              Conseils
+            </h2>
+            <p className="whitespace-pre-line text-lg print:break-inside-avoid">{formatText(tips, units)}</p>
           </>
         )}
-        {photo && <PhotoCredit photo={photo} />}
+        <div className="flex break-inside-avoid break-before-avoid justify-between gap-4">
+          {photo && <PhotoCredit photo={photo} />}
+          <p className="mt-3 hidden shrink-0 text-[0.9375rem] text-muted print:block">Obi-Wan Quinoa</p>
+        </div>
       </section>
     </main>
   )
@@ -132,7 +150,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
   return (
     <section
       aria-labelledby="ingredients"
-      className="flex flex-col gap-5 bg-panel px-4 py-9 md:px-16 lg:px-12 lg:py-11"
+      className="flex flex-col gap-5 bg-panel px-4 py-9 md:px-16 lg:px-12 lg:py-11 print:clear-both print:mt-5 print:gap-3 print:rounded-xl print:px-6 print:py-4"
     >
       <h2
         id="ingredients"
@@ -140,7 +158,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
       >
         Ingrédients
       </h2>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 print:hidden">
         <ServingsButton
           label="Une portion de moins"
           disabled={servings <= 1}
@@ -157,7 +175,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
           +
         </ServingsButton>
       </div>
-      <ul className="text-lg">
+      <ul className="text-lg print:columns-2 print:gap-12 print:[column-rule:1px_solid_var(--color-panel-line)]">
         {recipe.ingredients.map((ingredient, index) => (
           <IngredientRow
             // biome-ignore lint/suspicious/noArrayIndexKey: les ingrédients n'ont pas d'identifiant et ne changent pas d'ordre
@@ -203,7 +221,7 @@ function IngredientRow({
   const { units } = settings.use()
 
   return (
-    <li className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-panel-line border-t py-3 leading-snug">
+    <li className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-panel-line border-t py-3 leading-snug print:break-inside-avoid print:grid-cols-[minmax(min-content,7.5rem)_minmax(0,1fr)] print:gap-3 print:py-1.5">
       <span className="font-bold">
         {quantity && formatQuantity(scale(quantity, servings, recipeServings), units)}
       </span>
@@ -219,18 +237,42 @@ type StepRowProps = { recipe: Recipe; step: Step; index: number }
 
 function StepRow({ recipe, step: { text, duration }, index }: StepRowProps) {
   const { units } = settings.use()
+  const parts = splitDurations(formatText(text, units))
 
   return (
-    <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
-      <span aria-hidden="true" className="font-extrabold font-title text-3xl text-accent leading-7">
+    <li className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[2.75rem_minmax(0,1fr)_auto] print:break-inside-avoid">
+      <span
+        aria-hidden="true"
+        className="font-extrabold font-title text-3xl text-accent leading-7 print:text-2xl"
+      >
         {index + 1}
       </span>
-      <p>{formatText(text, units)}</p>
+      <p>
+        {parts.map((part, position) =>
+          position % 2 === 1 ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: découpage d'un texte qui ne change pas
+            <PrintedDuration key={position}>{part}</PrintedDuration>
+          ) : (
+            part
+          ),
+        )}
+        {duration && parts.length === 1 && (
+          <span className="hidden print:inline">
+            {' '}
+            <PrintedDuration>{formatDuration(parseDuration(duration))}</PrintedDuration>
+          </span>
+        )}
+      </p>
       {duration && (
         <StepTimer recipe={recipe} step={index} duration={formatDuration(parseDuration(duration))} />
       )}
     </li>
   )
+}
+
+/** Mise en valeur sur le papier seulement : à l'écran, le bouton du minuteur y suffit. */
+function PrintedDuration({ children }: { children: string }) {
+  return <span className="print:whitespace-nowrap print:font-bold print:text-accent">{children}</span>
 }
 
 type StepTimerProps = { recipe: Recipe; step: number; duration: string }
@@ -245,7 +287,7 @@ function StepTimer({ recipe, step, duration }: StepTimerProps) {
       aria-label={running ? undefined : `Lancer un minuteur de ${duration}`}
       aria-disabled={!!running}
       onClick={running ? undefined : () => launchTimer(recipe, step, servings)}
-      className="col-start-2 flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full bg-tint pr-4 pl-3.5 font-bold text-accent text-base tabular-nums md:col-start-3 md:-my-2"
+      className="col-start-2 flex min-h-11 items-center gap-2 self-start justify-self-start rounded-full bg-tint pr-4 pl-3.5 font-bold text-accent text-base tabular-nums md:col-start-3 md:-my-2 print:hidden"
     >
       <TimerIcon />
       {running ? formatClock(running.left) : duration}

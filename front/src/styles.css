@@ -105,6 +105,34 @@
   }
 }
 
+/* Une recette sur papier ou en PDF : toujours en clair, et peu d'encre. Le reste est en variantes `print:`. */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+  /* Sans lui, les marges prennent le vert de la WebView (capacitor.config.ts). */
+  background: #ffffff;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    background: #ffffff;
+    font-size: 10pt;
+    print-color-adjust: exact;
+    --color-ground: #ffffff;
+    --color-panel: #fff9e3;
+    --color-panel-title: var(--color-accent);
+    --color-panel-line: #e0d3a4;
+  }
+
+  h2 {
+    break-after: avoid;
+    color: var(--color-accent);
+    font-size: 1.625rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

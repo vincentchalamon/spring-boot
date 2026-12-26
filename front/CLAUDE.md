@@ -46,6 +46,7 @@ Depuis `front/` :
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
 - Le code qui appelle Android passe par `src/app/native.ts` et `src/cooking/notifications.ts`.
+- Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
@@ -59,6 +60,7 @@ Depuis `front/` :
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
+- La recette imprimée (PDF) est la fiche elle-même, avec des variantes `print:` : toujours en clair, peu d'encre, deux pages au plus. Un nouvel élément de la fiche qui ne sert qu'à l'écran porte `print:hidden`.
 - Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes, sur téléphone, petit téléphone (360 x 640) et tablette.
 
 ## Git

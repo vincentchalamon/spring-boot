@@ -72,6 +72,11 @@ export function formatText(text: string, system: UnitSystem): string {
   return text.replace(/(\d+) °C/g, (_, celsius) => formatTemperature(Number(celsius), system))
 }
 
+/** Découpe un texte autour de ses durées, "30 s", "20 à 25 min" ou "1 h 30" : une partie sur deux en est une. */
+export function splitDurations(text: string): string[] {
+  return text.split(/(\d+(?: à \d+)? (?:h(?: \d+)?|min|s)\b)/)
+}
+
 function formatMetric(value: number, unit: string, thousands: string): string {
   if (Math.round(value) >= 1000) return join(formatDecimal(value / 1000, 2), thousands)
   return join(formatDecimal(value, value < 10 ? 1 : 0), unit)
