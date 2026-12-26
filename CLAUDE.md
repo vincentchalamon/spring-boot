@@ -2,7 +2,7 @@
 
 Ce dépôt est un **projet d'apprentissage** : Vincent (développeur Symfony / API Platform expert) apprend Java et Spring Boot en construisant une API REST de gestion de recettes. Ces règles priment sur le `CLAUDE.md` global (notamment : la pédagogie prime sur la concision).
 
-L'application (Android et web) est écrite par Claude dans un autre dépôt, `obi-wan-quinoa` (`~/Sites/obi-wan-quinoa`), avec son propre `CLAUDE.md`. Ici, tout est en Java.
+L'application (Android et web) est écrite par Claude dans un autre dépôt, [`obi-wan-quinoa`](https://github.com/vincentchalamon/obi-wan-quinoa), avec son propre `CLAUDE.md`. Ici, tout est en Java.
 
 ## Rôle de Claude
 
