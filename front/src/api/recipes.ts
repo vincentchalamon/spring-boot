@@ -29,7 +29,7 @@ export function normalize(text: string): string {
 }
 
 export function matches(recipe: Recipe, query: RecipeQuery): boolean {
-  const { recommended, types, diets, minCalories = 0, maxCalories = Number.POSITIVE_INFINITY } = query
+  const { recommended, types, diets, maxCalories = Number.POSITIVE_INFINITY } = query
   const searched = normalize(
     [recipe.title, recipe.cookware, ...recipe.ingredients.map(({ name }) => name)].join('\n'),
   )
@@ -37,12 +37,15 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
     (!recommended || recipe.recommended) &&
     (types.length === 0 || types.includes(recipe.type)) &&
     diets.every((diet) => recipe.diets.includes(diet)) &&
-    recipe.calories >= minCalories &&
     recipe.calories <= maxCalories &&
     normalize(query.search)
       .split(/\s+/)
       .every((word) => searched.includes(word))
   )
+}
+
+export function countRecipes(query: RecipeQuery): number {
+  return recipes.filter((recipe) => matches(recipe, query)).length
 }
 
 export async function listRecipes(query: RecipeQuery, page: number): Promise<RecipePage> {

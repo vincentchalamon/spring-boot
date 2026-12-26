@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { parseQuery } from '../recipe/query'
-import { matches, normalize, recipes } from './recipes'
+import { countRecipes, matches, normalize, recipes } from './recipes'
 
 const find = (search: string) =>
   recipes.filter((recipe) => matches(recipe, parseQuery(new URLSearchParams(search)))).map(({ id }) => id)
@@ -40,11 +40,11 @@ describe('recherche et filtres', () => {
     expect(find('diet=VEGAN&diet=LOW_FAT&type=STARTER')).toEqual(['gaspacho'])
   })
 
-  test('les calories incluent les bornes', () => {
-    expect(find('minCalories=460&maxCalories=480')).toEqual([
-      'poulet-roti-au-citron',
-      'risotto-aux-champignons',
-    ])
+  test('le maximum de calories est inclus', () => {
+    const query = { ...parseQuery(new URLSearchParams()), maxCalories: 290 }
+    const found = recipes.filter((recipe) => matches(recipe, query)).map(({ calories }) => calories)
+    expect(Math.max(...found)).toBe(290)
+    expect(countRecipes(query)).toBe(found.length)
   })
 
   test('recommandées seulement', () => {

@@ -45,14 +45,57 @@ test('le panneau applique les filtres, puis chacun se retire', async ({ page }) 
   const panel = page.getByRole('dialog', { name: 'Filtres' })
   await panel.getByRole('checkbox', { name: 'Dessert' }).check()
   await panel.getByRole('checkbox', { name: 'Sans gluten' }).check()
-  await panel.getByLabel('Maximum').fill('300')
-  await panel.getByRole('button', { name: 'Voir les recettes' }).click()
+  await panel.getByRole('radio', { name: '300' }).check()
+  await expect(panel.getByRole('group', { name: 'Calories par portion 300 kcal max' })).toBeVisible()
+  await panel.getByRole('button', { name: 'Voir 2 recettes' }).click()
   await expect(panel).toBeHidden()
   await expect(cards(page)).toHaveText(['Riz au lait', 'Verrine chocolat framboise'])
 
   await page.getByRole('button', { name: '300 kcal max' }).click()
   await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Riz au lait', 'Verrine chocolat framboise'])
   await expect(page).toHaveURL('/?type=DESSERT&diet=GLUTEN_FREE')
+})
+
+test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
+  await page.goto('/?q=chocolat&type=DESSERT')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const panel = page.getByRole('dialog', { name: 'Filtres' })
+  const dessert = panel.getByRole('checkbox', { name: 'Dessert' })
+  await expect(panel.getByRole('button', { name: 'Voir 2 recettes' })).toBeVisible()
+  await panel.getByRole('radio', { name: '300' }).check()
+  await expect(panel.getByRole('button', { name: 'Voir 1 recette', exact: true })).toBeVisible()
+
+  await dessert.uncheck()
+  await panel.getByRole('checkbox', { name: 'Sauce' }).check()
+  const none = panel.getByRole('button', { name: 'Aucune recette' })
+  await expect(none).toHaveAttribute('aria-disabled', 'true')
+  await none.click({ force: true })
+  await expect(panel).toBeVisible()
+
+  await panel.getByRole('button', { name: 'Effacer' }).click()
+  await expect(panel.getByRole('radio', { name: 'Tout' })).toBeChecked()
+  await panel.getByRole('button', { name: /^Voir \d+ recettes$/ }).click()
+  await expect(page).toHaveURL('/?q=chocolat')
+})
+
+test("l'échelle : tous les crans visibles, réglable au clavier", async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const calories = page.getByRole('group', { name: 'Calories par portion' })
+  const stops = await calories.locator('label').evaluateAll((labels) =>
+    labels.map((label) => {
+      const { left, right, width, height } = label.getBoundingClientRect()
+      return { inside: left >= 0 && right <= window.innerWidth, size: Math.min(width, height) }
+    }),
+  )
+  expect(stops).toHaveLength(7)
+  for (const { inside, size } of stops) {
+    expect(inside).toBe(true)
+    expect(size).toBeGreaterThanOrEqual(44)
+  }
+  await calories.getByRole('radio', { name: 'Tout' }).focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(calories.getByRole('radio', { name: '1000' })).toBeChecked()
 })
 
 test('fermer le panneau ne change rien et rend le focus', async ({ page }) => {
