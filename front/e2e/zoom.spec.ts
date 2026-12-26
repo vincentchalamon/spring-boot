@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
+
+const overflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - window.screen.width)
 
 /** Réglage de taille de police d'Android. */
 test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
@@ -16,7 +19,14 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
   ]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.screen.width)
-    expect(overflow, path).toBeLessThanOrEqual(0)
+    expect(await overflow(page), path).toBeLessThanOrEqual(0)
   }
+
+  await page.goto('/?maxCalories=1000')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  expect(await overflow(page), 'filtres').toBeLessThanOrEqual(0)
+  // L'échelle, elle, défile : elle s'ouvre sur le cran choisi.
+  const box = await page.getByRole('radio', { name: '1000' }).boundingBox()
+  expect(box?.x).toBeGreaterThanOrEqual(0)
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
 })

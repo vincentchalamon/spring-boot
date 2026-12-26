@@ -73,7 +73,6 @@ export type RecipeQuery = {
   types: RecipeType[]
   /** Tous à la fois. */
   diets: Diet[]
-  minCalories?: number
   maxCalories?: number
 }
 

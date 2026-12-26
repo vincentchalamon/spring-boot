@@ -37,11 +37,6 @@ export function RecipeListPage() {
               {DIET_LABELS[diet]}
             </ActiveFilter>
           ))}
-          {query.minCalories && (
-            <ActiveFilter onRemove={() => change({ minCalories: undefined })}>
-              {query.minCalories} kcal min
-            </ActiveFilter>
-          )}
           {query.maxCalories && (
             <ActiveFilter onRemove={() => change({ maxCalories: undefined })}>
               {query.maxCalories} kcal max
@@ -77,10 +72,11 @@ export function RecipeListPage() {
   )
 }
 
+/** Deux colonnes sur un téléphone, une seule si le texte est agrandi. */
 function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
   return (
     <ul
-      className={`grid grid-cols-2 gap-x-4 gap-y-6.5 lg:gap-x-6 lg:gap-y-8 ${
+      className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(8rem,40%)),1fr))] gap-x-4 gap-y-6.5 lg:gap-x-6 lg:gap-y-8 ${
         before.length > 0 ? 'lg:grid-cols-[1fr_1fr_2fr]' : 'lg:grid-cols-[2fr_1fr_1fr]'
       }`}
     >
@@ -90,7 +86,7 @@ function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
         </li>
       ))}
       <li
-        className={`col-span-2 min-w-0 lg:col-span-1 lg:row-span-2 lg:min-h-125 ${
+        className={`col-span-full min-w-0 lg:col-span-1 lg:row-span-2 lg:min-h-125 ${
           before.length > 0 ? 'lg:col-start-3 lg:row-start-1' : ''
         }`}
       >
