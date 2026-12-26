@@ -85,29 +85,53 @@ test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   await expect(panel).toBeVisible()
 
   await panel.getByRole('button', { name: 'Effacer' }).click()
-  await expect(panel.getByRole('radio', { name: 'Tout' })).toBeChecked()
+  for (const all of await panel.getByRole('radio', { name: 'Tout' }).all()) await expect(all).toBeChecked()
   await panel.getByRole('button', { name: /^Voir \d+ recettes$/ }).click()
   await expect(page).toHaveURL('/?q=chocolat')
 })
 
-test("l'échelle : tous les crans visibles, réglable au clavier", async ({ page }) => {
-  await page.goto('/')
+for (const [name, last] of [
+  ['Durée', '2 h'],
+  ['Calories par portion', '1000'],
+] as const) {
+  test(`échelle "${name}" : tous les crans visibles, réglable au clavier`, async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Filtres' }).click()
+    const scale = page.getByRole('group', { name })
+    const stops = await scale.locator('label').evaluateAll((labels) =>
+      labels.map((label) => {
+        const { left, right, width, height } = label.getBoundingClientRect()
+        return { inside: left >= 0 && right <= window.innerWidth, size: Math.min(width, height) }
+      }),
+    )
+    expect(stops).toHaveLength(7)
+    for (const { inside, size } of stops) {
+      expect(inside).toBe(true)
+      expect(size).toBeGreaterThanOrEqual(44)
+    }
+    await scale.getByRole('radio', { name: 'Tout' }).focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(scale.getByRole('radio', { name: last, exact: true })).toBeChecked()
+  })
+}
+
+test('durée maximale : le repos final compte, ou non', async ({ page }) => {
+  await page.goto('/?type=DESSERT')
   await page.getByRole('button', { name: 'Filtres' }).click()
-  const calories = page.getByRole('group', { name: 'Calories par portion' })
-  const stops = await calories.locator('label').evaluateAll((labels) =>
-    labels.map((label) => {
-      const { left, right, width, height } = label.getBoundingClientRect()
-      return { inside: left >= 0 && right <= window.innerWidth, size: Math.min(width, height) }
-    }),
-  )
-  expect(stops).toHaveLength(7)
-  for (const { inside, size } of stops) {
-    expect(inside).toBe(true)
-    expect(size).toBeGreaterThanOrEqual(44)
-  }
-  await calories.getByRole('radio', { name: 'Tout' }).focus()
-  await page.keyboard.press('ArrowLeft')
-  await expect(calories.getByRole('radio', { name: '1000' })).toBeChecked()
+  const panel = page.getByRole('dialog', { name: 'Filtres' })
+  const included = panel.getByRole('radio', { name: 'Repos compris' })
+  await expect(included).toBeHidden()
+  await panel.getByRole('radio', { name: '30 min' }).check()
+  await expect(included).toBeChecked()
+  await expect(panel.getByRole('button', { name: 'Aucune recette' })).toBeVisible()
+  await panel.getByRole('radio', { name: 'Repos exclu' }).check()
+  await expect(panel.getByRole('group', { name: 'Durée 30 min max, repos exclu' })).toBeVisible()
+  await panel.getByRole('button', { name: 'Voir 2 recettes' }).click()
+  await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Verrine chocolat framboise'])
+  await expect(page).toHaveURL('/?type=DESSERT&maxDuration=30&rest=excluded')
+
+  await page.getByRole('button', { name: '30 min max, repos exclu' }).click()
+  await expect(page).toHaveURL('/?type=DESSERT')
 })
 
 test('fermer le panneau ne change rien et rend le focus', async ({ page }) => {

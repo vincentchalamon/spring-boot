@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 9,
   "calories": 250,
+  "duration": "PT50M",
+  "restDuration": "PT45M",
   "cookware": "moule à manqué",
   "ovenTemperature": 180,
   "recommended": false,

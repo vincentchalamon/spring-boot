@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 980,
+  "duration": "PT1H45M",
   "cookware": "petit moule à cake ou rond de 14 cm",
   "ovenTemperature": 180,
   "recommended": false,

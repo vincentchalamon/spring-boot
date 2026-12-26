@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 450,
+  "duration": "PT20M",
   "recommended": true,
   "ingredients": [
     { "name": "pâtes", "precision": "sèches", "quantity": { "value": 80, "unit": "GRAM" } },

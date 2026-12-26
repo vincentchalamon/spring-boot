@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
   "servings": 4,
   "calories": 80,
+  "duration": "PT45M",
   "cookware": "casserole",
   "recommended": false,
   "ingredients": [

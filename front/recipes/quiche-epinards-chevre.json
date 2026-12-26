@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 4,
   "calories": 760,
+  "duration": "PT50M",
   "cookware": "moule à tarte",
   "ovenTemperature": 220,
   "recommended": false,

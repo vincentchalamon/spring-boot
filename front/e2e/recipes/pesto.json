@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 250,
+  "duration": "PT15M",
   "cookware": "mixeur",
   "recommended": false,
   "ingredients": [

@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 4,
   "calories": 240,
+  "duration": "PT1H10M",
   "cookware": "ramequins",
   "ovenTemperature": 180,
   "recommended": false,

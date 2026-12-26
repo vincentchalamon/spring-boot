@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 290,
+  "duration": "PT25M",
+  "restDuration": "PT1H",
   "cookware": "verrines",
   "recommended": false,
   "ingredients": [

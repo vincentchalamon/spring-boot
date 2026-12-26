@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "LACTOSE_FREE"],
   "servings": 1,
   "calories": 570,
+  "duration": "PT30M",
   "cookware": "wok",
   "recommended": true,
   "ingredients": [

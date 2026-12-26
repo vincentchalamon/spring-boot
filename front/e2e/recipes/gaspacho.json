@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
   "servings": 4,
   "calories": 110,
+  "duration": "PT25M",
+  "restDuration": "PT2H",
   "cookware": "mixeur",
   "recommended": false,
   "ingredients": [

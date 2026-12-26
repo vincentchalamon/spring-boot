@@ -15,7 +15,7 @@ import { formatClock } from '../cooking/formatClock'
 import { cooking, launchTimer, useStepTimer } from '../cooking/state'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
-import { formatDuration, parseDuration } from './duration'
+import { describeDuration, formatDuration, parseDuration } from './duration'
 import { describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
 import { formatQuantity, formatTemperature, formatText, scale } from './quantity'
@@ -66,16 +66,12 @@ export function RecipePage() {
           >
             {title}
           </h1>
-          <p className="text-brand-muted text-lg">
-            {[
-              `${calories} kcal par portion`,
-              cookware && `Contenant : ${cookware}`,
-              ovenTemperature && `Four : ${formatTemperature(ovenTemperature, units)}`,
-            ]
-              .filter(Boolean)
-              .join('. ')}
-            .
-          </p>
+          <ul className="text-brand-muted text-lg leading-snug">
+            <li>Durée : {describeDuration(recipe)}</li>
+            <li>{calories} kcal par portion</li>
+            {cookware && <li>Contenant : {cookware}</li>}
+            {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
+          </ul>
           <div className="flex flex-wrap items-center gap-3">
             <CookLink recipe={recipe} />
             <FavoriteButton recipe={recipe} />

@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
   "servings": 2,
   "calories": 380,
+  "duration": "PT30M",
   "cookware": "saladier",
   "recommended": true,
   "ingredients": [

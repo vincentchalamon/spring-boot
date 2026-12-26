@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
   "servings": 10,
   "calories": 110,
+  "duration": "PT40M",
   "cookware": "poêle",
   "recommended": true,
   "ingredients": [

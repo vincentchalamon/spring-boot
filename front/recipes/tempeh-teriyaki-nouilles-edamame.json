@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 1000,
+  "duration": "PT25M",
   "cookware": "wok",
   "recommended": false,
   "ingredients": [

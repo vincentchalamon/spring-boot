@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 690,
+  "duration": "PT1H5M",
   "cookware": "plat à four",
   "ovenTemperature": 200,
   "recommended": false,

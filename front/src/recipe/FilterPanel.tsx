@@ -1,8 +1,10 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { countRecipes } from '../api/recipes'
 import { DIETS, RECIPE_TYPES, type RecipeQuery } from '../api/types'
+import { Segmented } from '../app/Segmented'
+import { formatDuration } from './duration'
 import { DIET_LABELS, TYPE_LABELS } from './labels'
-import { CALORIES, parseQuery, toggle } from './query'
+import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle } from './query'
 import { Scale } from './Scale'
 
 type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClose: () => void }
@@ -11,7 +13,7 @@ type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClos
 export function FilterPanel({ query, onApply, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(query)
-  const { recommended, types, diets, maxCalories } = draft
+  const { recommended, types, diets, maxDuration, restExcluded, maxCalories } = draft
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
@@ -76,6 +78,29 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
                 {DIET_LABELS[diet]}
               </Choice>
             ))}
+          </Group>
+          <Group title="Durée" value={describeMaxDuration(draft)}>
+            <Scale
+              name="duration"
+              stops={DURATIONS}
+              value={maxDuration}
+              // L'unité sous le nombre : "20 min", "30 min" et "45 min" se toucheraient.
+              format={(minutes) => formatDuration(minutes * 60).replace('\u00a0min', '\nmin')}
+              onChange={(duration) => change({ maxDuration: duration })}
+            />
+            {maxDuration && (
+              <div className="w-full pt-1">
+                <Segmented
+                  name="rest"
+                  options={[
+                    { value: 'included', label: 'Repos compris' },
+                    { value: 'excluded', label: 'Repos exclu' },
+                  ]}
+                  value={restExcluded ? 'excluded' : 'included'}
+                  onChange={(rest) => change({ restExcluded: rest === 'excluded' })}
+                />
+              </div>
+            )}
           </Group>
           <Group title="Calories par portion" value={maxCalories && `${maxCalories} kcal max`}>
             <Scale

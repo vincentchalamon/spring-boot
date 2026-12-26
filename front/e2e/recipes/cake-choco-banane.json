@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 8,
   "calories": 330,
+  "duration": "PT1H15M",
+  "restDuration": "PT30M",
   "cookware": "moule à cake",
   "ovenTemperature": 180,
   "recommended": false,

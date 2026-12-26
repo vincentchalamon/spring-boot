@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
   "servings": 10,
   "calories": 320,
+  "duration": "PT35M",
+  "restDuration": "PT40M",
   "cookware": "plaque de cuisson",
   "ovenTemperature": 150,
   "recommended": false,

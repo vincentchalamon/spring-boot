@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 9,
   "calories": 220,
+  "duration": "PT1H20M",
   "cookware": "moule à cake de 24 cm",
   "ovenTemperature": 180,
   "recommended": false,

@@ -47,6 +47,14 @@ describe('recherche et filtres', () => {
     expect(countRecipes(query)).toBe(found.length)
   })
 
+  test('la durée maximale est incluse, avec ou sans le repos final', () => {
+    // Gaspacho : 25 min et 2 h de repos. Houmous : 15 min et 30 min de repos.
+    expect(find('type=STARTER&maxDuration=30')).not.toContain('gaspacho')
+    expect(find('type=STARTER&maxDuration=30&rest=excluded')).toContain('gaspacho')
+    expect(find('q=houmous&maxDuration=30')).toEqual([])
+    expect(find('q=houmous&maxDuration=45')).toEqual(['houmous'])
+  })
+
   test('recommandées seulement', () => {
     const recommended = recipes.filter((recipe) => recipe.recommended).map(({ id }) => id)
     expect(find('recommended=true')).toEqual(recommended)

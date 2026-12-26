@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
   "servings": 2,
   "calories": 250,
+  "duration": "PT40M",
   "cookware": "sauteuse avec couvercle",
   "recommended": false,
   "ingredients": [

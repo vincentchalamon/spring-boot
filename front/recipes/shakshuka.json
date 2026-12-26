@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 820,
+  "duration": "PT35M",
   "cookware": "poêle avec couvercle",
   "recommended": false,
   "ingredients": [

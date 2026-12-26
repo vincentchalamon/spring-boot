@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 660,
+  "duration": "PT25M",
   "cookware": "poêle",
   "recommended": false,
   "ingredients": [

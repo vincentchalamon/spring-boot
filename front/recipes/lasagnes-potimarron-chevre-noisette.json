@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 4,
   "calories": 690,
+  "duration": "PT1H25M",
   "cookware": "plat à gratin",
   "ovenTemperature": 200,
   "recommended": true,

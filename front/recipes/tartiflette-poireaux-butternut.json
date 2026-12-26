@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 600,
+  "duration": "PT1H35M",
   "cookware": "grand plat à gratin",
   "ovenTemperature": 200,
   "recommended": false,

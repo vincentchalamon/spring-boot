@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 310,
+  "duration": "PT30M",
+  "restDuration": "PT3H",
   "cookware": "ramequins",
   "recommended": false,
   "ingredients": [

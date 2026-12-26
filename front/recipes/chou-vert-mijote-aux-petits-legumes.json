@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
   "servings": 4,
   "calories": 190,
+  "duration": "PT55M",
   "cookware": "cocotte",
   "recommended": false,
   "ingredients": [

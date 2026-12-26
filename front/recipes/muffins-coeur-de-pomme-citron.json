@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 12,
   "calories": 150,
+  "duration": "PT1H",
   "cookware": "moules à muffins",
   "ovenTemperature": 180,
   "recommended": false,

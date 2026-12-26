@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 8,
   "calories": 330,
+  "duration": "PT1H",
+  "restDuration": "PT45M",
   "cookware": "plat rectangulaire de 30 x 20 cm",
   "ovenTemperature": 180,
   "recommended": false,

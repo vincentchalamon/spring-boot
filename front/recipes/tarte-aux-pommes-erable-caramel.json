@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 9,
   "calories": 390,
+  "duration": "PT2H30M",
+  "restDuration": "PT1H30M",
   "cookware": "moule carré de 20 cm",
   "ovenTemperature": 200,
   "recommended": true,

@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "LACTOSE_FREE"],
   "servings": 4,
   "calories": 400,
+  "duration": "PT2H20M",
   "cookware": "laminoir",
   "recommended": false,
   "ingredients": [

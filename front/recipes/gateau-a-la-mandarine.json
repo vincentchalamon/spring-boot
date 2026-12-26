@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 14,
   "calories": 280,
+  "duration": "PT1H10M",
   "cookware": "moule à gâteau",
   "ovenTemperature": 180,
   "recommended": false,
