@@ -5,6 +5,7 @@
   "servings": 1,
   "calories": 960,
   "duration": "PT35M",
+  "restDuration": "PT30M",
   "cookware": "saladier",
   "recommended": false,
   "ingredients": [

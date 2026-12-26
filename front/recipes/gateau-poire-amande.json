@@ -5,6 +5,7 @@
   "servings": 16,
   "calories": 230,
   "duration": "PT1H",
+  "restDuration": "PT45M",
   "cookware": "moule rond",
   "ovenTemperature": 180,
   "recommended": false,

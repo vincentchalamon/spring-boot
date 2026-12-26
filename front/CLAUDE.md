@@ -20,8 +20,8 @@ Vite, React, TypeScript strict, React Router (loaders), Tailwind 4, Biome, Vites
 Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<identifiant>.webp`. `src/api/contract.test.ts` refuse ce qui suit mal ces règles.
 
 - Une action par étape, avec sa durée si elle en a une. "30 à 35 min" : `PT30M`, et le reste dans le texte.
-- `duration` : temps de la recette, du premier au dernier geste, épluchage compris. Un repos en cours de recette compte dedans (pâte à crêpes). Ce qui se fait en parallèle ne compte qu'une fois. Arrondie à 5 min.
-- `restDuration` : l'attente finale, quand il ne reste qu'à démouler, garnir ou servir. Un gâteau à laisser refroidir avant de le démouler en a une, même sans minuteur. Moins de 15 min : la compter dans `duration`. Le total n'est écrit nulle part, l'application le calcule.
+- `duration` : temps de la recette, du premier au dernier geste, épluchage compris. Un repos en cours de recette compte dedans (pâte à crêpes). Ce qui se fait en parallèle ne compte qu'une fois. Une attente avant de commencer (beurre à ramollir) ne compte pas. Arrondie à 5 min.
+- `restDuration` : l'attente finale, quand il ne reste qu'à démouler, garnir ou servir. Un gâteau entier en a une, le temps de refroidir, même sans minuteur ni étape. Les petits gâteaux en ont une si la recette dit de les laisser refroidir. Moins de 15 min : la compter dans `duration`. Le total n'est écrit nulle part, l'application le calcule.
 - Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
