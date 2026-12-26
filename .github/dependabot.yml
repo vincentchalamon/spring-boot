@@ -15,14 +15,3 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
-
-  - package-ecosystem: npm
-    directory: /front
-    schedule:
-      interval: monthly
-    groups:
-      front:
-        patterns: ["*"]
-    commit-message:
-      prefix: build
-      include: scope

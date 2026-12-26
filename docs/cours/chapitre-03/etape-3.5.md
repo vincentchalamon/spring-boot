@@ -2,6 +2,8 @@
 
 [Chapitre 3](README.md) > Étape 3.5
 
+> Étape suivie quand ce dépôt publiait aussi l'APK. Depuis le 26 décembre 2026, l'application a son propre dépôt et les releases d'ici ne contiennent que le JAR. Les liens vers `release-front.yml` mènent à la `v0.4.0`.
+
 ## En bref
 
 - **Objectif** : publier une release GitHub y ajoute un JAR exécutable, à la bonne version.
@@ -265,7 +267,7 @@ L'empreinte a changé : aucune attestation ne correspond.
 
 ### Lecture : `release-front.yml`
 
-`.github/workflows/release-front.yml` publie déjà l'APK. Lisez-le et trouvez :
+[`.github/workflows/release-front.yml`](https://github.com/vincentchalamon/spring-boot/blob/v0.4.0/.github/workflows/release-front.yml) publie déjà l'APK. Lisez-le et trouvez :
 
 1. où le tag est contrôlé, et comment le `v` est retiré ;
 2. comment la version passe d'une étape à l'autre, puis d'un job à l'autre ;
@@ -300,7 +302,7 @@ Créez le workflow avec un premier job, limité à la lecture du code :
 3. lancer la commande de référence avec cette version ;
 4. transmettre le JAR au job suivant, avec une erreur si le fichier manque.
 
-**Modèle** : le job `build` de `release-front.yml` pour la structure, `ci.yml` pour Java et Maven.
+**Modèle** : le job `build` de [`release-front.yml`](https://github.com/vincentchalamon/spring-boot/blob/v0.4.0/.github/workflows/release-front.yml) pour la structure, `ci.yml` pour Java et Maven.
 
 Vérifiez la syntaxe avec `actionlint` :
 
@@ -322,7 +324,7 @@ Ajoutez le second job :
 
 Trois droits sont nécessaires : à vous de les retrouver dans la théorie B.
 
-**Modèle** : l'étape "Ajouter à la release" du job `sign` de `release-front.yml` pour l'envoi, la théorie B pour l'attestation.
+**Modèle** : l'étape "Ajouter à la release" du job `sign` de [`release-front.yml`](https://github.com/vincentchalamon/spring-boot/blob/v0.4.0/.github/workflows/release-front.yml) pour l'envoi, la théorie B pour l'attestation.
 
 **Piège** : ce job ne récupère pas le code, donc `gh` n'a aucun dépôt git pour deviner où publier. Sortie réelle, hors d'un dépôt :
 

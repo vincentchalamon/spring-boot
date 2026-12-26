@@ -1,6 +1,6 @@
 # Obi-Wan Quinoa
 
-Gestionnaire de recettes : une API REST en Java / Spring Boot, développée dans le cadre d'un parcours d'apprentissage, et une application Android.
+Gestionnaire de recettes : une API REST en Java / Spring Boot, développée dans le cadre d'un parcours d'apprentissage. L'application (Android et web) est dans le dépôt [`obi-wan-quinoa`](https://github.com/vincentchalamon/obi-wan-quinoa).
 
 - [Cahier des charges](docs/cahier-des-charges.md)
 - [Plan du cours et avancement](docs/cours/PLAN.md)
@@ -38,29 +38,3 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://<host>:<port>/<name> SPRING_DATASOURCE_U
 ```
 
 > Notes : il faut adapter les variables avec les accès à la base de données.
-
-## Application Android
-
-Dans `front/`. Les recettes sont embarquées : l'application fonctionne sans connexion et sans l'API.
-
-### Installer
-
-Chaque [release](https://github.com/vincentchalamon/spring-boot/releases) contient un APK signé, `obi-wan-quinoa-X.Y.Z.apk`. Le télécharger depuis le téléphone, puis l'ouvrir : Android demande une fois l'autorisation d'installer des applications depuis le navigateur. Une mise à jour s'installe par-dessus, sans perdre les favoris ni les réglages.
-
-### Développer
-
-Prérequis : Node 26, Java 25 et le SDK Android. Aperçu dans un navigateur :
-
-```shell
-cd front
-npm ci
-npm run dev
-```
-
-Version de développement sur un téléphone branché en USB (débogage USB activé) :
-
-```shell
-npm run android
-```
-
-Elle s'appelle "Quinoa dev" et s'installe à côté de l'autre.

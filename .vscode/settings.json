@@ -11,11 +11,6 @@
     "**/node_modules/**",
     "**/.metadata/**",
     "**/archetype-resources/**",
-    "**/META-INF/maven/**",
-    "**/front/**"
-  ],
-  "biome.lsp.bin": "front/node_modules/.bin/biome",
-  "[typescript][typescriptreact][css]": {
-    "editor.defaultFormatter": "biomejs.biome"
-  }
+    "**/META-INF/maven/**"
+  ]
 }
