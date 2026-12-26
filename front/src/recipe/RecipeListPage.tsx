@@ -6,7 +6,7 @@ import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
 import { DIET_LABELS, TYPE_LABELS } from './labels'
 import { useRecipeList } from './list'
-import { toggle, toSearchParams } from './query'
+import { describeMaxDuration, toggle, toSearchParams } from './query'
 import { RecipeCard } from './RecipeCard'
 import { SearchField } from './SearchField'
 
@@ -37,6 +37,11 @@ export function RecipeListPage() {
               {DIET_LABELS[diet]}
             </ActiveFilter>
           ))}
+          {query.maxDuration && (
+            <ActiveFilter onRemove={() => change({ maxDuration: undefined })}>
+              {describeMaxDuration(query)}
+            </ActiveFilter>
+          )}
           {query.maxCalories && (
             <ActiveFilter onRemove={() => change({ maxCalories: undefined })}>
               {query.maxCalories} kcal max

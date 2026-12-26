@@ -4,6 +4,7 @@
   "diets": [],
   "servings": 6,
   "calories": 300,
+  "duration": "PT1H25M",
   "cookware": "plat à gratin",
   "ovenTemperature": 180,
   "recommended": false,

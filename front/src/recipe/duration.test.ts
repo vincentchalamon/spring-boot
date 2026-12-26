@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { formatDuration, parseDuration } from './duration'
+import { describeDuration, formatDuration, parseDuration, totalDuration } from './duration'
 
 test.each([
   ['PT45S', 45, '45 s'],
@@ -11,4 +11,12 @@ test.each([
 ])('%s : %d secondes, %s', (iso, seconds, text) => {
   expect(parseDuration(iso)).toBe(seconds)
   expect(formatDuration(seconds).replaceAll('\u00a0', ' ')).toBe(text)
+})
+
+test.each([
+  [{ duration: 'PT45M' }, 2700, '45 min'],
+  [{ duration: 'PT2H', restDuration: 'PT1H30M' }, 12_600, '2 h + 1 h 30 de repos = 3 h 30'],
+])('durée de la recette : %o', (recipe, total, text) => {
+  expect(totalDuration(recipe)).toBe(total)
+  expect(describeDuration(recipe).replaceAll('\u00a0', ' ')).toBe(text)
 })

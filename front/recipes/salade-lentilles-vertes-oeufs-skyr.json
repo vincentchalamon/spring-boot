@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 930,
+  "duration": "PT30M",
   "cookware": "saladier",
   "recommended": false,
   "ingredients": [

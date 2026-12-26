@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { matchIngredients } from '../cooking/matching'
+import { parseDuration, totalDuration } from '../recipe/duration'
 import { normalize, type RecipeFile, toRecipes } from './recipes'
 import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, UNITS } from './types'
 
@@ -17,6 +18,7 @@ const testRecipes = toRecipes(
   import.meta.glob<string>('../../e2e/recipes/*.webp', { eager: true, import: 'default' }),
 )
 
+const DURATION = /^PT(?=\d)(\d+H)?(\d+M)?(\d+S)?$/
 const LICENSE = /^(CC0|Domaine public|CC BY(-SA)? \d\.\d)$/
 
 /** Aliments d'origine animale, laitiers ou contenant du gluten, sauf les exceptions retirées avant. */
@@ -72,12 +74,13 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
         'diets',
         'servings',
         'calories',
+        'duration',
         'recommended',
         'ingredients',
         'steps',
         'image',
       ],
-      ['cookware', 'ovenTemperature', 'tips', 'photo'],
+      ['restDuration', 'cookware', 'ovenTemperature', 'tips', 'photo'],
     )
     expect(RECIPE_TYPES).toContain(type)
     expect(DIETS).toEqual(expect.arrayContaining(diets))
@@ -96,8 +99,20 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
     }
     for (const step of steps) {
       expectKeys(step, ['text'], ['duration'])
-      if (step.duration) expect(step.duration).toMatch(/^PT(?=\d)(\d+H)?(\d+M)?(\d+S)?$/)
+      if (step.duration) expect(step.duration).toMatch(DURATION)
     }
+  })
+
+  test('durée arrondie à 5 min, qui laisse le temps du plus long minuteur', () => {
+    for (const iso of [recipe.duration, recipe.restDuration ?? 'PT15M']) {
+      expect(iso).toMatch(DURATION)
+      expect(parseDuration(iso) % 300).toBe(0)
+    }
+    expect(parseDuration(recipe.duration)).toBeGreaterThan(0)
+    // Un repos plus court compte dans la recette.
+    if (recipe.restDuration) expect(parseDuration(recipe.restDuration)).toBeGreaterThanOrEqual(15 * 60)
+    const timers = steps.map(({ duration }) => (duration ? parseDuration(duration) : 0))
+    expect(totalDuration(recipe)).toBeGreaterThanOrEqual(Math.max(...timers))
   })
 
   test('textes courts et bien écrits', () => {

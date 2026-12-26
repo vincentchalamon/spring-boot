@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 630,
+  "duration": "PT20M",
   "cookware": "poêle avec couvercle",
   "recommended": false,
   "ingredients": [

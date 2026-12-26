@@ -8,9 +8,19 @@ test('la fiche affiche toute la recette', async ({ page }) => {
   await page.goto('/recipes/poulet-roti-au-citron')
   await expect(page).toHaveTitle('Poulet rôti au citron - Obi-Wan Quinoa')
   await expect(page.getByText('Plat, sans gluten, sans lactose')).toBeVisible()
-  await expect(page.getByText('480 kcal par portion. Contenant : plat à four. Four : 200 °C.')).toBeVisible()
+  await expect(page.locator('header').getByRole('listitem')).toHaveText([
+    'Durée : 2 h 10',
+    '480 kcal par portion',
+    'Contenant : plat à four',
+    'Four : 200 °C',
+  ])
   await expect(ingredient(page, 'pommes de terre').first()).toContainText('800 g')
   await expect(ingredient(page, 'Enfourner')).toContainText('1 h 15')
+})
+
+test('le repos final est à part, avec le total', async ({ page }) => {
+  await page.goto('/recipes/gaspacho')
+  await expect(page.getByText('Durée : 25 min + 2 h de repos = 2 h 25')).toBeVisible()
 })
 
 test('conseils et crédit de la photo', async ({ page }) => {

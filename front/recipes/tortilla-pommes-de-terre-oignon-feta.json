@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 490,
+  "duration": "PT35M",
   "cookware": "petite poêle",
   "recommended": false,
   "ingredients": [

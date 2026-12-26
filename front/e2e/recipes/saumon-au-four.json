@@ -4,6 +4,7 @@
   "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
   "servings": 4,
   "calories": 360,
+  "duration": "PT35M",
   "cookware": "plat à four",
   "ovenTemperature": 180,
   "recommended": false,

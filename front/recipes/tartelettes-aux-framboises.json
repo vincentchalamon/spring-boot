@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 4,
   "calories": 440,
+  "duration": "PT1H35M",
+  "restDuration": "PT30M",
   "cookware": "moules à tartelettes",
   "ovenTemperature": 180,
   "recommended": false,

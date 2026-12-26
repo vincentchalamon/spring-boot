@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 180,
+  "duration": "PT15M",
+  "restDuration": "PT30M",
   "cookware": "mixeur",
   "recommended": false,
   "ingredients": [

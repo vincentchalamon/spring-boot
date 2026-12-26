@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 8,
   "calories": 400,
+  "duration": "PT2H40M",
+  "restDuration": "PT2H",
   "cookware": "moule rond en céramique de 23 cm",
   "ovenTemperature": 200,
   "recommended": true,

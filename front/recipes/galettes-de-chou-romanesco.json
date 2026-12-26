@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 4,
   "calories": 290,
+  "duration": "PT45M",
   "cookware": "poêle antiadhésive",
   "recommended": false,
   "ingredients": [

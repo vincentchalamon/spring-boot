@@ -4,6 +4,7 @@
   "diets": [],
   "servings": 4,
   "calories": 890,
+  "duration": "PT20M",
   "cookware": "grand saladier",
   "recommended": false,
   "ingredients": [

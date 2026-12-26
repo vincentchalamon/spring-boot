@@ -4,6 +4,7 @@
   "diets": ["GLUTEN_FREE"],
   "servings": 4,
   "calories": 670,
+  "duration": "PT1H",
   "cookware": "plat à four",
   "ovenTemperature": 180,
   "recommended": false,

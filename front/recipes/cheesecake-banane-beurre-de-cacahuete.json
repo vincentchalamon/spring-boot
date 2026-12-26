@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 16,
   "calories": 360,
+  "duration": "PT1H35M",
+  "restDuration": "PT14H",
   "cookware": "moule à charnière",
   "ovenTemperature": 180,
   "recommended": false,

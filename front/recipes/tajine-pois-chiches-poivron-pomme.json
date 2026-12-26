@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 870,
+  "duration": "PT40M",
   "cookware": "tajine ou cocotte",
   "recommended": false,
   "ingredients": [

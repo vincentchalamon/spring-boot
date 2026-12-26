@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 3,
   "calories": 1100,
+  "duration": "PT1H20M",
   "cookware": "grande plaque de cuisson",
   "ovenTemperature": 210,
   "recommended": true,

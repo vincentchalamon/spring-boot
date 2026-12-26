@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 9,
   "calories": 370,
+  "duration": "PT2H5M",
+  "restDuration": "PT20M",
   "cookware": "moule à muffins en silicone",
   "ovenTemperature": 200,
   "recommended": false,

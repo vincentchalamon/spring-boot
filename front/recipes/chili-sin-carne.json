@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 830,
+  "duration": "PT45M",
   "cookware": "sauteuse",
   "recommended": false,
   "ingredients": [

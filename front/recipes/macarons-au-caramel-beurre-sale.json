@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 15,
   "calories": 80,
+  "duration": "PT1H30M",
   "cookware": "plaque de cuisson",
   "ovenTemperature": 160,
   "recommended": false,

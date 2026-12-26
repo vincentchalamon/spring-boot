@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 10,
   "calories": 210,
+  "duration": "PT1H10M",
   "cookware": "poêle de 20 cm",
   "recommended": false,
   "ingredients": [

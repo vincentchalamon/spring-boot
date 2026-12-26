@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 840,
+  "duration": "PT25M",
   "cookware": "poêle",
   "recommended": false,
   "ingredients": [

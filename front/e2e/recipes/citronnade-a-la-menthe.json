@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
   "servings": 6,
   "calories": 70,
+  "duration": "PT30M",
   "cookware": "carafe",
   "recommended": false,
   "ingredients": [

@@ -4,6 +4,7 @@
   "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
   "servings": 6,
   "calories": 420,
+  "duration": "PT1H10M",
   "cookware": "grande sauteuse",
   "recommended": true,
   "ingredients": [

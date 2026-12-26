@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
   "servings": 6,
   "calories": 350,
+  "duration": "PT45M",
+  "restDuration": "PT30M",
   "cookware": "moule à muffins",
   "ovenTemperature": 180,
   "recommended": false,

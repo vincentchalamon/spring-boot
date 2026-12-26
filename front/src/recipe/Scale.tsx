@@ -5,6 +5,7 @@ type Props = {
   stops: number[]
   /** Absent : aucune limite. */
   value: number | undefined
+  /** Un retour à la ligne est gardé. */
   format: (stop: number) => string
   onChange: (value: number | undefined) => void
 }
@@ -34,7 +35,7 @@ export function Scale({ name, stops, value, format, onChange }: Props) {
         return (
           <label
             key={stop ?? 'all'}
-            className="relative flex min-h-16 min-w-11 flex-1 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap pt-1.5 rounded-xl text-[0.9375rem] has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-sun has-focus-visible:-outline-offset-3"
+            className="relative flex min-h-16 min-w-11 flex-1 shrink-0 flex-col items-center gap-1.5 whitespace-pre pt-1.5 text-center leading-tight rounded-xl text-[0.9375rem] has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-sun has-focus-visible:-outline-offset-3"
           >
             {index > 0 && (
               <span

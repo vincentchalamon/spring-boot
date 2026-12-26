@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 690,
+  "duration": "PT30M",
   "cookware": "grande poêle",
   "recommended": true,
   "ingredients": [

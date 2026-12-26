@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
   "servings": 1,
   "calories": 720,
+  "duration": "PT35M",
   "cookware": "casserole",
   "ovenTemperature": 200,
   "recommended": false,

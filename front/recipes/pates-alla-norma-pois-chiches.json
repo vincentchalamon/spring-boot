@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 1,
   "calories": 1180,
+  "duration": "PT40M",
   "cookware": "poêle",
   "ovenTemperature": 200,
   "recommended": false,

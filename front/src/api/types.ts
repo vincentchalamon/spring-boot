@@ -53,6 +53,10 @@ export type Recipe = {
   servings: number
   /** Par portion. */
   calories: number
+  /** Jusqu'au dernier geste, repos en cours de recette compris. ISO-8601 ("PT1H30M"), comme les étapes. */
+  duration: string
+  /** Attente finale, quand il ne reste qu'à démouler, garnir ou servir. Le total se calcule. */
+  restDuration?: string
   cookware?: string
   /** En degrés Celsius. */
   ovenTemperature?: number
@@ -73,6 +77,9 @@ export type RecipeQuery = {
   types: RecipeType[]
   /** Tous à la fois. */
   diets: Diet[]
+  /** En minutes. */
+  maxDuration?: number
+  restExcluded: boolean
   maxCalories?: number
 }
 

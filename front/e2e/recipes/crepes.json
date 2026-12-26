@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 6,
   "calories": 210,
+  "duration": "PT1H45M",
   "cookware": "poêle à crêpes",
   "recommended": false,
   "ingredients": [

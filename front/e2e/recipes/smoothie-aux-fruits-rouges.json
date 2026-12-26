@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "GLUTEN_FREE", "LOW_FAT"],
   "servings": 2,
   "calories": 160,
+  "duration": "PT5M",
   "cookware": "blender",
   "recommended": false,
   "ingredients": [

@@ -4,6 +4,8 @@
   "diets": ["VEGETARIAN"],
   "servings": 8,
   "calories": 410,
+  "duration": "PT45M",
+  "restDuration": "PT1H",
   "cookware": "moule carré",
   "ovenTemperature": 175,
   "recommended": false,

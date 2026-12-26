@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN"],
   "servings": 4,
   "calories": 430,
+  "duration": "PT45M",
   "cookware": "plaque de cuisson",
   "ovenTemperature": 180,
   "recommended": false,

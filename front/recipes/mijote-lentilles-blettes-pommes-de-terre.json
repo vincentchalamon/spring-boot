@@ -4,6 +4,7 @@
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
   "servings": 1,
   "calories": 850,
+  "duration": "PT40M",
   "cookware": "sauteuse",
   "recommended": false,
   "ingredients": [
