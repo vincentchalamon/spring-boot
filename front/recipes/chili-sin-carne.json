@@ -2,7 +2,7 @@
   "title": "Chili sin carne",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
-  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 830,
   "duration": "PT45M",
