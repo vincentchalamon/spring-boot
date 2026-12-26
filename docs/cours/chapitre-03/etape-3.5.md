@@ -265,7 +265,7 @@ L'empreinte a changé : aucune attestation ne correspond.
 
 ### Lecture : `release-front.yml`
 
-`.github/workflows/release-front.yml` publie déjà l'APK. Lisez-le et trouvez :
+[`.github/workflows/release-front.yml`](https://github.com/vincentchalamon/spring-boot/blob/v0.4.0/.github/workflows/release-front.yml) publie déjà l'APK (lien vers la `v0.4.0` : l'application a depuis son propre dépôt). Lisez-le et trouvez :
 
 1. où le tag est contrôlé, et comment le `v` est retiré ;
 2. comment la version passe d'une étape à l'autre, puis d'un job à l'autre ;

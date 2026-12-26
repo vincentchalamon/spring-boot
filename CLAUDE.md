@@ -2,7 +2,7 @@
 
 Ce dépôt est un **projet d'apprentissage** : Vincent (développeur Symfony / API Platform expert) apprend Java et Spring Boot en construisant une API REST de gestion de recettes. Ces règles priment sur le `CLAUDE.md` global (notamment : la pédagogie prime sur la concision).
 
-Le dépôt contient aussi un front, dans `front/`, écrit par Claude. Le cours reste 100 % Java : pour une session ou une PR qui porte sur `front/`, suivre `front/CLAUDE.md`. Les règles pédagogiques, les étapes et les rituels de session ci-dessous ne s'y appliquent pas.
+L'application (Android et web) est écrite par Claude dans un autre dépôt, `obi-wan-quinoa` (`~/Sites/obi-wan-quinoa`), avec son propre `CLAUDE.md`. Ici, tout est en Java.
 
 ## Rôle de Claude
 
@@ -119,7 +119,6 @@ Le plan peut évoluer : toute modification de périmètre ou de choix technique 
 
 - `main` est protégée : aucun push direct pour le code, uniquement via PR (CI verte requise).
 - Une branche par étape, créée depuis `origin/main` : `chXX/YY-slug` (ex. `ch01/02-quantity`) ; pour un bilan : `bilan-N/slug`.
-- Front : branches `front/NN-slug`, dans un worktree séparé (la branche de Vincent n'est jamais touchée). Claude ouvre la PR, Vincent merge.
 - Conventional Commits (`feat:`, `fix:`, `test:`, `build:`, `ci:`, `docs:`, `refactor:`, `chore:`).
 - Une PR par étape, relue par Claude (GitHub Action et/ou en session). Vincent merge.
 - Merge en squash seul : le titre de la PR devient le commit sur `main`, il suit donc Conventional Commits.
@@ -128,9 +127,7 @@ Le plan peut évoluer : toute modification de périmètre ou de choix technique 
 
 ## Revue de code (PR et session)
 
-Fichiers sous `front/` : appliquer la section "Revue de code" de `front/CLAUDE.md`, pas celle-ci.
-
-Pour tout le reste, même règle d'or que ci-dessus, y compris pour la GitHub Action de revue :
+Même règle d'or que ci-dessus, y compris pour la GitHub Action de revue :
 - Commentaires classés : **bloquant** (bug, faille, mauvaise pratique majeure), **à améliorer**, **remarque / pour aller plus loin**.
 - Pour chaque point : constat, explication, direction de correction, lien de documentation. **Pas de code corrigé, pas de suggestion GitHub applicable, pas de commit.**
 - Vérifier aussi : tests présents et pertinents, nommage, respect du périmètre de l'étape, simplicité (signaler toute sur-ingénierie).
@@ -148,7 +145,7 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 - Spring Security, JWT signé par l'API (resource server), sans serveur OAuth/OIDC
 - JUnit 6, AssertJ, Mockito, Testcontainers 2.x
 - Qualité : Spotless, Error Prone, JaCoCo, PIT
-- CI : GitHub Actions, Dependabot. Le JAR (étape 3.5) et l'APK du front sont ajoutés aux releases GitHub. Pas de déploiement (CD hors périmètre).
+- CI : GitHub Actions, Dependabot. Le JAR (étape 3.5) est ajouté aux releases GitHub. Pas de déploiement (CD hors périmètre).
 - IDE : VSCode (pas d'IntelliJ)
 
 ## Commandes
@@ -166,7 +163,7 @@ Toujours utiliser la **dernière version stable** au moment de l'étape : la vé
 
 ## Hors périmètre
 
-- Dans le cours : le front. L'API est le seul livrable du cours ; le front (`front/`) avance à part et s'adapte à l'API, jamais l'inverse.
+- Le front. L'API est le seul livrable du cours ; l'application avance à part, dans `obi-wan-quinoa`, et ne dicte rien à l'API.
 - Back-office web.
 - Déploiement continu.
-- Le dépôt `obi-wan-quinoa` (PWA existante) : ne rien y modifier, n'en reprendre aucun code. Ses recettes sont reprises dans `front/recipes/`.
+- Le code du dépôt `obi-wan-quinoa` : ne rien en reprendre ici.
