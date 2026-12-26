@@ -70,19 +70,22 @@ Application Android, en lecture seule et sans compte. Pas de version web ni ordi
 
 ### Inclus
 - Recettes et photos embarquées dans l'application (`front/recipes/`) : tout fonctionne sans connexion.
-- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, calories).
-- Recette : toutes ses informations, adaptation aux portions.
+- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, saison, durée, calories).
+- Recette : toutes ses informations, dont sa durée, adaptation aux portions.
+- Recette en PDF ou imprimée, par l'aperçu d'Android.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Favoris, gardés sur l'appareil.
-- Réglages, gardés sur l'appareil : unités (métrique ou US) et thème (comme l'appareil, clair, sombre).
+- Réglages, gardés sur l'appareil : unités (métrique ou US) et thème (automatique, clair, sombre).
 
 ### Règles d'affichage
 - En US : g vers oz ou lb, ml vers cup, °C vers °F. Pas de conversion de g vers cup : elle dépend de la densité de chaque ingrédient.
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
+- Durée : le temps de recette va jusqu'au dernier geste, repos en cours de recette compris. L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Le filtre la compte ou non, au choix.
+- La saison ne sert qu'au filtre : elle n'est pas affichée sur la recette.
 
 ### Exclu
-- Version web ou ordinateur, impression, administration, "Dans mon frigo", traduction, publication sur les stores, iOS.
+- Version web ou ordinateur, administration, "Dans mon frigo", traduction, publication sur les stores, iOS.
 
 ### Diffusion
 - APK Android signé, ajouté à chaque release GitHub et installé à la main.
