@@ -81,7 +81,7 @@ Application Android, en lecture seule et sans compte. Pas de version web ni ordi
 ### Règles d'affichage
 - En US : g vers oz ou lb, ml vers cup, °C vers °F. Pas de conversion de g vers cup : elle dépend de la densité de chaque ingrédient.
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
-- Durée : le temps de recette va jusqu'au dernier geste, repos en cours de recette compris. L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Le filtre la compte ou non, au choix.
+- Durée : le temps de recette va jusqu'au dernier geste, repos en cours de recette compris. L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
 - La saison ne sert qu'au filtre : elle n'est pas affichée sur la recette.
 
 ### Exclu
