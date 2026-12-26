@@ -109,7 +109,7 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
       ...texts(recipe),
       ...ingredients.flatMap(({ name, precision = '' }) => [name, precision]),
     ])
-      expect(text).not.toMatch(/\s{2}|^\s|\s$|[’“”–—…]|oe(?!l)/)
+      expect(text).not.toMatch(/\s{2}|^\s|\s$|[’“”–—…]|oe(?!l)|c\. à [cs]\./)
     for (const text of texts(recipe)) expect(text).toMatch(/^\p{Lu}.*[.!]$/u)
   })
 
