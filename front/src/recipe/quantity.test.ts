@@ -38,8 +38,8 @@ describe('unités comptées', () => {
     [1.5, 'CLOVE', '1 ½ gousse'],
     [1.9, 'CLOVE', '2 gousses'],
     [2, 'CLOVE', '2 gousses'],
-    [0.75, 'TEASPOON', '¾ c. à c.'],
-    [2, 'TABLESPOON', '2 c. à s.'],
+    [0.75, 'TEASPOON', '¾ c. à café'],
+    [2, 'TABLESPOON', '2 c. à soupe'],
     [0.25, 'PINCH', '1 pincée'],
     [1.5, 'PINCH', '2 pincées'],
     [2.4, 'LEAF', '2 feuilles'],
@@ -60,8 +60,8 @@ describe('US', () => {
     [450, 'MILLILITER', '2 cups'],
     [1000, 'MILLILITER', '4 ¼ cups'],
     [60, 'MILLILITER', '¼ cup'],
-    [45, 'MILLILITER', '3 c. à s.'],
-    [5, 'MILLILITER', '1 c. à c.'],
+    [45, 'MILLILITER', '3 c. à soupe'],
+    [5, 'MILLILITER', '1 c. à café'],
   ] as const)('%d %s : %s', (value, unit, expected) => {
     expect(format(value, unit, 'us')).toBe(expected)
   })

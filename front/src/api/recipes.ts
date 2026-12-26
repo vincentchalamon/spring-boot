@@ -3,8 +3,7 @@ import type { Recipe, RecipePage, RecipeQuery } from './types'
 /*
  * Les recettes sont des fichiers de `recipes/`, embarqués dans l'application : un JSON et une photo par
  * recette, dont le nom est l'identifiant. Les tests lisent celles de `e2e/recipes/` (voir vite.config.ts), pour
- * ne pas dépendre du contenu. Seul fichier à réécrire quand l'API existera : `listRecipes` et
- * `getRecipe` garderont la même signature.
+ * ne pas dépendre du contenu.
  */
 
 export const PAGE_SIZE = 10

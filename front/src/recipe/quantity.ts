@@ -8,6 +8,10 @@ const MILLILITERS_PER_CUP = 236.6
 const MILLILITERS_PER_TABLESPOON = 15
 const MILLILITERS_PER_TEASPOON = 5
 
+/** Abrégé : en toutes lettres, la quantité prendrait deux lignes sur un téléphone. */
+const TEASPOON = 'c. à café'
+const TABLESPOON = 'c. à soupe'
+
 const QUARTERS: [number, string][] = [
   [0.25, '¼'],
   [0.5, '½'],
@@ -44,9 +48,9 @@ export function formatQuantity({ value, unit }: Quantity, system: UnitSystem): s
     case 'MILLILITER':
       return system === 'us' ? formatCups(value) : formatMetric(value, 'ml', 'l')
     case 'TEASPOON':
-      return join(formatFraction(value).text, 'c. à c.')
+      return join(formatFraction(value).text, TEASPOON)
     case 'TABLESPOON':
-      return join(formatFraction(value).text, 'c. à s.')
+      return join(formatFraction(value).text, TABLESPOON)
     default: {
       const whole = WHOLE[unit]
       const { integer, text } = formatFraction(whole ? Math.max(1, Math.round(value)) : value)
@@ -92,8 +96,8 @@ function formatCups(milliliters: number): string {
     return join(text, integer >= 2 ? 'cups' : 'cup')
   }
   if (milliliters >= 0.9 * MILLILITERS_PER_TABLESPOON)
-    return join(formatFraction(milliliters / MILLILITERS_PER_TABLESPOON).text, 'c. à s.')
-  return join(formatFraction(milliliters / MILLILITERS_PER_TEASPOON).text, 'c. à c.')
+    return join(formatFraction(milliliters / MILLILITERS_PER_TABLESPOON).text, TABLESPOON)
+  return join(formatFraction(milliliters / MILLILITERS_PER_TEASPOON).text, TEASPOON)
 }
 
 /**

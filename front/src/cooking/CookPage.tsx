@@ -394,7 +394,7 @@ function Quantities({ label, ingredients, ratio }: QuantitiesProps) {
           key={`${name} ${precision}`}
           className="flex items-baseline gap-3.5 border-brand-track border-t py-2.5 first:border-0"
         >
-          <strong className="min-w-[min(5.75rem,40%)] shrink-0 whitespace-nowrap">
+          <strong className="min-w-[min(7rem,40%)] max-w-[55%] shrink-0">
             {quantity && formatQuantity(scale(quantity, ...ratio), units)}
           </strong>
           <span className="min-w-0 text-brand-muted">

@@ -4,9 +4,9 @@ Application Android du gestionnaire de recettes. **Claude écrit ce code** : les
 
 ## Principes
 
-- **L'API fait foi.** Les types de `src/api/` suivent les noms et les codes de `src/main/java/.../recipe/`. En cas d'écart, le front s'adapte. Ne jamais demander un changement de l'API ni toucher au code Java.
+- **Sans API.** L'application vit seule : ne rien prévoir pour une future API, ne pas toucher au code Java du dépôt. Si une API arrive un jour, le front sera modifié à ce moment-là.
 - **Android seulement.** Le code est du web emballé par Capacitor ; le navigateur ne sert qu'à développer et à tester. Le natif se limite à ce que la WebView ne sait pas faire.
-- Autonome : les recettes et les photos sont embarquées (`recipes/`, un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
+- Les recettes et les photos sont embarquées (`recipes/` : un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
 - Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
 - Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil, dans `localStorage`.
 - Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
