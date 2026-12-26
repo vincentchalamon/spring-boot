@@ -2,6 +2,7 @@
   "title": "Pâtes au pesto",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 450,
   "duration": "PT20M",

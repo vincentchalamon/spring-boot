@@ -68,6 +68,20 @@ test('le panneau applique les filtres, puis chacun se retire', async ({ page }) 
   await expect(page).toHaveURL('/?type=DESSERT&diet=GLUTEN_FREE')
 })
 
+test("plusieurs saisons : l'une ou l'autre, retirées une par une", async ({ page }) => {
+  await page.goto('/?q=tarte')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const panel = page.getByRole('dialog', { name: 'Filtres' })
+  await panel.getByRole('checkbox', { name: 'Été' }).check()
+  await expect(panel.getByRole('button', { name: 'Aucune recette' })).toBeVisible()
+  await panel.getByRole('checkbox', { name: 'Hiver' }).check()
+  await panel.getByRole('button', { name: 'Voir 2 recettes' }).click()
+  await expect(page).toHaveURL('/?q=tarte&season=SUMMER&season=WINTER')
+  await page.getByRole('button', { name: 'Été' }).click()
+  await expect(cards(page)).toHaveText(['Tarte aux poireaux', 'Tarte aux pommes'])
+  await expect(page).toHaveURL('/?q=tarte&season=WINTER')
+})
+
 test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   await page.goto('/?q=chocolat&type=DESSERT')
   await page.getByRole('button', { name: 'Filtres' }).click()

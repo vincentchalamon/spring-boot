@@ -2,6 +2,7 @@
   "title": "Cake choco banane",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 330,
   "duration": "PT1H15M",

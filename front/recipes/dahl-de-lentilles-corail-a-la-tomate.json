@@ -2,6 +2,7 @@
   "title": "Dahl de lentilles corail à la tomate",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 2,
   "calories": 360,
   "duration": "PT40M",

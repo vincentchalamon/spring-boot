@@ -1,4 +1,4 @@
-import { DIETS, RECIPE_TYPES, type RecipeQuery } from '../api/types'
+import { DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
 import { formatDuration } from './duration'
 
 /** Crans des échelles : chacun change vraiment le nombre de recettes trouvées. */
@@ -10,11 +10,13 @@ export const DURATIONS = [20, 30, 45, 60, 90, 120]
 export function parseQuery(params: URLSearchParams): RecipeQuery {
   const types = params.getAll('type')
   const diets = params.getAll('diet')
+  const seasons = params.getAll('season')
   return {
     search: params.get('q')?.trim() ?? '',
     recommended: params.get('recommended') === 'true',
     types: RECIPE_TYPES.filter((type) => types.includes(type)),
     diets: DIETS.filter((diet) => diets.includes(diet)),
+    seasons: SEASONS.filter((season) => seasons.includes(season)),
     maxDuration: DURATIONS.find((duration) => String(duration) === params.get('maxDuration')),
     restExcluded: params.get('rest') === 'excluded',
     maxCalories: CALORIES.find((calories) => String(calories) === params.get('maxCalories')),
@@ -27,6 +29,7 @@ export function toSearchParams(query: RecipeQuery): URLSearchParams {
   if (query.recommended) params.set('recommended', 'true')
   for (const type of query.types) params.append('type', type)
   for (const diet of query.diets) params.append('diet', diet)
+  for (const season of query.seasons) params.append('season', season)
   if (query.maxDuration) {
     params.set('maxDuration', String(query.maxDuration))
     if (query.restExcluded) params.set('rest', 'excluded')

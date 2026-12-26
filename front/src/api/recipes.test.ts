@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { parseQuery } from '../recipe/query'
 import { countRecipes, matches, normalize, recipes } from './recipes'
+import { SEASONS } from './types'
 
 const find = (search: string) =>
   recipes.filter((recipe) => matches(recipe, parseQuery(new URLSearchParams(search)))).map(({ id }) => id)
@@ -45,6 +46,12 @@ describe('recherche et filtres', () => {
     const found = recipes.filter((recipe) => matches(recipe, query)).map(({ calories }) => calories)
     expect(Math.max(...found)).toBe(290)
     expect(countRecipes(query)).toBe(found.length)
+  })
+
+  test("plusieurs saisons : l'une ou l'autre, et toujours les recettes de toute l'année", () => {
+    expect(find('q=tarte&season=SUMMER')).toEqual([])
+    expect(find('q=tarte&season=SUMMER&season=WINTER')).toEqual(['tarte-aux-poireaux', 'tarte-aux-pommes'])
+    for (const season of SEASONS) expect(find(`season=${season}`)).toContain('crepes')
   })
 
   test('la durée maximale est incluse, avec ou sans le repos final', () => {

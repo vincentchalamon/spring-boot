@@ -2,6 +2,7 @@
   "title": "Pancakes aux noix",
   "type": "BREAKFAST",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 440,
   "duration": "PT45M",

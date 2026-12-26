@@ -2,6 +2,7 @@
   "title": "Gâteau renversé à l'ananas",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 10,
   "calories": 370,
   "duration": "PT1H10M",

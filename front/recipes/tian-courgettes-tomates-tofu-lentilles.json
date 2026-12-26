@@ -2,6 +2,7 @@
   "title": "Tian de courgette, tomate et tofu",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 910,
   "duration": "PT1H15M",

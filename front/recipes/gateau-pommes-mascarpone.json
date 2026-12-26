@@ -2,6 +2,7 @@
   "title": "Gâteau pommes et mascarpone",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 14,
   "calories": 210,
   "duration": "PT1H15M",

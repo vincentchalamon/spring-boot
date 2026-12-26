@@ -2,6 +2,7 @@
   "title": "Brownie citron et framboise",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 8,
   "calories": 410,
   "duration": "PT45M",

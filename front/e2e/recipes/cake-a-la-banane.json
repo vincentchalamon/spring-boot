@@ -2,6 +2,7 @@
   "title": "Cake à la banane",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 270,
   "duration": "PT1H10M",

@@ -2,6 +2,7 @@
   "title": "Taboulé au soja et crudités",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 960,
   "duration": "PT35M",

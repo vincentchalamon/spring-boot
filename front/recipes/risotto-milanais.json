@@ -2,6 +2,7 @@
   "title": "Risotto milanais",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 1,
   "calories": 680,
   "duration": "PT30M",

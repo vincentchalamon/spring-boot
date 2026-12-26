@@ -2,6 +2,7 @@
   "title": "Tartelettes normandes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 530,
   "duration": "PT1H45M",

@@ -2,6 +2,7 @@
   "title": "Gâteau léger aux framboises",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 9,
   "calories": 250,
   "duration": "PT50M",

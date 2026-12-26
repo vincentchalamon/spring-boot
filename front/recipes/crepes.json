@@ -2,6 +2,7 @@
   "title": "Crêpes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 10,
   "calories": 210,
   "duration": "PT1H10M",

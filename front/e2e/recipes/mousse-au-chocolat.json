@@ -2,6 +2,7 @@
   "title": "Mousse au chocolat",
   "type": "DESSERT",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 310,
   "duration": "PT30M",

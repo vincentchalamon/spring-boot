@@ -2,6 +2,7 @@
   "title": "Tarte aux poireaux",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 390,
   "duration": "PT1H15M",

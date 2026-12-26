@@ -2,6 +2,7 @@
   "title": "Pâtes à la carbonara",
   "type": "MAIN_COURSE",
   "diets": [],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 890,
   "duration": "PT20M",

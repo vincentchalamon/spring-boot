@@ -2,6 +2,7 @@
   "title": "Omelette aux blettes et feta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER", "AUTUMN"],
   "servings": 1,
   "calories": 630,
   "duration": "PT20M",

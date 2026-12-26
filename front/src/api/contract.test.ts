@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { matchIngredients } from '../cooking/matching'
 import { parseDuration, totalDuration } from '../recipe/duration'
 import { normalize, type RecipeFile, toRecipes } from './recipes'
-import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, UNITS } from './types'
+import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, SEASONS, UNITS } from './types'
 
 /*
  * Les recettes sont des fichiers écrits à la main : TypeScript ne les vérifie pas. Ces tests refusent ce que
@@ -60,8 +60,20 @@ test.each(recipes)('$id a une photo', ({ image }) => {
 })
 
 describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
-  const { id, title, type, diets, servings, calories, cookware, ovenTemperature, ingredients, steps, photo } =
-    recipe
+  const {
+    id,
+    title,
+    type,
+    diets,
+    seasons,
+    servings,
+    calories,
+    cookware,
+    ovenTemperature,
+    ingredients,
+    steps,
+    photo,
+  } = recipe
 
   test('champs et valeurs connus', () => {
     expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/)
@@ -72,6 +84,7 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
         'title',
         'type',
         'diets',
+        'seasons',
         'servings',
         'calories',
         'duration',
@@ -85,6 +98,9 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
     expect(RECIPE_TYPES).toContain(type)
     expect(DIETS).toEqual(expect.arrayContaining(diets))
     expect(new Set(diets).size).toBe(diets.length)
+    expect(seasons.length).toBeGreaterThan(0)
+    expect(SEASONS).toEqual(expect.arrayContaining(seasons))
+    expect(new Set(seasons).size).toBe(seasons.length)
     expect(typeof recipe.recommended).toBe('boolean')
     for (const positive of [servings, calories]) {
       expect(Number.isInteger(positive)).toBe(true)

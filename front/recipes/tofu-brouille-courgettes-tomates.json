@@ -2,6 +2,7 @@
   "title": "Tofu brouillé aux courgettes et tomates",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 660,
   "duration": "PT25M",

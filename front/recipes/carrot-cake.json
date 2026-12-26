@@ -2,6 +2,7 @@
   "title": "Carrot cake",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 16,
   "calories": 410,
   "duration": "PT1H30M",

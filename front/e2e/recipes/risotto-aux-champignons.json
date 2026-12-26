@@ -2,6 +2,7 @@
   "title": "Risotto aux champignons",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 460,
   "duration": "PT45M",

@@ -2,6 +2,7 @@
   "title": "Kugel de courgette, aubergine et feta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 1090,
   "duration": "PT1H40M",

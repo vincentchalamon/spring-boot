@@ -2,6 +2,7 @@
   "title": "Falafels au four, taboulé et tzatziki",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 920,
   "duration": "PT50M",

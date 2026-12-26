@@ -1,4 +1,4 @@
-import type { Diet, RecipeType } from '../api/types'
+import type { Diet, RecipeType, Season } from '../api/types'
 
 export const TYPE_LABELS: Record<RecipeType, string> = {
   STARTER: 'Entrée',
@@ -17,6 +17,13 @@ export const DIET_LABELS: Record<Diet, string> = {
   GLUTEN_FREE: 'Sans gluten',
   LACTOSE_FREE: 'Sans lactose',
   LOW_FAT: 'Pauvre en graisses',
+}
+
+export const SEASON_LABELS: Record<Season, string> = {
+  SPRING: 'Printemps',
+  SUMMER: 'Été',
+  AUTUMN: 'Automne',
+  WINTER: 'Hiver',
 }
 
 /** Un plat vegan est forcément végétarien et sans lactose : inutile de le répéter. */

@@ -2,6 +2,7 @@
   "title": "Gâteau aux poires et aux amandes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 16,
   "calories": 230,
   "duration": "PT1H",

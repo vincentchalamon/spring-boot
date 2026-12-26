@@ -2,6 +2,7 @@
   "title": "Salade de lentilles vertes, œufs et skyr",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 930,
   "duration": "PT30M",

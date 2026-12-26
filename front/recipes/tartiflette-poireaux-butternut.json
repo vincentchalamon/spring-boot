@@ -2,6 +2,7 @@
   "title": "Tartiflette poireaux et butternut",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 600,
   "duration": "PT1H35M",
