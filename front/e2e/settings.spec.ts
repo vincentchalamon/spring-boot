@@ -23,7 +23,7 @@ test("le thème choisi remplace celui de l'appareil", async ({ page }) => {
   expect(await background()).toBe('rgb(252, 253, 250)')
   await page.getByRole('radio', { name: 'Sombre' }).check()
   expect(await background()).toBe('rgb(18, 27, 22)')
-  await page.getByRole('radio', { name: "Comme l'appareil" }).check()
+  await page.getByRole('radio', { name: 'Auto' }).check()
   expect(await background()).toBe('rgb(252, 253, 250)')
 })
 

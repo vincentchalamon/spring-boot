@@ -1,7 +1,4 @@
-/*
- * Types provisoires, en attendant le contrat OpenAPI de l'API.
- * Les noms et les codes sont ceux des classes Java de `recipe/`.
- */
+/* Forme des recettes de `recipes/`. Après un changement ici, adapter aussi `contract.test.ts`. */
 
 export const RECIPE_TYPES = [
   'STARTER',
@@ -41,7 +38,7 @@ export type Ingredient = { name: string; precision?: string; quantity?: Quantity
 
 /**
  * `text` : sans quantité, elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'affichage
- * la convertit. `duration` : durée ISO-8601, comme Jackson sérialise `java.time.Duration` ("PT15M").
+ * la convertit. `duration` : durée ISO-8601 ("PT15M").
  */
 export type Step = { text: string; duration?: string }
 
@@ -80,5 +77,4 @@ export type RecipeQuery = {
   maxCalories?: number
 }
 
-/** Comme un `Slice` de Spring Data : pas de total, seulement s'il reste une page. */
 export type RecipePage = { items: RecipeSummary[]; hasNext: boolean }
