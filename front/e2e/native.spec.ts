@@ -13,6 +13,8 @@ type Bridge = {
   /** Étapes dont l'alarme est programmée, par identifiant. */
   alarms: Record<number, number>
   ringing: boolean
+  /** Nom du document envoyé à l'impression. */
+  printed?: string
   emit(event: string, data: object): void
 }
 const bridge = <T>(page: Page, read: (bridge: Bridge) => T) =>
@@ -23,13 +25,14 @@ const alarms = (page: Page) => bridge(page, ({ alarms }) => Object.values(alarms
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-24T18:00:00') })
   await page.addInitScript(() => {
-    type Options = { id: number; step: number; eventName: string }
+    type Options = { id: number; step: number; name: string; eventName: string }
     const listeners: Record<string, (data: object) => void> = {}
     const state = {
       permission: 'prompt',
       answer: 'granted',
       alarms: {} as Record<number, number>,
       ringing: false,
+      printed: undefined as string | undefined,
       emit: (event: string, data: object) => listeners[event]?.(data),
     }
     const calls: Record<string, (options: Options) => unknown> = {
@@ -44,6 +47,9 @@ test.beforeEach(async ({ page }) => {
       cancel: ({ id }) => {
         delete state.alarms[id]
       },
+      print: ({ name }) => {
+        state.printed = name
+      },
     }
     const promise = (...names: string[]) => names.map((name) => ({ name, rtype: 'promise' }))
     const events = [{ name: 'addListener' }, ...promise('removeListener')]
@@ -53,6 +59,7 @@ test.beforeEach(async ({ page }) => {
       Capacitor: {
         PluginHeaders: [
           { name: 'Timers', methods: [...promise(...Object.keys(calls)), ...events] },
+          { name: 'Print', methods: promise('print') },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
         ],
@@ -152,4 +159,10 @@ test('toucher la notification ouvre son étape, sans perdre les portions ni le r
   await expect(page).toHaveURL('/recipes/pancakes-aux-noix?servings=6')
   await bridge(page, ({ emit }) => void setTimeout(() => emit('backButton', { canGoBack: true })))
   await expect(page).toHaveURL('/')
+})
+
+test("le PDF s'ouvre dans l'aperçu d'Android, au nom de la recette", async ({ page }) => {
+  await page.goto('/recipes/houmous')
+  await button(page, 'Enregistrer en PDF').click()
+  expect(await bridge(page, ({ printed }) => printed)).toBe('Houmous')
 })

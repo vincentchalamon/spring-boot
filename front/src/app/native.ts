@@ -1,10 +1,13 @@
 import { App } from '@capacitor/app'
-import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
+import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core'
 import { useEffect } from 'react'
 import { settings } from '../settings/settings'
 
 /** Vrai dans l'APK, faux dans un navigateur. */
 export const isNative = Capacitor.isNativePlatform()
+
+/** Code natif : android/app/src/main/java/.../PrintPlugin.java */
+const Print = registerPlugin<{ print(document: { name: string }): Promise<void> }>('Print')
 
 const darkDevice = window.matchMedia('(prefers-color-scheme: dark)')
 let onBack = () => false
@@ -24,6 +27,12 @@ export function setUpNative() {
   darkDevice.addEventListener('change', styleSystemBars)
   settings.subscribe(styleSystemBars)
   styleSystemBars()
+}
+
+/** Aperçu avant impression, qui propose aussi un PDF. `name` : nom du fichier. */
+export function printPage(name: string) {
+  if (isNative) Print.print({ name })
+  else window.print()
 }
 
 /** Bouton retour d'Android. `handler` répond vrai s'il a géré le retour lui-même. */

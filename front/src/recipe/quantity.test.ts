@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'vitest'
 import type { Unit } from '../api/types'
-import { formatQuantity, formatTemperature, formatText, scale, type UnitSystem } from './quantity'
+import {
+  formatQuantity,
+  formatTemperature,
+  formatText,
+  scale,
+  splitDurations,
+  type UnitSystem,
+} from './quantity'
 
 /** Espaces insécables remplacés, pour des attendus lisibles. */
 const format = (value: number, unit: Unit, system: UnitSystem = 'metric') =>
@@ -71,6 +78,16 @@ test("températures dans le texte d'une étape", () => {
   const text = 'Cuire à 200 °C, puis baisser à 160 °C.'
   expect(formatText(text, 'metric')).toBe('Cuire à 200\u00a0°C, puis baisser à 160\u00a0°C.')
   expect(formatText(text, 'us')).toBe('Cuire à 400\u00a0°F, puis baisser à 325\u00a0°F.')
+})
+
+test.each([
+  ['Ajouter les œufs.', ['Ajouter les œufs.']],
+  ['Cuire 20 à 25 min, en remuant.', ['Cuire ', '20 à 25 min', ', en remuant.']],
+  ['Laisser 1 h 30 au frais.', ['Laisser ', '1 h 30', ' au frais.']],
+  ['Mixer 30 s, attendre 1 h.', ['Mixer ', '30 s', ', attendre ', '1 h', '.']],
+  ['Couper en 2 haricots de 3 cm.', ['Couper en 2 haricots de 3 cm.']],
+])('durées repérées dans "%s"', (text, parts) => {
+  expect(splitDurations(text)).toEqual(parts)
 })
 
 test('température du four', () => {
