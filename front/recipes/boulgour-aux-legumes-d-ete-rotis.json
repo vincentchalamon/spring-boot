@@ -2,6 +2,7 @@
   "title": "Boulgour aux légumes d'été rôtis",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 790,
   "duration": "PT50M",

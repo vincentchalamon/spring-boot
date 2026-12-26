@@ -2,6 +2,7 @@
   "title": "Ratatouille",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 170,
   "duration": "PT1H30M",

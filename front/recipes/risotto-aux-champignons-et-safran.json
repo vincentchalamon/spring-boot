@@ -2,6 +2,7 @@
   "title": "Risotto aux champignons et safran",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 1,
   "calories": 540,
   "duration": "PT35M",

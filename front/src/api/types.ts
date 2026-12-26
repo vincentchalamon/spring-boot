@@ -15,6 +15,9 @@ export type RecipeType = (typeof RECIPE_TYPES)[number]
 export const DIETS = ['VEGETARIAN', 'VEGAN', 'GLUTEN_FREE', 'LACTOSE_FREE', 'LOW_FAT'] as const
 export type Diet = (typeof DIETS)[number]
 
+export const SEASONS = ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER'] as const
+export type Season = (typeof SEASONS)[number]
+
 export const UNITS = [
   'GRAM',
   'MILLILITER',
@@ -50,6 +53,8 @@ export type Recipe = {
   title: string
   type: RecipeType
   diets: Diet[]
+  /** Pour le filtre seulement. Les quatre : faisable toute l'année. */
+  seasons: Season[]
   servings: number
   /** Par portion. */
   calories: number
@@ -77,6 +82,8 @@ export type RecipeQuery = {
   types: RecipeType[]
   /** Tous à la fois. */
   diets: Diet[]
+  /** L'une ou l'autre. */
+  seasons: Season[]
   /** En minutes. */
   maxDuration?: number
   restExcluded: boolean

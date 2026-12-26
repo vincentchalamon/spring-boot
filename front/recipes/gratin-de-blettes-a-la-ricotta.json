@@ -2,6 +2,7 @@
   "title": "Gratin de blettes à la ricotta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER", "AUTUMN"],
   "servings": 4,
   "calories": 680,
   "duration": "PT1H",

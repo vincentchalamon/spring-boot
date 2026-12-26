@@ -2,6 +2,7 @@
   "title": "Quiche aux épinards et au chèvre",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 760,
   "duration": "PT50M",

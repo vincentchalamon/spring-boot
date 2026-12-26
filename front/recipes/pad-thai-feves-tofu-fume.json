@@ -2,6 +2,7 @@
   "title": "Pad thaï aux fèves et tofu fumé",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 570,
   "duration": "PT30M",

@@ -2,6 +2,7 @@
   "title": "Pennes poireaux, moutarde et parmesan",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
   "servings": 1,
   "calories": 690,
   "duration": "PT30M",

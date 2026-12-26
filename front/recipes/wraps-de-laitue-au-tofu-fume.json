@@ -2,6 +2,7 @@
   "title": "Wraps de laitue au tofu fumé",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 590,
   "duration": "PT20M",

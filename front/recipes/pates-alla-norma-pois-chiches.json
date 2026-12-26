@@ -2,6 +2,7 @@
   "title": "Pâtes alla norma aux pois chiches",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 1180,
   "duration": "PT40M",

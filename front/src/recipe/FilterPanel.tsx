@@ -1,9 +1,9 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { countRecipes } from '../api/recipes'
-import { DIETS, RECIPE_TYPES, type RecipeQuery } from '../api/types'
+import { DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
-import { DIET_LABELS, TYPE_LABELS } from './labels'
+import { DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
 import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle } from './query'
 import { Scale } from './Scale'
 
@@ -13,7 +13,7 @@ type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClos
 export function FilterPanel({ query, onApply, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(query)
-  const { recommended, types, diets, maxDuration, restExcluded, maxCalories } = draft
+  const { recommended, types, diets, seasons, maxDuration, restExcluded, maxCalories } = draft
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
@@ -76,6 +76,17 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
                 onChange={() => change({ diets: toggle(diets, diet) })}
               >
                 {DIET_LABELS[diet]}
+              </Choice>
+            ))}
+          </Group>
+          <Group title="Saison">
+            {SEASONS.map((season) => (
+              <Choice
+                key={season}
+                checked={seasons.includes(season)}
+                onChange={() => change({ seasons: toggle(seasons, season) })}
+              >
+                {SEASON_LABELS[season]}
               </Choice>
             ))}
           </Group>

@@ -2,6 +2,7 @@
   "title": "Muffins aux pêches blanches et amandes",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
   "servings": 15,
   "calories": 220,
   "duration": "PT2H10M",

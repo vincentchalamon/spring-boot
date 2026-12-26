@@ -2,6 +2,7 @@
   "title": "Cake tropical kiwi et noix de coco",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "WINTER"],
   "servings": 11,
   "calories": 230,
   "duration": "PT1H30M",

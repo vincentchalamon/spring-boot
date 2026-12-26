@@ -2,6 +2,7 @@
   "title": "Muffins aux myrtilles",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 12,
   "calories": 230,
   "duration": "PT45M",

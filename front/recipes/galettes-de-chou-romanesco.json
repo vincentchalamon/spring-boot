@@ -2,6 +2,7 @@
   "title": "Galettes de chou romanesco",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN"],
   "servings": 4,
   "calories": 290,
   "duration": "PT45M",
