@@ -31,7 +31,7 @@ export function setUpNative() {
 
 /** Aperçu avant impression, qui propose aussi un PDF. `name` : nom du fichier. */
 export function printPage(name: string) {
-  if (isNative) Print.print({ name })
+  if (isNative) Print.print({ name }).catch(console.error)
   else window.print()
 }
 
